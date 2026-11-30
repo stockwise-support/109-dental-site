@@ -366,6 +366,23 @@ def breadcrumb_schema(items: list[tuple[str, str]]) -> str:
     )
 
 
+def welcome_popup():
+    return f'''<dialog class="welcome-popup" data-welcome-popup aria-labelledby="welcome-title" aria-describedby="welcome-description">
+    <button class="welcome-close" type="button" data-welcome-close aria-label="Close booking invitation" autofocus>×</button>
+    <div class="welcome-layout">
+      <div class="welcome-copy">
+        <p class="welcome-eyebrow">109 Dental · Edmonton</p>
+        <h2 id="welcome-title">Your next visit<br>starts here.</h2>
+        <p id="welcome-description">New to the clinic or coming back? Send us an appointment request and we’ll find a time with you.</p>
+        <a class="welcome-book" data-welcome-book href="{u('/contact/#book')}">Book Now <span aria-hidden="true">↗</span></a>
+        <a class="welcome-call" href="tel:{PHONE_TEL}">Or call {PHONE_DISPLAY}</a>
+        <p class="welcome-note">Our team will contact you to confirm your appointment.</p>
+      </div>
+      <img class="welcome-photo" src="{u('/assets/photos/reception.webp')}" alt="The reception area at 109 Dental" width="1400" height="934">
+    </div>
+  </dialog>'''
+
+
 def page(
     path: str,
     title: str,
@@ -438,6 +455,7 @@ def page(
   </main>
   {footer_html()}
   {sticky_bar()}
+  {welcome_popup() if path not in ('/privacy/', '/accessibility/', '/thank-you/', '404.html') else ''}
   <script src="{u('/js/main.js')}?v={hashlib.sha256((SOURCE_ROOT / 'js/main.js').read_bytes()).hexdigest()[:12]}" defer></script>
 </body>
 </html>
@@ -1126,6 +1144,7 @@ def legal():
         <h1>Privacy</h1>
         <p>We collect your name, phone number, email address, enquiry type and optional comments so the office can respond to your request. Please do not include medical, dental, insurance or other sensitive details.</p>
         <p>Enquiries are processed on our Hostinger website server and sent by email to {BOOKING_EMAIL}. Your email address is used as the reply-to address. FormSubmit is no longer used by this form. Sending an enquiry does not confirm an appointment.</p>
+        <p>The welcome invitation uses browser session storage to remember that it has appeared in your current tab. This is not used for advertising or analytics.</p>
         <p>The form uses a secure session cookie to prevent forged requests. For spam and duplicate protection, the server keeps keyed hashes, timestamps and delivery outcomes for up to 24 hours of active use; expired records are removed when the next enquiry is processed. These records do not contain the enquiry text or raw contact details. The form does not put enquiry content into URLs, analytics or application logs.</p>
         <p>Hostinger and the email provider process the request and email. Hosting access logs may contain technical information such as IP addresses. Email copies may remain in the clinic inbox, provider systems and backups according to their retention settings. Email delivery is not a guarantee of confidentiality or receipt.</p>
         <p>For questions about access to or correction of information you submitted, or the clinic’s retention practices, call {PHONE_DISPLAY}. Use the phone for sensitive or urgent matters.</p>

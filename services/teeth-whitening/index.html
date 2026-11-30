@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=c2e581b85a52">
+  <link rel="stylesheet" href="css/styles.css?v=c2679343822a">
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://109dental.ca/"}, {"@type": "ListItem", "position": 2, "name": "Patient guides", "item": "https://109dental.ca/blog/"}, {"@type": "ListItem", "position": 3, "name": "Teeth whitening: what to consider", "item": "https://109dental.ca/services/teeth-whitening/"}]}</script>
 </head>
@@ -130,6 +130,20 @@
   <a class="btn btn-primary" href="contact/#book">Request a visit</a>
 </div>
 
-  <script src="js/main.js?v=d9d65dd9e906" defer></script>
+  <dialog class="welcome-popup" data-welcome-popup aria-labelledby="welcome-title" aria-describedby="welcome-description">
+    <button class="welcome-close" type="button" data-welcome-close aria-label="Close booking invitation" autofocus>×</button>
+    <div class="welcome-layout">
+      <div class="welcome-copy">
+        <p class="welcome-eyebrow">109 Dental · Edmonton</p>
+        <h2 id="welcome-title">Your next visit<br>starts here.</h2>
+        <p id="welcome-description">New to the clinic or coming back? Send us an appointment request and we’ll find a time with you.</p>
+        <a class="welcome-book" data-welcome-book href="contact/#book">Book Now <span aria-hidden="true">↗</span></a>
+        <a class="welcome-call" href="tel:+17804355300">Or call (780) 435-5300</a>
+        <p class="welcome-note">Our team will contact you to confirm your appointment.</p>
+      </div>
+      <img class="welcome-photo" src="assets/photos/reception.webp" alt="The reception area at 109 Dental" width="1400" height="934">
+    </div>
+  </dialog>
+  <script src="js/main.js?v=07e9b40558a9" defer></script>
 </body>
 </html>

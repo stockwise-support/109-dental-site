@@ -51,6 +51,40 @@
     });
   });
 
+  var welcome = document.querySelector("[data-welcome-popup]");
+  if (welcome && typeof welcome.showModal === "function") {
+    var welcomeKey = "109-welcome-seen-v1";
+    var seen = false;
+    try { seen = sessionStorage.getItem(welcomeKey) === "1"; } catch (_) { /* Storage may be disabled. */ }
+    var previousFocus = document.activeElement;
+    function closeWelcome() { welcome.close(); }
+    welcome.querySelector("[data-welcome-close]").addEventListener("click", closeWelcome);
+    welcome.addEventListener("click", function (event) {
+      var bounds = welcome.getBoundingClientRect();
+      if (event.target === welcome && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) closeWelcome();
+    });
+    welcome.addEventListener("close", function () {
+      document.body.classList.remove("welcome-open");
+      if (previousFocus && previousFocus !== document.body && previousFocus.isConnected) previousFocus.focus();
+    });
+    welcome.querySelector("[data-welcome-book]").addEventListener("click", function (event) {
+      try { sessionStorage.setItem(welcomeKey, "1"); } catch (_) { /* Navigation still works. */ }
+      closeWelcome();
+      if (form) {
+        event.preventDefault();
+        form.elements.reason.value = "appointment";
+        form.scrollIntoView({behavior:"instant",block:"start"});
+        form.elements.name.focus({preventScroll:true});
+      }
+    });
+    // Show immediately on arrival, once per tab session; never interrupt a direct booking link.
+    if (!seen && window.location.hash !== "#book") {
+      welcome.showModal();
+      document.body.classList.add("welcome-open");
+      try { sessionStorage.setItem(welcomeKey, "1"); } catch (_) { /* No persistent tracking. */ }
+    }
+  }
+
   if (form) {
     var button = form.querySelector("button[type='submit']");
     var status = form.querySelector("[data-form-status]");
