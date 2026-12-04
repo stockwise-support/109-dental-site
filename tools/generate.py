@@ -315,7 +315,7 @@ def team_schema() -> str:
              'url': CANON + '/about/#' + slug,
              'image': CANON + '/assets/photos/' + slug + ('.png' if slug == 'dr-kareem' else '.webp'),
              'worksFor': {'@id': CANON + '/#clinic'}}
-            for slug, name in [('dr-steve-barkwell', 'Dr. Steve Barkwell'), ('dr-guy-girtel', 'Dr. Guy Girtel'), ('dr-kareem', 'Dr. Kareem')]
+            for slug, name in [('dr-kareem', 'Dr. Kareem'), ('dr-steve-barkwell', 'Dr. Steve Barkwell'), ('dr-guy-girtel', 'Dr. Guy Girtel')]
         ]
     })
 
@@ -565,11 +565,17 @@ def about():
         <p class="kicker">Our team</p>
         <h1>Meet your dentists.</h1>
         <p class="lede">{ENTITY}</p>
-        <p>Get to know Dr. Steve Barkwell, Dr. Guy Girtel and Dr. Kareem at 109 Dental.</p>
+        <p>Get to know Dr. Kareem, Dr. Steve Barkwell and Dr. Guy Girtel at 109 Dental.</p>
       </div>
     </section>
     <section class="section section-alt">
       <div class="container two-col">
+        <article class="card team-card" id="dr-kareem">
+          {photo("Dr. Kareem of 109 Dental", src="/assets/photos/dr-kareem.png")}
+          <h2>Dr. Kareem</h2>
+          <p>Dr. Kareem studied dentistry at Dalhousie University. He enjoys getting to know his patients and building connections that help make each appointment feel comfortable and relaxed.</p>
+          <p>Outside the clinic, he enjoys playing sports, working out and spending time with his family. He also loves learning about different cultures and places around the world.</p>
+        </article>
         <article class="card team-card" id="dr-steve-barkwell">
           {photo("Dr. Steve Barkwell of 109 Dental", src="/assets/photos/dr-steve-barkwell.webp")}
           <h2>Dr. Steve Barkwell</h2>
@@ -581,12 +587,6 @@ def about():
           <h2>Dr. Guy Girtel</h2>
           <p>Dr. Girtel has served Edmonton patients for more than 25 years, with a focus on general and family dentistry. Patients often know him from the long-running practice on 109 Street.</p>
           <p>He is known for a calm, careful approach.</p>
-        </article>
-        <article class="card team-card" id="dr-kareem">
-          {photo("Dr. Kareem of 109 Dental", src="/assets/photos/dr-kareem.png")}
-          <h2>Dr. Kareem</h2>
-          <p>Dr. Kareem studied dentistry at Dalhousie University. He enjoys getting to know his patients and building connections that help make each appointment feel comfortable and relaxed.</p>
-          <p>Outside the clinic, he enjoys playing sports, working out and spending time with his family. He also loves learning about different cultures and places around the world.</p>
         </article>
       </div>
     </section>
@@ -608,7 +608,7 @@ def about():
     page(
         "/about/",
         "Meet Our Dentists | 109 Dental Queen Alexandra",
-        "Meet Dr. Steve Barkwell, Dr. Guy Girtel and Dr. Kareem at 109 Dental in Queen Alexandra, near the University of Alberta.",
+        "Meet Dr. Kareem, Dr. Steve Barkwell and Dr. Guy Girtel at 109 Dental in Queen Alexandra, near the University of Alberta.",
         "/about/",
         body,
         [dentist_schema(), team_schema(), breadcrumb_schema([("/", "Home"), ("/about/", "About")])],
