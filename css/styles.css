@@ -682,6 +682,7 @@ em {
   object-position:top;
   height:auto
 }
+#dr-kareem .photo img { object-position:center 40%; }
 .team-card h2,.team-card p {
   margin-left:30px;
   margin-right:30px

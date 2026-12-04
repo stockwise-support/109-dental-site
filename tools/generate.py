@@ -215,7 +215,7 @@ def photo(label: str, min_height: str | None = None, src: str | None = None, eag
     style = f' style="min-height:{min_height}"' if min_height else ""
     if src:
         dimensions = {
-            "reception.webp": (1400, 934), "dr-steve-barkwell.webp": (221, 300),
+            "reception.webp": (1400, 934), "dr-steve-barkwell.webp": (221, 300), "dr-kareem.png": (1179, 2556),
             "dr-guy-girtel.webp": (566, 768), "treatment-room.webp": (768, 1152),
             "waiting-room.webp": (1100, 1650), "clinical-team.webp": (1000, 1498),
         }
@@ -313,9 +313,9 @@ def team_schema() -> str:
             {'@type': 'Person', '@id': CANON + '/about/#' + slug,
              'name': name, 'jobTitle': 'Dentist',
              'url': CANON + '/about/#' + slug,
-             'image': CANON + '/assets/photos/' + slug + '.webp',
+             'image': CANON + '/assets/photos/' + slug + ('.png' if slug == 'dr-kareem' else '.webp'),
              'worksFor': {'@id': CANON + '/#clinic'}}
-            for slug, name in [('dr-steve-barkwell', 'Dr. Steve Barkwell'), ('dr-guy-girtel', 'Dr. Guy Girtel')]
+            for slug, name in [('dr-steve-barkwell', 'Dr. Steve Barkwell'), ('dr-guy-girtel', 'Dr. Guy Girtel'), ('dr-kareem', 'Dr. Kareem')]
         ]
     })
 
@@ -536,7 +536,7 @@ def home():
         <div class="welcome-photo">{photo("The 109 Dental building on 109 Street in Edmonton", src="/assets/photos/exterior.webp")}<span class="photo-caption">Your dental clinic on 109 Street.</span></div>
         <div class="welcome-copy"><p class="kicker">109 Dental</p><h2>Come see us<br>on 109 Street.</h2>
           <p>Find our clinic at Suite 204, 7125 109 Street NW.</p>
-          <p>Dr. Barkwell and Dr. Girtel provide general and family dental care. Whether you have been coming here for years or are booking your first visit, we look forward to seeing you.</p>
+          <p>Meet Dr. Barkwell, Dr. Girtel and Dr. Kareem. Whether you have been coming here for years or are booking your first visit, we look forward to seeing you.</p>
           <a class="btn btn-secondary" href="/about/">Meet the dentists <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -565,7 +565,7 @@ def about():
         <p class="kicker">Our team</p>
         <h1>Meet your dentists.</h1>
         <p class="lede">{ENTITY}</p>
-        <p>Dr. Steve Barkwell and Dr. Guy Girtel provide general and family dental care at 109 Dental.</p>
+        <p>Get to know Dr. Steve Barkwell, Dr. Guy Girtel and Dr. Kareem at 109 Dental.</p>
       </div>
     </section>
     <section class="section section-alt">
@@ -581,6 +581,12 @@ def about():
           <h2>Dr. Guy Girtel</h2>
           <p>Dr. Girtel has served Edmonton patients for more than 25 years, with a focus on general and family dentistry. Patients often know him from the long-running practice on 109 Street.</p>
           <p>He is known for a calm, careful approach.</p>
+        </article>
+        <article class="card team-card" id="dr-kareem">
+          {photo("Dr. Kareem of 109 Dental", src="/assets/photos/dr-kareem.png")}
+          <h2>Dr. Kareem</h2>
+          <p>Dr. Kareem studied dentistry at Dalhousie University. He enjoys getting to know his patients and building connections that help make each appointment feel comfortable and relaxed.</p>
+          <p>Outside the clinic, he enjoys playing sports, working out and spending time with his family. He also loves learning about different cultures and places around the world.</p>
         </article>
       </div>
     </section>
@@ -601,8 +607,8 @@ def about():
     """
     page(
         "/about/",
-        "Drs. Barkwell & Girtel | 109 Dental Queen Alexandra",
-        "Meet Drs. Steve Barkwell and Guy Girtel at 109 Dental in Queen Alexandra, near the University of Alberta.",
+        "Meet Our Dentists | 109 Dental Queen Alexandra",
+        "Meet Dr. Steve Barkwell, Dr. Guy Girtel and Dr. Kareem at 109 Dental in Queen Alexandra, near the University of Alberta.",
         "/about/",
         body,
         [dentist_schema(), team_schema(), breadcrumb_schema([("/", "Home"), ("/about/", "About")])],
@@ -1231,7 +1237,7 @@ def write_support_files():
 Family dentistry, children's dentistry, emergency dentist, wisdom teeth removal, dental implants, cosmetic dentistry, orthodontics and Invisalign, root canals, crowns and bridges.
 
 ## Team
-Dr. Steve Barkwell and Dr. Guy Girtel.
+Dr. Steve Barkwell, Dr. Guy Girtel and Dr. Kareem.
 
 ## Booking
 Call {PHONE_DISPLAY} or use the appointment form on {CANON}/contact/
