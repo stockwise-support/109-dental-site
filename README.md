@@ -25,7 +25,7 @@ Production mode removes the preview banner and general noindex rule. Thank-you a
 ## Design and interactions
 
 - The homepage pairs existing clinic photographs with a manual photo tour. The building illustration is in `assets/109-street.svg`. Newsreader and DM Sans are hosted locally with their licences in `assets/fonts/`.
-- The booking prompt uses session storage to appear once per tab. On phones, the bottom call and booking buttons appear after scrolling and stay out of the form's way.
+- The checkup and cleaning offer uses session storage to appear once per tab. Direct links to a section such as the booking form bypass the offer. The offer copy lives in `visit_offer()` and the illustration in `assets/visit-gift.svg`.
 - The treatment directory filters on the device using service labels and patient wording in `services_hub()`. The full directory and question panels remain available without JavaScript.
 - Booking shortcuts use the current page's form when available. The forms send requests to `api/enquiry.php` over HTTPS for delivery to 109dentaloffice@gmail.com. The public contact address remains dental_appointment@shaw.ca.
 

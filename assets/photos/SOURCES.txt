@@ -6,7 +6,8 @@ waiting-room.webp      109-Dental-5 (waiting area)
 operatory.webp         109-Dental-2 (treatment room / hallway)
 front-desk.webp        109-Dental-1-1 (team member at reception)
 treatment-room.webp    109-Dental-6 (team member in a treatment room)
-dr-steve-barkwell.webp About page portrait (Untitled-design 2026-03-21)
+dr-steve-barkwell.png  Original 566 x 767 portrait (wp-content/uploads/2026/03/Untitled-design-2026-03-21T080035.691.png)
+dr-steve-barkwell.webp Legacy 221 x 300 thumbnail, no longer displayed
 dr-guy-girtel.webp     About page portrait (Untitled-design 2025-05-25)
 clinical-team.webp     109-Dental-7-Vertical (clinic-labeled team photo)
 

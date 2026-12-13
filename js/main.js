@@ -59,8 +59,6 @@
       } else if (nav.classList.contains("is-open")) {
         closeMenu();
         toggle.focus();
-      } else if (welcome && !welcome.hidden) {
-        hideInvitation();
       }
     });
     function dismissMenus(event) {
@@ -132,32 +130,19 @@
     filterServices();
   }
 
-  var welcome = document.querySelector("[data-welcome-popup]");
-  function hideInvitation() {
-    if (!welcome || welcome.hidden) return;
-    var restore = welcome.contains(document.activeElement);
-    welcome.hidden = true;
-    document.body.classList.remove("invitation-open");
-    if (restore) {
-      var target = document.querySelector(".header-cta [data-appointment]");
-      if (!target.getClientRects().length) target = document.querySelector(".header-phone");
-      target.focus({preventScroll:true});
-    }
-  }
-  if (welcome) {
+  // Keep direct links to the booking form and individual bios unobstructed.
+  var offer = document.querySelector(".visit-offer");
+  if (offer && typeof offer.showModal === "function" && !window.location.hash) {
+    var offerKey = "109-checkup-gift-seen-v1";
     var seen = false;
-    try { seen = sessionStorage.getItem("109-welcome-seen-v1") === "1"; } catch (_) {}
-    if (!seen && !window.location.hash) {
-      welcome.hidden = false;
-      document.body.classList.add("invitation-open");
-      try { sessionStorage.setItem("109-welcome-seen-v1", "1"); } catch (_) {}
-      welcome.querySelector("[data-welcome-close]").addEventListener("click", hideInvitation);
-      document.addEventListener("pointerdown", function (event) {
-        if (!welcome.contains(event.target)) hideInvitation();
+    try { seen = sessionStorage.getItem(offerKey) === "1"; } catch (_) {}
+    if (!seen) {
+      offer.querySelector(".offer-close").addEventListener("click", function () { offer.close(); });
+      offer.addEventListener("click", function (event) {
+        if (event.target === offer) offer.close();
       });
-      window.addEventListener("scroll", function () {
-        if (window.scrollY > 100 && !welcome.contains(document.activeElement)) hideInvitation();
-      }, {passive:true});
+      offer.showModal();
+      try { sessionStorage.setItem(offerKey, "1"); } catch (_) {}
     }
   }
 
@@ -165,7 +150,7 @@
   document.querySelectorAll("[data-appointment]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      hideInvitation();
+      if (offer && offer.open) offer.close();
       if (!form) return;
       event.preventDefault();
       if (!form.elements.reason.value) form.elements.reason.value = "appointment";

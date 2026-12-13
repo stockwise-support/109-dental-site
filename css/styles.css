@@ -81,7 +81,7 @@ address { font-style: normal }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px }
 .section-heading h2 { margin: 0 }
 .hero-actions, .cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 26px; margin-top: 30px }
-.btn, .text-link, .header-phone, .nav-toggle, .welcome-book, .welcome-call, .phone-link {
+.btn, .text-link, .header-phone, .nav-toggle, .phone-link {
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 600; text-decoration: none; line-height: 1.35; gap: 12px; min-height: 44px;
 }
@@ -130,21 +130,55 @@ a:hover .icon-diagonal { transform: translate(2px, -2px) }
 .header-cta .btn { min-height: 48px; padding: 12px 21px; gap: 10px }
 .nav-toggle, .sticky-bar { display: none }
 
-/* A small, dismissible invitation leaves the clinic and navigation visible. */
-.welcome-popup {
-  position: fixed; right: 28px; bottom: 26px; z-index: 35; display: flex; align-items: center; gap: 18px;
-  background: var(--paper); color: var(--ink); padding: 24px 42px 16px 22px; border-radius: 10px;
-  border: 1px solid #143f391f; box-shadow: 0 8px 34px #0c282532; animation: invite-in .32s ease-out;
+/* The native dialog keeps keyboard focus on the offer until it is dismissed. */
+html:has(.visit-offer[open]) { overflow: hidden }
+.visit-offer:not([open]) { display: none }
+.visit-offer {
+  width: min(790px, calc(100% - 40px)); max-width: none; max-height: calc(100% - 36px);
+  max-height: calc(100dvh - 36px); margin: auto; border: 0; padding: 0; border-radius: 18px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 28px 90px #041d1b52;
+  overscroll-behavior: contain; animation: invite-in .25s ease-out;
 }
+.visit-offer::backdrop { background: rgb(5 31 29 / 58%); backdrop-filter: blur(4px) }
 @keyframes invite-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
-.welcome-close { width: 44px; height: 44px; position: absolute; top: 0; right: 0; display: grid; place-items: center }
-.welcome-close svg { width: 18px }
-.invitation-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--sage) }
-.invitation-icon .icon { width: 26px; height: 26px }
-.welcome-popup h2 { font-size: 26px; margin: 0 }
-.welcome-book, .welcome-call { font-size: 14px; gap: 7px; font-weight: 650 }
-.welcome-book svg { width: 17px }
-.welcome-call { font-size: 13px; font-weight: 500; padding-left: 15px; text-decoration: underline }
+.offer-layout { position: relative; display: grid; grid-template-columns: 40% 60% }
+.offer-art { display: grid; place-items: center; background: radial-gradient(ellipse at 32% 12%, #256b5f, #103c38 85%) }
+.offer-art img { width: 100%; height: auto }
+.offer-copy { align-self: center; padding: 60px clamp(32px, 5vw, 58px) 50px }
+.offer-copy .kicker { letter-spacing: .13em; margin-bottom: 23px }
+.offer-copy h2 { font-size: clamp(42px, 5.4vw, 55px); line-height: 1.02; letter-spacing: -.043em; margin-bottom: 18px }
+.offer-copy em { display: block }
+#offer-terms { color: var(--ink-soft); font-size: 18px; line-height: 1.5; max-width: 310px; text-wrap: pretty; margin-bottom: 26px }
+.offer-copy .btn { gap: 34px; padding-inline: 26px }
+.offer-copy .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px }
+.offer-close {
+  position: absolute; top: 12px; right: 12px; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--paper);
+}
+.offer-close:hover { background: var(--sage) }
+.offer-close .icon { width: 22px; height: 22px }
+@media (max-width: 675px) {
+  .visit-offer { width: min(405px, calc(100% - 28px)); border-radius: 15px }
+  .offer-layout { display: block }
+  .offer-art img { height: clamp(125px, 26svh, 205px); object-fit: contain }
+  .offer-copy { padding: 28px 22px; text-align: center }
+  .offer-copy .kicker { justify-content: center; margin-bottom: 16px; font-size: 10px }
+  .offer-copy .kicker::before { display: none }
+  .offer-copy h2 { font-size: clamp(33px, 9.6vw, 42px); margin-bottom: 12px }
+  #offer-terms { font-size: 16px; margin: 0 auto 22px; max-width: 255px }
+  .offer-copy .btn { width: 100%; gap: 18px }
+  .offer-close { top: 8px; right: 8px }
+}
+@media (max-height: 480px) {
+  .offer-layout { display: block }
+  .offer-art { display: none }
+  .offer-copy { padding: 24px; text-align: center }
+  .offer-copy .kicker { justify-content: center; margin-bottom: 12px; padding-inline: 26px }
+  .offer-copy .kicker::before { display: none }
+  .offer-copy h2 { font-size: 32px; margin-bottom: 12px }
+  .offer-copy em { display: inline }
+  #offer-terms { font-size: 16px; max-width: none; margin-bottom: 16px }
+}
 
 /* The first spread is a self-paced tour of the actual clinic. */
 .home-hero { position: relative; isolation: isolate; background: #103b38; color: var(--paper) }
@@ -168,7 +202,6 @@ a:hover .icon-diagonal { transform: translate(2px, -2px) }
 .hero-copy h1 { font-size: clamp(62px, 6.8vw, 112px); letter-spacing: -.045em; line-height: 1.075; margin-bottom: 25px; font-weight: 400; text-wrap: initial }
 .hero-copy h1 em { position: relative; color: var(--accent); font-weight: 390; white-space: nowrap }
 .smile { position: absolute; width: 88%; height: .22em; left: 4%; bottom: .02em }
-.home-hero .welcome-popup { position: absolute; right: 0; bottom: 32px }
 .hero-intro { max-width: min(435px, 39vw); font-size: clamp(16px, 1.32vw, 20px); line-height: 1.6; color: #f4f6ef; text-wrap: pretty }
 .hero-actions { gap: 18px 32px }
 .hero-copy .btn { gap: 22px }
@@ -187,7 +220,6 @@ a:hover .icon-diagonal { transform: translate(2px, -2px) }
 .tour-line { width: 42px; height: 1px; background: #d3e6b990; margin: 0 8px }
 [data-tour-caption] { color: #e6eddf; letter-spacing: .055em; font-weight: 500; font-size: 12px; font-variant-numeric: tabular-nums }
 .home-hero :focus-visible, .section-teal :focus-visible, .site-footer :focus-visible { outline-color: var(--accent) }
-.welcome-popup :focus-visible { outline-color: var(--teal) }
 .visit-strip { border-bottom: 1px solid var(--line); background: #eef2e9 }
 .visit-strip .container { display: grid; grid-template-columns: 1fr 1.15fr 1fr; padding-block: 34px }
 .visit-strip a { display: flex; align-items: center; gap: clamp(14px, 1.55vw, 28px); text-decoration: none; color: var(--ink); padding-inline: clamp(20px, 3.2vw, 58px) }
@@ -366,8 +398,6 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .location-grid { grid-template-columns: 1fr 1fr }
   .hero-grid { gap: 36px }
   .hero-grid h1 { font-size: 48px }
-  .home-hero .welcome-popup { padding: 16px 38px 8px 18px; bottom: 24px }
-  .home-hero .invitation-icon { display: none }
 }
 
 @media (max-width: 760px) {
@@ -433,18 +463,11 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .footer-grid > div:first-child { grid-column: 1/-1 }
   .footer-links a { display: inline-block; padding-block: 4px }
   .footer-bottom { gap: 8px; font-size: 11px }
-  .welcome-popup { bottom: max(12px, env(safe-area-inset-bottom)); right: 14px; padding: 18px 40px 9px 15px; gap: 12px }
-  .home-hero .welcome-popup { inset: 16px auto auto 0; padding: 0 44px 0 0; border: none; border-radius: 24px }
-  .home-hero .welcome-popup h2, .home-hero .welcome-call, .home .header-cta > .btn { display: none }
-  .home-hero .welcome-book { padding: 0 10px 0 16px }
-  .home-hero .welcome-close::before { content: ""; position: absolute; left: 0; height: 20px; border-left: 1px solid var(--line) }
+  .home .header-cta > .btn { display: none }
   .home .header-phone { width: auto; padding-inline: 4px; font-size: 13px; gap: 6px }
   .home .header-phone span { display: inline }
   .home .header-phone .icon { width: 18px }
-  .welcome-popup h2 { font-size: 23px }
-  .invitation-icon { width: 42px; height: 42px }
-  .invitation-icon svg { width: 22px; height: 22px }
-  .scrolled:not(.nav-open):not(.invitation-open):not(.form-visible):not(:has(.form-card:focus-within)) .sticky-bar {
+  .scrolled:not(.nav-open):not(.form-visible):not(:has(.form-card:focus-within)) .sticky-bar {
     display: flex; position: fixed; z-index: 25; inset: auto 0 0; gap: 10px;
     padding: 9px var(--gutter) calc(9px + env(safe-area-inset-bottom));
     background: var(--paper); border-top: 1px solid var(--line);
@@ -460,7 +483,6 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .header-cta .btn .icon { display: none }
   .header-cta .btn { padding-inline: 12px; font-size: 13px }
   .logo img { width: 137px }
-  .welcome-popup { left: 12px; right: 12px; justify-content: center }
   .hero-copy .text-link { display: none }
   .hero-copy .btn { padding-inline: 20px; gap: 18px; font-size: 15px }
   .hours-grid { font-size: 13px; gap: 0 6px }
@@ -472,8 +494,6 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .logo img { width: 112px }
   .header-cta .btn { padding-inline: 9px; font-size: 12px }
   .header-cta { gap: 0 }
-  .invitation-icon { display: none }
-  .welcome-call { padding-left: 8px }
   .sticky-bar .btn { font-size: 13px }
   .sticky-bar .icon { display: none }
   .hero-copy h1 { font-size: 11.7vw }
@@ -484,7 +504,6 @@ summary:hover, details[open] > summary { color: var(--teal) }
 @media (max-width: 355px) {
   .home .header-phone span { display: none }
   .home .header-phone { width: 44px }
-  .home-hero .welcome-book svg { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

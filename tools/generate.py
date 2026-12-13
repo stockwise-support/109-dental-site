@@ -219,7 +219,7 @@ def photo(label: str, min_height: str | None = None, src: str | None = None, eag
     style = f' style="min-height:{min_height}"' if min_height else ""
     if src:
         dimensions = {
-            "reception.webp": (1400, 934), "dr-steve-barkwell.webp": (221, 300), "dr-kareem.png": (1179, 2556),
+            "reception.webp": (1400, 934), "dr-steve-barkwell.png": (566, 767), "dr-kareem.png": (1179, 2556),
             "dr-guy-girtel.webp": (566, 768), "treatment-room.webp": (768, 1152),
             "waiting-room.webp": (1100, 1650), "clinical-team.webp": (1000, 1498),
         }
@@ -370,16 +370,21 @@ def breadcrumb_schema(items: list[tuple[str, str]]) -> str:
     )
 
 
-def welcome_popup():
-    return f'''<aside class="welcome-popup" data-welcome-popup aria-labelledby="welcome-title" hidden>
-    <button class="welcome-close" type="button" data-welcome-close aria-label="Close booking invitation">{icon("close")}</button>
-    <span class="invitation-icon">{icon("calendar")}</span>
-    <div>
-      <h2 id="welcome-title">Planning a visit?</h2>
-      <a class="welcome-book" data-welcome-book data-appointment href="{u('/contact/#book')}">Book Now {icon("arrow")}</a>
-      <a class="welcome-call" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
+def visit_offer():
+    return f'''<dialog class="visit-offer" aria-labelledby="offer-title" aria-describedby="offer-terms">
+    <div class="offer-layout">
+      <div class="offer-art" aria-hidden="true">
+        <img src="{u('/assets/visit-gift.svg')}" alt="Illustration of an electric toothbrush and a water pick" width="320" height="394">
+      </div>
+      <div class="offer-copy">
+        <p class="kicker">A gift from 109 Dental</p>
+        <h2 id="offer-title">Free electric toothbrush <em>or water pick</em></h2>
+        <p id="offer-terms">Choose one with every checkup and cleaning.</p>
+        <a class="btn btn-primary" data-appointment href="{u('/contact/#book')}" autofocus>Book a Visit {icon("arrow")}</a>
+      </div>
+      <button class="offer-close" type="button" aria-label="Close offer">{icon("close")}</button>
     </div>
-  </aside>'''
+  </dialog>'''
 
 
 def page(
@@ -448,7 +453,7 @@ def page(
   </main>
   {footer_html()}
   {sticky_bar()}
-{welcome_popup() if path not in ('/', '/privacy/', '/accessibility/', '/thank-you/', '404.html') else ''}
+{visit_offer() if path not in ('/privacy/', '/accessibility/', '/thank-you/', '404.html') else ''}
   <script src="{u('/js/main.js')}?v={hashlib.sha256((SOURCE_ROOT / 'js/main.js').read_bytes()).hexdigest()[:12]}" defer></script>
 </body>
 </html>
@@ -491,7 +496,7 @@ HOME_FAQS = [
 
 DENTISTS = [
     ("dr-kareem", "Dr. Kareem Sewidan", "dr-kareem.png"),
-    ("dr-steve-barkwell", "Dr. Steve Barkwell", "dr-steve-barkwell.webp"),
+    ("dr-steve-barkwell", "Dr. Steve Barkwell", "dr-steve-barkwell.png"),
     ("dr-guy-girtel", "Dr. Guy Girtel", "dr-guy-girtel.webp"),
 ]
 
@@ -549,7 +554,6 @@ def home():
           <span class="tour-line" aria-hidden="true"></span>
           <span data-tour-caption aria-live="polite" aria-atomic="true">01 / 03 &#160; Front desk</span>
         </div>
-        {welcome_popup()}
       </div>
     </section>
     <nav class="visit-strip" aria-label="Clinic information">
@@ -637,7 +641,7 @@ def about():
           <p>Outside the clinic, he enjoys playing sports, working out and spending time with his family. He also loves learning about different cultures and places around the world.</p>
         </article>
         <article class="card team-card" id="dr-steve-barkwell">
-          {photo("Dr. Steve Barkwell of 109 Dental", src="/assets/photos/dr-steve-barkwell.webp")}
+          {photo("Dr. Steve Barkwell of 109 Dental", src="/assets/photos/dr-steve-barkwell.png")}
           <h2>Dr. Steve Barkwell</h2>
           <p>Dr. Barkwell was born in Edmonton and completed biochemistry and dentistry degrees at UBC. He has practised in Alberta for more than 11 years.</p>
           <p>He provides a wide range of general care, including implants, Invisalign, children's dentistry, wisdom teeth, and TMJ-related treatment.</p>
@@ -1254,7 +1258,7 @@ def legal():
         <h1>Privacy</h1>
         <p>We collect your name, phone number, email address, enquiry type and optional comments so the office can respond to your request. Please do not include medical, dental, insurance or other sensitive details.</p>
         <p>Enquiries are processed on our Hostinger website server and sent by email to {BOOKING_EMAIL}. Your email address is used as the reply-to address. FormSubmit is no longer used by this form. Sending an enquiry does not confirm an appointment.</p>
-        <p>The welcome invitation uses browser session storage to remember that it has appeared in your current tab. This is not used for advertising or analytics.</p>
+        <p>We use session storage in your browser to show the checkup and cleaning offer once per tab. It records only that the offer has appeared.</p>
         <p>The form uses a secure session cookie to prevent forged requests. For spam and duplicate protection, the server keeps keyed hashes, timestamps and delivery outcomes for up to 24 hours of active use; expired records are removed when the next enquiry is processed. These records do not contain the enquiry text or raw contact details. The form does not put enquiry content into URLs, analytics or application logs.</p>
         <p>Hostinger and the email provider process the request and email. Hosting access logs may contain technical information such as IP addresses. Email copies may remain in the clinic inbox, provider systems and backups according to their retention settings. Email delivery is not a guarantee of confidentiality or receipt.</p>
         <p>For questions about access to or correction of information you submitted, or the clinic’s retention practices, call {PHONE_DISPLAY}. Use the phone for sensitive or urgent matters.</p>

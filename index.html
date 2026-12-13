@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=079595022809">
+  <link rel="stylesheet" href="css/styles.css?v=b0aecfbdcad8">
   
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -106,15 +106,6 @@
           <span class="tour-line" aria-hidden="true"></span>
           <span data-tour-caption aria-live="polite" aria-atomic="true">01 / 03 &#160; Front desk</span>
         </div>
-        <aside class="welcome-popup" data-welcome-popup aria-labelledby="welcome-title" hidden>
-    <button class="welcome-close" type="button" data-welcome-close aria-label="Close booking invitation"><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
-    <span class="invitation-icon"><svg class="icon icon-calendar" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg></span>
-    <div>
-      <h2 id="welcome-title">Planning a visit?</h2>
-      <a class="welcome-book" data-welcome-book data-appointment href="contact/#book">Book Now <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-      <a class="welcome-call" href="tel:+17804355300">Call (780) 435-5300</a>
-    </div>
-  </aside>
       </div>
     </section>
     <nav class="visit-strip" aria-label="Clinic information">
@@ -156,7 +147,7 @@
           <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan" width="1179" height="2556" loading="lazy"  decoding="async"></figure>
           <span>Dr. Kareem Sewidan <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </a><a class="portrait" href="about/#dr-steve-barkwell">
-          <figure class="photo"><img src="assets/photos/dr-steve-barkwell.webp" alt="Dr. Steve Barkwell" width="221" height="300" loading="lazy"  decoding="async"></figure>
+          <figure class="photo"><img src="assets/photos/dr-steve-barkwell.png" alt="Dr. Steve Barkwell" width="566" height="767" loading="lazy"  decoding="async"></figure>
           <span>Dr. Steve Barkwell <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </a><a class="portrait" href="about/#dr-guy-girtel">
           <figure class="photo"><img src="assets/photos/dr-guy-girtel.webp" alt="Dr. Guy Girtel" width="566" height="768" loading="lazy"  decoding="async"></figure>
@@ -320,7 +311,20 @@
   <a class="btn btn-primary" data-appointment href="contact/#book"><svg class="icon icon-calendar" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Book a visit</a>
 </div>
 
-
-  <script src="js/main.js?v=1a499e8b1f0b" defer></script>
+<dialog class="visit-offer" aria-labelledby="offer-title" aria-describedby="offer-terms">
+    <div class="offer-layout">
+      <div class="offer-art" aria-hidden="true">
+        <img src="assets/visit-gift.svg" alt="Illustration of an electric toothbrush and a water pick" width="320" height="394">
+      </div>
+      <div class="offer-copy">
+        <p class="kicker">A gift from 109 Dental</p>
+        <h2 id="offer-title">Free electric toothbrush <em>or water pick</em></h2>
+        <p id="offer-terms">Choose one with every checkup and cleaning.</p>
+        <a class="btn btn-primary" data-appointment href="contact/#book" autofocus>Book a Visit <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <button class="offer-close" type="button" aria-label="Close offer"><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </dialog>
+  <script src="js/main.js?v=aaad38612ed2" defer></script>
 </body>
 </html>
