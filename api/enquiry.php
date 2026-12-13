@@ -5,6 +5,12 @@ declare(strict_types=1);
 const ENQUIRY_TO = '109dentaloffice@gmail.com';
 const ENQUIRY_FROM = 'website@109dental.ca';
 const ENQUIRY_SUBJECT = 'New website enquiry | 109 Dental';
+const ENQUIRY_DENTISTS = [
+    '' => 'No preference',
+    'dr-kareem' => 'Dr. Kareem Sewidan',
+    'dr-steve-barkwell' => 'Dr. Steve Barkwell',
+    'dr-guy-girtel' => 'Dr. Guy Girtel',
+];
 const ENQUIRY_REASONS = [
     'appointment' => 'Request an appointment',
     'change' => 'Change an appointment',
@@ -29,15 +35,24 @@ function enquiry_validate(array $input): array {
     if (strlen($fields['phone']) > 40 || strlen($digits) < 7 || strlen($digits) > 20 || !preg_match('/^[0-9+().\s#xext-]+$/i', $fields['phone'])) throw new InvalidArgumentException('Enter a valid phone number.');
     if (strlen($fields['email']) > 254 || !filter_var($fields['email'], FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter a valid email address.');
     if (!isset(ENQUIRY_REASONS[$fields['reason']])) throw new InvalidArgumentException('Choose what we can help you with.');
+    // Pages opened before the new field was added can still submit a request.
+    $dentist = array_key_exists('dentist', $input) ? $input['dentist'] : '';
+    if (!is_string($dentist) || !isset(ENQUIRY_DENTISTS[$dentist])) throw new InvalidArgumentException('Choose a dentist from the list or select No preference.');
+    $fields['dentist'] = $dentist;
     if (mb_strlen($fields['comments']) > 2000 || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $fields['comments'])) throw new InvalidArgumentException('Comments must be plain text, no longer than 2,000 characters.');
     if ($fields['website'] !== '') throw new InvalidArgumentException('We could not send this enquiry. Please call the clinic.');
     if (!preg_match('/^[a-f0-9]{64}$/', $fields['request_id'])) throw new InvalidArgumentException('Please refresh the form before sending.');
     return $fields;
 }
 
+function enquiry_message(array $fields): string {
+    $reason = ENQUIRY_REASONS[$fields['reason']];
+    $dentist = ENQUIRY_DENTISTS[$fields['dentist']];
+    return "109 Dental website enquiry\n\nName: {$fields['name']}\nPhone: {$fields['phone']}\nEmail: {$fields['email']}\nRequest: $reason\nPreferred dentist: $dentist\n\nComments:\n{$fields['comments']}\n\nThis is an enquiry, not a confirmed appointment.\n";
+}
+
 function enquiry_send(array $fields): bool {
-    $body = "109 Dental website enquiry\n\nName: {$fields['name']}\nPhone: {$fields['phone']}\nEmail: {$fields['email']}\nRequest: " . ENQUIRY_REASONS[$fields['reason']] . "\n\nComments:\n{$fields['comments']}\n\nThis is an enquiry, not a confirmed appointment.\n";
-    return @mail(ENQUIRY_TO, ENQUIRY_SUBJECT, $body, [
+    return @mail(ENQUIRY_TO, ENQUIRY_SUBJECT, enquiry_message($fields), [
         'From' => '109 Dental website <' . ENQUIRY_FROM . '>',
         'Reply-To' => $fields['email'],
         'MIME-Version' => '1.0',
@@ -56,7 +71,9 @@ function enquiry_process(array $fields, string $ip, string $directory, callable 
         $state = $raw === '' ? ['key' => bin2hex(random_bytes(32)), 'records' => []] : json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
         $records = array_values(array_filter($state['records'], fn($r) => $r['time'] > $now - 86400));
         $ipHash = hash_hmac('sha256', $ip, $state['key']);
-        $digest = hash_hmac('sha256', json_encode(array_intersect_key($fields, array_flip(['name','phone','email','reason','comments']))), $state['key']);
+        $content = array_intersect_key($fields, array_flip(['name','phone','email','reason','comments']));
+        if (!empty($fields['dentist'])) $content['dentist'] = $fields['dentist'];
+        $digest = hash_hmac('sha256', json_encode($content), $state['key']);
         $id = hash_hmac('sha256', $fields['request_id'], $state['key']);
         foreach ($records as $r) {
             if ($r['id'] === $id || ($r['digest'] === $digest && $r['time'] > $now - 3600)) {

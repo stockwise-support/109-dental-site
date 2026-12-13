@@ -17,7 +17,8 @@ PUBLIC_EMAIL = "dental_appointment@shaw.ca"
 BOOKING_EMAIL = "109dentaloffice@gmail.com"
 FORM_ACTION = "api/enquiry.php"
 OLD_FORM_ACTION = f"https://formsubmit.co/{PUBLIC_EMAIL}"
-BOOKING_FIELDS = {"csrf":"", "request_id":"", "website":None, "name":None, "phone":None, "email":None, "reason":None, "comments":None}
+BOOKING_FIELDS = {"csrf":"", "request_id":"", "website":None, "name":None, "phone":None, "email":None, "reason":"select", "dentist":"select", "comments":"textarea"}
+DENTIST_OPTIONS = [("", "No preference"), ("dr-kareem", "Dr. Kareem Sewidan"), ("dr-steve-barkwell", "Dr. Steve Barkwell"), ("dr-guy-girtel", "Dr. Guy Girtel")]
 
 
 class Page(HTMLParser):
@@ -137,6 +138,9 @@ for path, page in pages.items():
     assert len(page.forms) <= 1, f"Unexpected extra form: {path}"
     if page.forms:
         form_count += 1
+        preference = re.search(r'<select id="dentist" name="dentist"([^>]*)>(.*?)</select>', html, re.S)
+        assert preference and "required" not in preference[1], f"Dentist preference must be optional: {path}"
+        assert re.findall(r'<option value="([^"]*)">([^<]+)</option>', preference[2]) == DENTIST_OPTIONS, f"Dentist choices: {path}"
         form = page.forms[0]
         assert form["action"] == FORM_ACTION, f"Booking action: {path}"
         assert form["method"] == "POST", f"Booking method: {path}"
@@ -163,7 +167,12 @@ new_patients_html = (ROOT / "new-patients/index.html").read_text(encoding="utf-8
 assert "Yes. We accept the Canadian Dental Care Plan." in new_patients_html
 assert "We accept most major dental plans and the Canadian Dental Care Plan." in new_patients_html
 assert "CDCP: accepted (confirm coverage at the visit)" in (ROOT / "llms.txt").read_text(encoding="utf-8")
-assert form_count == 12, f"Unexpected booking form count: {form_count}"
+assert form_count == 13, f"Unexpected booking form count: {form_count}"
+for section in ("", "about", "new-patients"):
+    html = (ROOT / section / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r'data-appointment data-dentist="([^"]+)"', html) == ["dr-kareem", "dr-steve-barkwell"]
+    assert 'data-booking-form' in html and 'id="book"' in html
+assert "preferred dentist" in privacy_html
 assert dentist_email_count == 3, f"Expected JSON-LD email on home, about, and contact: {dentist_email_count}"
 
 assert "/thank-you/" not in (ROOT / "sitemap.xml").read_text()

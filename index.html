@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=b0aecfbdcad8">
+  <link rel="stylesheet" href="css/styles.css?v=d4a3feb3753c">
   
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -137,22 +137,30 @@
         </div>
       </div>
     </section>
-    <section class="section section-alt team-preview">
+    <section class="section section-alt team-preview" id="dentists">
       <div class="container">
-        <div class="section-heading">
-          <div><p class="kicker">109 Dental</p><h2>Meet <em>your dentists.</em></h2></div>
-          <a class="text-link" href="about/">About our team <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-        </div>
-        <div class="portraits"><a class="portrait" href="about/#dr-kareem">
-          <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan" width="1179" height="2556" loading="lazy"  decoding="async"></figure>
-          <span>Dr. Kareem Sewidan <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-        </a><a class="portrait" href="about/#dr-steve-barkwell">
-          <figure class="photo"><img src="assets/photos/dr-steve-barkwell.png" alt="Dr. Steve Barkwell" width="566" height="767" loading="lazy"  decoding="async"></figure>
-          <span>Dr. Steve Barkwell <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-        </a><a class="portrait" href="about/#dr-guy-girtel">
-          <figure class="photo"><img src="assets/photos/dr-guy-girtel.webp" alt="Dr. Guy Girtel" width="566" height="768" loading="lazy"  decoding="async"></figure>
-          <span>Dr. Guy Girtel <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-        </a></div>
+        <h2>Meet <em>your dentists.</em></h2>
+        <p class="lede">New patients are welcome at 109 Dental.</p>
+        <div class="featured-pair"><article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#dr-kareem" aria-label="Read about Dr. Kareem Sewidan">
+            <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan" width="1179" height="2556" loading="lazy"  decoding="async"></figure>
+          </a>
+          <div>
+            <h3>Dr. Kareem <span>Sewidan</span></h3>
+            <p>A Dalhousie graduate, Dr. Kareem enjoys getting to know his patients and helping them feel at ease.</p>
+            <a class="btn btn-primary" href="./#book" data-appointment data-dentist="dr-kareem">Book with Dr. Kareem <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </article><article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#dr-steve-barkwell" aria-label="Read about Dr. Steve Barkwell">
+            <figure class="photo"><img src="assets/photos/dr-steve-barkwell.png" alt="Dr. Steve Barkwell" width="566" height="767" loading="lazy"  decoding="async"></figure>
+          </a>
+          <div>
+            <h3>Dr. Steve <span>Barkwell</span></h3>
+            <p>Dr. Steve has practised in Alberta for over 11 years. His work includes implants and Invisalign.</p>
+            <a class="btn btn-primary" href="./#book" data-appointment data-dentist="dr-steve-barkwell">Book with Dr. Steve <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </article></div>
+        <a class="text-link" href="about/">Meet our entire dental team <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
     <section class="section" id="first-visit">
@@ -246,6 +254,13 @@
     <option value="call">Please call me</option>
     <option value="office">General office question</option>
   </select>
+  <label for="dentist">Do you have a preferred dentist? <span>(optional)</span></label>
+  <select id="dentist" name="dentist" autocomplete="off">
+    <option value="">No preference</option>
+    <option value="dr-kareem">Dr. Kareem Sewidan</option>
+    <option value="dr-steve-barkwell">Dr. Steve Barkwell</option>
+    <option value="dr-guy-girtel">Dr. Guy Girtel</option>
+  </select>
   <label for="comments">Comments <span>(optional)</span></label>
   <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
   <p class="form-note" id="comments-help">Please don’t include medical, dental, insurance or other sensitive details.</p>
@@ -325,6 +340,6 @@
       <button class="offer-close" type="button" aria-label="Close offer"><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
     </div>
   </dialog>
-  <script src="js/main.js?v=aaad38612ed2" defer></script>
+  <script src="js/main.js?v=daafb8cb41b6" defer></script>
 </body>
 </html>

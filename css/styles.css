@@ -78,8 +78,6 @@ address { font-style: normal }
 .hero-grid { align-items: center }
 .photo { overflow: hidden; border-radius: 4px; background: #dfebe2 }
 .photo img { width: 100%; aspect-ratio: 1.38; object-fit: cover }
-.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px }
-.section-heading h2 { margin: 0 }
 .hero-actions, .cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 26px; margin-top: 30px }
 .btn, .text-link, .header-phone, .nav-toggle, .phone-link {
   display: inline-flex; align-items: center; justify-content: center;
@@ -253,17 +251,51 @@ summary:hover, details[open] > summary { color: var(--teal) }
 .faq summary { font-weight: 550; font-size: clamp(16px,1.28vw,19px); line-height: 1.45 }
 .faq-panel { padding: 0 25px 23px 0; color: var(--ink-soft) }
 .question-grid { grid-template-columns: .85fr 1.15fr }
-.team-grid, .portraits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 54px) }
-.portrait { display: block; text-decoration: none; color: var(--ink) }
-.portrait .photo, .team-card .photo { border-radius: 4px; background: var(--paper); margin-bottom: 24px }
-.portrait .photo img, .team-card .photo img { aspect-ratio: 1 / 1.02; object-position: 50% 6%; transition: transform .6s ease }
-.portrait:first-child .photo img, #dr-kareem .photo img { object-position: 50% 24% }
-.portrait:hover img { transform: scale(1.035) }
-.portrait span { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid #bbcbc2 }
-.portrait span, .team-card h2 { font: 465 clamp(25px, 2.2vw, 36px)/1.18 var(--serif); letter-spacing: -.03em }
-.portrait .icon { width: 20px }
-.team-card p { color: var(--ink-soft) }
-.team-card h2 { margin: 0 0 18px }
+/* Dentist introductions and full biographies */
+.team-preview { text-align: center }
+.team-preview h2 { margin-bottom: 12px }
+.team-preview .lede { margin: 0 auto }
+.featured-pair {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 88px);
+  padding-block: clamp(32px, 3.5vw, 58px); margin: 36px 0 22px;
+  border-block: 1px solid #b8cbbf;
+}
+.dentist-intro { display: grid; grid-template-columns: 42% 1fr; gap: clamp(20px, 2.3vw, 36px); align-items: center; text-align: left }
+.dentist-portrait { display: block }
+.dentist-portrait img, .dentist-profile img { aspect-ratio: 4/5; object-position: 50% 8%; transition: transform .5s ease }
+.dentist-portrait[href$="#dr-steve-barkwell"] img { scale: 1.12; transform-origin: 56% 9% }
+.dentist-portrait[href$="#dr-kareem"] img, #dr-kareem img { object-position: 50% 24% }
+.dentist-portrait:hover img { transform: scale(1.025) }
+.dentist-intro h3 { font-size: clamp(32px, 2.95vw, 48px); letter-spacing: -.04em; margin-bottom: 14px }
+.featured-pair h3 span { display: block; font-style: italic; color: var(--teal) }
+.dentist-intro p, .dentist-profile p { color: var(--ink-soft) }
+.dentist-intro p { font-size: clamp(15px, 1.15vw, 18px); max-width: 36ch }
+@media (min-width: 761px) {
+  .featured-pair .dentist-intro p { min-height: 3lh }
+}
+@media (min-width: 961px) and (max-width: 1130px) {
+  .featured-pair .dentist-intro p { min-height: 4lh }
+}
+.dentist-intro .btn { padding: 13px 18px; font-size: 14px; gap: 14px; min-height: 48px }
+.first-appointment .dentist-intro { grid-template-columns: 30% 1fr; padding-block: 26px; border-top: 1px solid var(--line) }
+.first-appointment .dentist-intro h3 { font-size: clamp(26px, 2.1vw, 34px); margin-bottom: 10px }
+.first-appointment .dentist-intro p { margin-bottom: 14px; font-size: 15px }
+.dentist-profile {
+  display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: clamp(42px, 7vw, 110px);
+  max-width: 1100px; margin-inline: auto;
+}
+.dentist-profile + .dentist-profile {
+  margin-top: clamp(48px, 5vw, 84px); border-top: 1px solid #b8cbbf; padding-top: clamp(48px, 5vw, 84px);
+}
+.dentist-profile h2 { font-size: clamp(40px, 4vw, 64px) }
+.dentist-profile p { font-size: clamp(16px, 1.25vw, 19px); max-width: 58ch }
+.dentist-profile .btn { margin-top: 10px }
+.dentist-profile img { aspect-ratio: 1/1.06 }
+#dr-steve-barkwell { grid-template-columns: 1fr 38% }
+#dr-steve-barkwell .photo { order: 1 }
+#dr-guy-girtel { grid-template-columns: 24% 1fr }
+#dr-guy-girtel h2 { font-size: clamp(32px, 3vw, 46px) }
+.about-visit .photo { margin-top: 36px }
 .location-grid { grid-template-columns: .91fr 1.09fr; align-items: stretch }
 .location-grid address { font-size: 20px; line-height: 1.55; margin: 24px 0 16px }
 .map-frame { width: 100%; height: 390px; display: block; border: 0; border-radius: 5px; background: var(--sage) }
@@ -391,8 +423,11 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .visit-strip strong { font-size: 20px }
   .visit-strip span { font-size: 12px }
   .directory, .cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px }
-  .team-card p, .hours-grid { font-size: 14px }
-  .team-card h2, .portrait span { font-size: 24px }
+  .hours-grid { font-size: 14px }
+  .featured-pair .dentist-intro { grid-template-columns: 1fr; align-content: start }
+  .featured-pair .dentist-portrait img { aspect-ratio: 1.04 }
+  .first-appointment .dentist-intro { grid-template-columns: 29% 1fr; gap: 16px }
+  .dentist-intro .btn { font-size: 14px; padding-inline: 13px; gap: 10px }
   .footer-grid { gap: 32px; font-size: 14px }
   .form-card { padding: 22px }
   .location-grid { grid-template-columns: 1fr 1fr }
@@ -404,8 +439,7 @@ summary:hover, details[open] > summary { color: var(--teal) }
   :root { --gutter: clamp(20px, 5.6vw, 34px); --header: 70px }
   html { scroll-padding-bottom: 82px }
   .section { padding-block: 58px }
-  .two-col, .location-grid, .hero-grid, .team-grid { grid-template-columns: minmax(0, 1fr); gap: 36px }
-  .section-heading { flex-direction: column; align-items: start; gap: 4px; margin-bottom: 26px }
+  .two-col, .location-grid, .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px }
   .hero-grid h1, h1 { font-size: clamp(40px, 9vw, 60px); line-height: 1.08; overflow-wrap: anywhere }
   .home .section h2 { font-size: clamp(38px, 9vw, 52px) }
   .hero-copy { width: 100% }
@@ -437,15 +471,20 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .care-index { padding-top: 0 }
   .care-index summary { padding-block: 22px 18px }
   .care-links { gap: 0 18px }
-  .portraits { display: block }
-  .portrait { display: flex; gap: 18px; align-items: center; border-top: 1px solid #becfc3; padding: 15px 0 }
-  .portrait:last-child { border-bottom: 1px solid #becfc3 }
-  .portrait span { flex: 1; border: 0; padding: 0; font-size: clamp(21px, 5.52vw, 28px) }
-  .portrait .photo { width: clamp(64px, 18vw, 96px); margin: 0; border-radius: 50% }
-  .team-card .photo { max-width: 380px }
-  .team-card h2 { font-size: 32px }
-  .team-card p { font-size: 16px }
-  .team-grid { gap: 50px }
+  .featured-pair { display: block; padding: 0; margin-block: 26px 16px }
+  .featured-pair .dentist-intro, .first-appointment .dentist-intro {
+    grid-template-columns: 32% minmax(0, 1fr); gap: 18px; padding-block: 26px;
+  }
+  .featured-pair .dentist-intro + .dentist-intro { border-top: 1px solid #b8cbbf }
+  .featured-pair .dentist-portrait img { aspect-ratio: 4/5 }
+  .featured-pair h3 span { display: inline }
+  .dentist-intro h3, .first-appointment .dentist-intro h3 { font-size: clamp(26px, 5.2vw, 34px); margin-bottom: 10px }
+  .dentist-intro p, .first-appointment .dentist-intro p { margin-bottom: 14px; font-size: 15px; line-height: 1.5 }
+  .dentist-profile, #dr-steve-barkwell, #dr-guy-girtel { grid-template-columns: 1fr; gap: 26px; max-width: 510px }
+  #dr-steve-barkwell .photo { order: initial }
+  .dentist-profile h2 { font-size: clamp(34px, 8vw, 46px) }
+  .dentist-profile .photo { width: min(100%, 375px) }
+  #dr-guy-girtel .photo { width: min(66%, 245px) }
   .guide-grid > .photo { position: static }
   .guide-grid .photo img { aspect-ratio: 1.42 }
   .map-frame, .location-grid .map-frame { min-height: 0; height: 310px }
@@ -477,6 +516,9 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .scrolled .header-cta > .btn { display: none }
 }
 @media (max-width: 580px) {
+  .dentist-intro .btn { font-size: 13px; gap: 8px; padding-inline: 12px }
+  .dentist-intro .btn .icon { width: 17px }
+  .about-visit .photo { display: none }
   .directory, .cards { grid-template-columns: minmax(0,1fr); margin-block: 36px }
   .header-inner { gap: 6px }
   .header-cta { gap: 4px }
@@ -491,6 +533,8 @@ summary:hover, details[open] > summary { color: var(--teal) }
   .form-card select { padding-inline: 8px }
 }
 @media (max-width: 370px) {
+  .dentist-intro .btn .icon { display: none }
+  .dentist-intro .btn { padding-inline: 8px }
   .logo img { width: 112px }
   .header-cta .btn { padding-inline: 9px; font-size: 12px }
   .header-cta { gap: 0 }

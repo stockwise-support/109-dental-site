@@ -83,7 +83,7 @@ Verification: run `python tools/check_site.py`, `node tools/check_base_paths.mjs
 
 ## November 12 enquiry form
 
-All 12 contact/appointment forms use api/enquiry.php instead of FormSubmit. The fixed recipient is 109dentaloffice@gmail.com, the sender is website@109dental.ca, and a validated visitor email is Reply-To. Hostinger native PHP mail is used; no credentials are needed or committed. PHP 8.1+ and mbstring are required. Session cookies require HTTPS. Only the production domain and the currently assigned blueviolet-rhinoceros preview host are allowed.
+All 13 enquiry forms use api/enquiry.php. The optional dentist preference appears in the message body and can be changed before sending. The fixed recipient is 109dentaloffice@gmail.com, the sender is website@109dental.ca, and a validated visitor email is Reply-To. Hostinger uses native PHP mail. No credentials are needed or committed. PHP 8.1+ and mbstring are required. Session cookies require HTTPS. Only the production domain and the currently assigned blueviolet-rhinoceros preview host are allowed.
 
 The server validates all fields, rejects control characters in header inputs, checks a session-bound CSRF token and same-origin header, uses a honeypot, and limits accepted attempts to five per IP/hour, five globally/minute and 80/day. A locked, private file outside public_html stores keyed hashes, timestamps and outcomes, not enquiry content. Failed/uncertain attempts cannot silently resend. Identical content is suppressed for one hour; request IDs for 24 hours. Expired records are removed on the next processed enquiry. Client requests do not contain query parameters or enquiry analytics. No application request-content logging is used.
 

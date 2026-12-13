@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=b0aecfbdcad8">
+  <link rel="stylesheet" href="css/styles.css?v=d4a3feb3753c">
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I bring to my first appointment?", "acceptedAnswer": {"@type": "Answer", "text": "Bring government photo ID, dental insurance or CDCP information, a list of medications, and any recent dental records if you have them."}}, {"@type": "Question", "name": "Do you accept CDCP?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We accept the Canadian Dental Care Plan. We will help you use your coverage and explain any portion that may not be covered."}}, {"@type": "Question", "name": "Do you take new patients who live near campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our clinic is near the University of Alberta, with free parking at the building."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://109dental.ca/"}, {"@type": "ListItem", "position": 2, "name": "New patients", "item": "https://109dental.ca/new-patients/"}]}</script>
@@ -97,9 +97,33 @@
         </div>
       </div>
     </section>
-    <section class="section" id="book">
-      <div class="container two-col">
-        
+    <section class="section">
+      <div class="container two-col first-appointment">
+        <div>
+          <h2>Who would you <em>like to see?</em></h2>
+          <p>Choose a dentist below or leave “No preference” on the form. We’ll get in touch to confirm a time.</p>
+          <article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#dr-kareem" aria-label="Read about Dr. Kareem Sewidan">
+            <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan" width="1179" height="2556" loading="lazy"  decoding="async"></figure>
+          </a>
+          <div>
+            <h3>Dr. Kareem <span>Sewidan</span></h3>
+            <p>A Dalhousie graduate, Dr. Kareem enjoys getting to know his patients and helping them feel at ease.</p>
+            <a class="btn btn-primary" href="new-patients/#book" data-appointment data-dentist="dr-kareem">Book with Dr. Kareem <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </article><article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#dr-steve-barkwell" aria-label="Read about Dr. Steve Barkwell">
+            <figure class="photo"><img src="assets/photos/dr-steve-barkwell.png" alt="Dr. Steve Barkwell" width="566" height="767" loading="lazy"  decoding="async"></figure>
+          </a>
+          <div>
+            <h3>Dr. Steve <span>Barkwell</span></h3>
+            <p>Dr. Steve has practised in Alberta for over 11 years. His work includes implants and Invisalign.</p>
+            <a class="btn btn-primary" href="new-patients/#book" data-appointment data-dentist="dr-steve-barkwell">Book with Dr. Steve <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+          <a class="text-link" href="about/">Meet our entire dental team <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div id="book">
 <form class="form-card" data-booking-form action="api/enquiry.php" method="POST">
   <h2>How can we help?</h2>
   <p class="form-note">Leave a few details and our team will get in touch.</p>
@@ -124,6 +148,13 @@
     <option value="call">Please call me</option>
     <option value="office">General office question</option>
   </select>
+  <label for="dentist">Do you have a preferred dentist? <span>(optional)</span></label>
+  <select id="dentist" name="dentist" autocomplete="off">
+    <option value="">No preference</option>
+    <option value="dr-kareem">Dr. Kareem Sewidan</option>
+    <option value="dr-steve-barkwell">Dr. Steve Barkwell</option>
+    <option value="dr-guy-girtel">Dr. Guy Girtel</option>
+  </select>
   <label for="comments">Comments <span>(optional)</span></label>
   <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
   <p class="form-note" id="comments-help">Please don’t include medical, dental, insurance or other sensitive details.</p>
@@ -133,10 +164,13 @@
   <p class="form-note">For urgent concerns, please call <a href="tel:+17804355300">(780) 435-5300</a>. Sending this form does not confirm an appointment. Our team will follow up with you.</p>
   <p class="form-note form-alternative">If you cannot send the form, call <a href="tel:+17804355300">(780) 435-5300</a> or email <a href="mailto:109dentaloffice@gmail.com">109dentaloffice@gmail.com</a>. Please keep emails to general office enquiries. <a href="privacy/">Privacy information</a></p>
 </form>
-
-        <div>
-          <h2>Questions new patients ask</h2>
-          <div class="faq">
+</div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container two-col question-grid">
+        <h2>Questions new patients ask</h2>
+        <div class="faq">
 
             <div class="faq-item">
               <details><summary>What should I bring to my first appointment?</summary>
@@ -156,7 +190,6 @@
             </div>
             
 </div>
-        </div>
       </div>
     </section>
     
@@ -227,6 +260,6 @@
       <button class="offer-close" type="button" aria-label="Close offer"><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
     </div>
   </dialog>
-  <script src="js/main.js?v=aaad38612ed2" defer></script>
+  <script src="js/main.js?v=daafb8cb41b6" defer></script>
 </body>
 </html>

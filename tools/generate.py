@@ -178,6 +178,7 @@ def sticky_bar() -> str:
 
 
 def booking_form(default_reason: str = "other", heading: str = "Request an appointment") -> str:
+    dentist_options = "\n    ".join(f'<option value="{slug}">{esc(name)}</option>' for slug, name, _ in DENTISTS)
     return f"""
 <form class="form-card" data-booking-form action="{u('/api/enquiry.php')}" method="POST">
   <h2>How can we help?</h2>
@@ -202,6 +203,11 @@ def booking_form(default_reason: str = "other", heading: str = "Request an appoi
     <option value="change">Change an appointment</option>
     <option value="call">Please call me</option>
     <option value="office">General office question</option>
+  </select>
+  <label for="dentist">Do you have a preferred dentist? <span>(optional)</span></label>
+  <select id="dentist" name="dentist" autocomplete="off">
+    <option value="">No preference</option>
+    {dentist_options}
   </select>
   <label for="comments">Comments <span>(optional)</span></label>
   <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
@@ -500,6 +506,37 @@ DENTISTS = [
     ("dr-guy-girtel", "Dr. Guy Girtel", "dr-guy-girtel.webp"),
 ]
 
+FEATURED_DENTISTS = {
+    "dr-kareem": ("Dr. Kareem", "A Dalhousie graduate, Dr. Kareem enjoys getting to know his patients and helping them feel at ease."),
+    "dr-steve-barkwell": ("Dr. Steve", "Dr. Steve has practised in Alberta for over 11 years. His work includes implants and Invisalign."),
+}
+
+
+def dentist_button(slug):
+    short_name, _ = FEATURED_DENTISTS[slug]
+    return f'<a class="btn btn-primary" href="#book" data-appointment data-dentist="{slug}">Book with {short_name} {icon("arrow")}</a>'
+
+
+def featured_dentists():
+    rows = []
+    for slug, name, filename in DENTISTS:
+        if slug not in FEATURED_DENTISTS:
+            continue
+        _, intro = FEATURED_DENTISTS[slug]
+        first, last = name.rsplit(" ", 1)
+        rows.append(f'''<article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#{slug}" aria-label="Read about {name}">
+            {photo(name, src="/assets/photos/" + filename)}
+          </a>
+          <div>
+            <h3>{first} <span>{last}</span></h3>
+            <p>{esc(intro)}</p>
+            {dentist_button(slug)}
+          </div>
+        </article>''')
+    return "".join(rows)
+
+
 CARE_PATHS = [
     ("Checkups & cleanings", "Book an exam, a cleaning or both. If it’s been a while, let us know when you call.",
      [("Dental checkups", "dental-checkups"), ("Teeth cleaning", "teeth-cleaning"), ("Family dentistry", "family-dentistry")]),
@@ -525,12 +562,6 @@ def care_paths():
 
 
 def home():
-    portraits = "".join(
-        f'''<a class="portrait" href="about/#{slug}">
-          {photo(name, src="/assets/photos/" + filename)}
-          <span>{name} {icon("diagonal")}</span>
-        </a>''' for slug, name, filename in DENTISTS
-    )
     body = f"""
     <section class="home-hero" aria-labelledby="home-title">
       <div class="tour" data-tour>
@@ -575,13 +606,12 @@ def home():
         </div>
       </div>
     </section>
-    <section class="section section-alt team-preview">
+    <section class="section section-alt team-preview" id="dentists">
       <div class="container">
-        <div class="section-heading">
-          <div><p class="kicker">109 Dental</p><h2>Meet <em>your dentists.</em></h2></div>
-          <a class="text-link" href="about/">About our team {icon("arrow")}</a>
-        </div>
-        <div class="portraits">{portraits}</div>
+        <h2>Meet <em>your dentists.</em></h2>
+        <p class="lede">New patients are welcome at 109 Dental.</p>
+        <div class="featured-pair">{featured_dentists()}</div>
+        <a class="text-link" href="about/">Meet our entire dental team {icon("arrow")}</a>
       </div>
     </section>
     <section class="section" id="first-visit">
@@ -629,34 +659,42 @@ def about():
       <div class="container">
         {crumbs([("/", "Home"), ("/about/", "About")])}
         <h1>Meet <em>your dentists.</em></h1>
-        <p class="lede">Get to know Dr. Kareem Sewidan, Dr. Steve Barkwell and Dr. Guy Girtel at our family dental clinic in Queen Alexandra, Edmonton.</p>
+        <p class="lede">New to 109 Dental? You can request a dentist by name or leave the choice open. Our team will call or email to arrange a time.</p>
       </div>
     </section>
-    <section class="section section-alt">
-      <div class="container team-grid">
-        <article class="card team-card" id="dr-kareem">
-          {photo("Dr. Kareem Sewidan of 109 Dental", src="/assets/photos/dr-kareem.png")}
-          <h2>Dr. Kareem Sewidan</h2>
-          <p>Dr. Kareem Sewidan studied dentistry at Dalhousie University. He enjoys getting to know his patients and building connections that help make each appointment feel comfortable and relaxed.</p>
-          <p>Outside the clinic, he enjoys playing sports, working out and spending time with his family. He also loves learning about different cultures and places around the world.</p>
+    <section class="section section-alt team-profiles" aria-label="Dentist profiles">
+      <div class="container">
+        <article class="dentist-profile" id="dr-kareem">
+          {photo("Dr. Kareem Sewidan of 109 Dental", src="/assets/photos/dr-kareem.png", eager=True)}
+          <div>
+            <h2>Dr. Kareem <em>Sewidan</em></h2>
+            <p>Dr. Kareem studied dentistry at Dalhousie University. One of his favourite parts of the job is getting to know the person in the chair. He wants each visit to be as comfortable and enjoyable as possible.</p>
+            <p>He loves hearing about other places and cultures. Outside the clinic, he plays sports, works out and spends time with his family.</p>
+            {dentist_button("dr-kareem")}
+          </div>
         </article>
-        <article class="card team-card" id="dr-steve-barkwell">
+        <article class="dentist-profile" id="dr-steve-barkwell">
           {photo("Dr. Steve Barkwell of 109 Dental", src="/assets/photos/dr-steve-barkwell.png")}
-          <h2>Dr. Steve Barkwell</h2>
-          <p>Dr. Barkwell was born in Edmonton and completed biochemistry and dentistry degrees at UBC. He has practised in Alberta for more than 11 years.</p>
-          <p>He provides a wide range of general care, including implants, Invisalign, children's dentistry, wisdom teeth, and TMJ-related treatment.</p>
+          <div>
+            <h2>Dr. Steve <em>Barkwell</em></h2>
+            <p>Born in Edmonton, Dr. Steve earned degrees in biochemistry and dentistry at the University of British Columbia. He has practised in Alberta for more than 11 years.</p>
+            <p>Dr. Steve sees children and adults. His work includes dental implants, Invisalign, wisdom teeth and treatment for jaw joint problems.</p>
+            {dentist_button("dr-steve-barkwell")}
+          </div>
         </article>
-        <article class="card team-card" id="dr-guy-girtel">
+        <article class="dentist-profile" id="dr-guy-girtel">
           {photo("Dr. Guy Girtel of 109 Dental", src="/assets/photos/dr-guy-girtel.webp")}
-          <h2>Dr. Guy Girtel</h2>
-          <p>Dr. Girtel has served Edmonton patients for more than 25 years, with a focus on general and family dentistry. Patients often know him from the long-running practice on 109 Street.</p>
-          <p>He is known for a calm, careful approach.</p>
+          <div>
+            <h2>Dr. Guy <em>Girtel</em></h2>
+            <p>Dr. Girtel has served Edmonton patients for more than 25 years, with a focus on general and family dentistry. Many patients know him from the practice on 109 Street.</p>
+            <p>He is known for a calm, careful approach.</p>
+          </div>
         </article>
       </div>
     </section>
     <section class="section">
       <div class="container two-col">
-        <div>
+        <div class="about-visit">
           <h2>What to expect</h2>
           <p>We are a general dental clinic for families, students, and long-time patients. We accept new patients and the Canadian Dental Care Plan. Direct billing is available for many insurance plans.</p>
           <p>Visit us at Suite 204, 7125 109 St NW.</p>
@@ -664,8 +702,9 @@ def about():
             <a class="btn btn-primary" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
             <a class="btn btn-secondary" href="/new-patients/">New patient information</a>
           </div>
+          {photo("Reception at 109 Dental, with the curved front desk and waiting chairs", src="/assets/photos/reception.webp")}
         </div>
-        {photo("Reception at 109 Dental, with the curved front desk and waiting chairs", src="/assets/photos/reception.webp")}
+        <div id="book">{booking_form()}</div>
       </div>
     </section>
     """
@@ -824,13 +863,21 @@ def new_patients():
         </div>
       </div>
     </section>
-    <section class="section" id="book">
-      <div class="container two-col">
-        {booking_form("new-patient", "Book as a new patient")}
+    <section class="section">
+      <div class="container two-col first-appointment">
         <div>
-          <h2>Questions new patients ask</h2>
-          {faq_block(NP_FAQS)}
+          <h2>Who would you <em>like to see?</em></h2>
+          <p>Choose a dentist below or leave “No preference” on the form. We’ll get in touch to confirm a time.</p>
+          {featured_dentists()}
+          <a class="text-link" href="about/">Meet our entire dental team {icon("arrow")}</a>
         </div>
+        <div id="book">{booking_form("new-patient", "Book as a new patient")}</div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container two-col question-grid">
+        <h2>Questions new patients ask</h2>
+        {faq_block(NP_FAQS)}
       </div>
     </section>
     """
@@ -1256,7 +1303,7 @@ def legal():
         <section class="section"><div class="container narrow">
         {crumbs([("/", "Home"), ("/privacy/", "Privacy")])}
         <h1>Privacy</h1>
-        <p>We collect your name, phone number, email address, enquiry type and optional comments so the office can respond to your request. Please do not include medical, dental, insurance or other sensitive details.</p>
+        <p>We collect your name, phone number, email address and enquiry type so the office can respond to your request. If you choose a preferred dentist or leave comments, we include those in the email to the office. Please do not include medical, dental, insurance or other sensitive details.</p>
         <p>Enquiries are processed on our Hostinger website server and sent by email to {BOOKING_EMAIL}. Your email address is used as the reply-to address. FormSubmit is no longer used by this form. Sending an enquiry does not confirm an appointment.</p>
         <p>We use session storage in your browser to show the checkup and cleaning offer once per tab. It records only that the offer has appeared.</p>
         <p>The form uses a secure session cookie to prevent forged requests. For spam and duplicate protection, the server keeps keyed hashes, timestamps and delivery outcomes for up to 24 hours of active use; expired records are removed when the next enquiry is processed. These records do not contain the enquiry text or raw contact details. The form does not put enquiry content into URLs, analytics or application logs.</p>

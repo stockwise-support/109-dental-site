@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=b0aecfbdcad8">
+  <link rel="stylesheet" href="css/styles.css?v=d4a3feb3753c">
   
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -89,34 +89,42 @@
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <span>About</span></nav>
         <h1>Meet <em>your dentists.</em></h1>
-        <p class="lede">Get to know Dr. Kareem Sewidan, Dr. Steve Barkwell and Dr. Guy Girtel at our family dental clinic in Queen Alexandra, Edmonton.</p>
+        <p class="lede">New to 109 Dental? You can request a dentist by name or leave the choice open. Our team will call or email to arrange a time.</p>
       </div>
     </section>
-    <section class="section section-alt">
-      <div class="container team-grid">
-        <article class="card team-card" id="dr-kareem">
-          <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan of 109 Dental" width="1179" height="2556" loading="lazy"  decoding="async"></figure>
-          <h2>Dr. Kareem Sewidan</h2>
-          <p>Dr. Kareem Sewidan studied dentistry at Dalhousie University. He enjoys getting to know his patients and building connections that help make each appointment feel comfortable and relaxed.</p>
-          <p>Outside the clinic, he enjoys playing sports, working out and spending time with his family. He also loves learning about different cultures and places around the world.</p>
+    <section class="section section-alt team-profiles" aria-label="Dentist profiles">
+      <div class="container">
+        <article class="dentist-profile" id="dr-kareem">
+          <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan of 109 Dental" width="1179" height="2556" loading="eager" fetchpriority=high decoding="async"></figure>
+          <div>
+            <h2>Dr. Kareem <em>Sewidan</em></h2>
+            <p>Dr. Kareem studied dentistry at Dalhousie University. One of his favourite parts of the job is getting to know the person in the chair. He wants each visit to be as comfortable and enjoyable as possible.</p>
+            <p>He loves hearing about other places and cultures. Outside the clinic, he plays sports, works out and spends time with his family.</p>
+            <a class="btn btn-primary" href="about/#book" data-appointment data-dentist="dr-kareem">Book with Dr. Kareem <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
         </article>
-        <article class="card team-card" id="dr-steve-barkwell">
+        <article class="dentist-profile" id="dr-steve-barkwell">
           <figure class="photo"><img src="assets/photos/dr-steve-barkwell.png" alt="Dr. Steve Barkwell of 109 Dental" width="566" height="767" loading="lazy"  decoding="async"></figure>
-          <h2>Dr. Steve Barkwell</h2>
-          <p>Dr. Barkwell was born in Edmonton and completed biochemistry and dentistry degrees at UBC. He has practised in Alberta for more than 11 years.</p>
-          <p>He provides a wide range of general care, including implants, Invisalign, children's dentistry, wisdom teeth, and TMJ-related treatment.</p>
+          <div>
+            <h2>Dr. Steve <em>Barkwell</em></h2>
+            <p>Born in Edmonton, Dr. Steve earned degrees in biochemistry and dentistry at the University of British Columbia. He has practised in Alberta for more than 11 years.</p>
+            <p>Dr. Steve sees children and adults. His work includes dental implants, Invisalign, wisdom teeth and treatment for jaw joint problems.</p>
+            <a class="btn btn-primary" href="about/#book" data-appointment data-dentist="dr-steve-barkwell">Book with Dr. Steve <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
         </article>
-        <article class="card team-card" id="dr-guy-girtel">
+        <article class="dentist-profile" id="dr-guy-girtel">
           <figure class="photo"><img src="assets/photos/dr-guy-girtel.webp" alt="Dr. Guy Girtel of 109 Dental" width="566" height="768" loading="lazy"  decoding="async"></figure>
-          <h2>Dr. Guy Girtel</h2>
-          <p>Dr. Girtel has served Edmonton patients for more than 25 years, with a focus on general and family dentistry. Patients often know him from the long-running practice on 109 Street.</p>
-          <p>He is known for a calm, careful approach.</p>
+          <div>
+            <h2>Dr. Guy <em>Girtel</em></h2>
+            <p>Dr. Girtel has served Edmonton patients for more than 25 years, with a focus on general and family dentistry. Many patients know him from the practice on 109 Street.</p>
+            <p>He is known for a calm, careful approach.</p>
+          </div>
         </article>
       </div>
     </section>
     <section class="section">
       <div class="container two-col">
-        <div>
+        <div class="about-visit">
           <h2>What to expect</h2>
           <p>We are a general dental clinic for families, students, and long-time patients. We accept new patients and the Canadian Dental Care Plan. Direct billing is available for many insurance plans.</p>
           <p>Visit us at Suite 204, 7125 109 St NW.</p>
@@ -124,8 +132,50 @@
             <a class="btn btn-primary" href="tel:+17804355300">Call (780) 435-5300</a>
             <a class="btn btn-secondary" href="new-patients/">New patient information</a>
           </div>
+          <figure class="photo"><img src="assets/photos/reception.webp" alt="Reception at 109 Dental, with the curved front desk and waiting chairs" width="1400" height="934" loading="lazy"  decoding="async"></figure>
         </div>
-        <figure class="photo"><img src="assets/photos/reception.webp" alt="Reception at 109 Dental, with the curved front desk and waiting chairs" width="1400" height="934" loading="lazy"  decoding="async"></figure>
+        <div id="book">
+<form class="form-card" data-booking-form action="api/enquiry.php" method="POST">
+  <h2>How can we help?</h2>
+  <p class="form-note">Leave a few details and our team will get in touch.</p>
+  <input type="hidden" name="csrf" value="">
+  <input type="hidden" name="request_id" value="">
+  <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="form-fields">
+  <label for="name">Your name <span>(required)</span></label>
+  <input id="name" name="name" type="text" maxlength="120" required autocomplete="name">
+  <div>
+  <label for="phone">Phone number <span>(required)</span></label>
+  <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="40" required autocomplete="tel">
+  </div><div>
+  <label for="email">Email address <span>(required)</span></label>
+  <input id="email" name="email" type="email" inputmode="email" maxlength="254" required autocomplete="email">
+  </div></div>
+  <label for="reason">What can we help you with? <span>(required)</span></label>
+  <select id="reason" name="reason" required>
+    <option value="">Please choose</option>
+    <option value="appointment">Request an appointment</option>
+    <option value="change">Change an appointment</option>
+    <option value="call">Please call me</option>
+    <option value="office">General office question</option>
+  </select>
+  <label for="dentist">Do you have a preferred dentist? <span>(optional)</span></label>
+  <select id="dentist" name="dentist" autocomplete="off">
+    <option value="">No preference</option>
+    <option value="dr-kareem">Dr. Kareem Sewidan</option>
+    <option value="dr-steve-barkwell">Dr. Steve Barkwell</option>
+    <option value="dr-guy-girtel">Dr. Guy Girtel</option>
+  </select>
+  <label for="comments">Comments <span>(optional)</span></label>
+  <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
+  <p class="form-note" id="comments-help">Please don’t include medical, dental, insurance or other sensitive details.</p>
+  <button class="btn btn-primary" type="submit" disabled>Send enquiry</button>
+  <p data-form-status role="status" aria-live="polite" aria-atomic="true">Preparing secure form…</p>
+  <noscript><p>Please enable JavaScript to use the secure form, or contact us by phone or email below.</p></noscript>
+  <p class="form-note">For urgent concerns, please call <a href="tel:+17804355300">(780) 435-5300</a>. Sending this form does not confirm an appointment. Our team will follow up with you.</p>
+  <p class="form-note form-alternative">If you cannot send the form, call <a href="tel:+17804355300">(780) 435-5300</a> or email <a href="mailto:109dentaloffice@gmail.com">109dentaloffice@gmail.com</a>. Please keep emails to general office enquiries. <a href="privacy/">Privacy information</a></p>
+</form>
+</div>
       </div>
     </section>
     
@@ -196,6 +246,6 @@
       <button class="offer-close" type="button" aria-label="Close offer"><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
     </div>
   </dialog>
-  <script src="js/main.js?v=aaad38612ed2" defer></script>
+  <script src="js/main.js?v=daafb8cb41b6" defer></script>
 </body>
 </html>

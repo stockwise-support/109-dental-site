@@ -153,7 +153,12 @@
       if (offer && offer.open) offer.close();
       if (!form) return;
       event.preventDefault();
-      if (!form.elements.reason.value) form.elements.reason.value = "appointment";
+      if (link.dataset.dentist) {
+        form.elements.dentist.value = link.dataset.dentist;
+        form.elements.reason.value = "appointment";
+      } else if (!form.elements.reason.value) {
+        form.elements.reason.value = "appointment";
+      }
       form.scrollIntoView({behavior:"instant",block:"start"});
       form.elements.name.focus({preventScroll:true});
     });
