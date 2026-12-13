@@ -379,7 +379,7 @@ def visit_offer():
       <div class="offer-copy">
         <p class="kicker">A gift from 109 Dental</p>
         <h2 id="offer-title">Free electric toothbrush <em>or water pick</em></h2>
-        <p id="offer-terms">Choose one with every checkup and cleaning.</p>
+        <p id="offer-terms">Choose one with your new patient exam and cleaning.</p>
         <a class="btn btn-primary" data-appointment href="{u('/contact/#book')}" autofocus>Book a Visit {icon("arrow")}</a>
       </div>
       <button class="offer-close" type="button" aria-label="Close offer">{icon("close")}</button>
