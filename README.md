@@ -24,12 +24,10 @@ Production mode removes the preview banner and general noindex rule. Thank-you a
 
 ## Design and interactions
 
-- Warm off-white, deep teal, serif headings, and real clinic photography.
-- Responsive navigation, fixed mobile Call / Request a visit buttons, and a scrollable mobile menu with Escape/outside-click dismissal.
-- Native details/summary FAQs remain usable without JavaScript.
-- Page-qualified booking and skip anchors work with the shared base tag.
-- Campaign parameters stay in same-site navigation. No new cookies, storage, analytics or Meta IDs were added.
-- Appointment forms POST to FormSubmit at 109dentaloffice@gmail.com. The public contact address remains dental_appointment@shaw.ca. No real test request has been sent.
+- The homepage pairs existing clinic photographs with a manual photo tour. The building illustration is in `assets/109-street.svg`. Newsreader and DM Sans are hosted locally with their licences in `assets/fonts/`.
+- The booking prompt uses session storage to appear once per tab. On phones, the bottom call and booking buttons appear after scrolling and stay out of the form's way.
+- The treatment directory filters on the device using service labels and patient wording in `services_hub()`. The full directory and question panels remain available without JavaScript.
+- Booking shortcuts use the current page's form when available. The forms send requests to `api/enquiry.php` over HTTPS for delivery to 109dentaloffice@gmail.com. The public contact address remains dental_appointment@shaw.ca.
 
 ## Base paths and review links
 

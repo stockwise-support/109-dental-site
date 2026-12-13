@@ -2,87 +2,179 @@
   "use strict";
 
   var nav = document.querySelector("[data-nav]");
+  if (document.querySelector(".sticky-bar")) {
+    function updateBar() {
+      document.body.classList.toggle("scrolled", window.scrollY > 420);
+    }
+    updateBar();
+    window.addEventListener("scroll", updateBar, {passive:true});
+  }
   var toggle = document.querySelector("[data-nav-toggle]");
   var yearNodes = document.querySelectorAll("[data-year]");
   var form = document.querySelector("[data-booking-form]");
+  if (form && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle("form-visible", entries[0].isIntersecting);
+    }).observe(form);
+  }
 
   yearNodes.forEach(function (node) {
     node.textContent = String(new Date().getFullYear());
   });
 
+  var disclosure = document.querySelector("[data-submenu-toggle]");
   if (toggle && nav) {
+    var submenu = disclosure && disclosure.nextElementSibling;
+    function setServices(open) {
+      if (!submenu) return;
+      submenu.hidden = !open;
+      disclosure.setAttribute("aria-expanded", String(open));
+      disclosure.setAttribute("aria-label", open ? "Hide services" : "Show services");
+    }
     function closeMenu() {
+      setServices(false);
       nav.classList.remove("is-open");
       document.body.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");
     }
     toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.classList.toggle("nav-open", open);
+      if (nav.classList.contains("is-open")) return closeMenu();
+      nav.classList.add("is-open");
+      document.body.classList.add("nav-open");
+      toggle.setAttribute("aria-expanded", "true");
+      nav.querySelector("a").focus({preventScroll:true});
     });
-
+    if (disclosure) {
+      disclosure.addEventListener("click", function () { setServices(submenu.hidden); });
+      window.matchMedia("(max-width: 960px)").addEventListener("change", closeMenu);
+    }
     nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("nav-open");
-      });
+      link.addEventListener("click", closeMenu);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      if (event.key !== "Escape") return;
+      if (submenu && !submenu.hidden) {
+        setServices(false);
+        disclosure.focus();
+      } else if (nav.classList.contains("is-open")) {
         closeMenu();
         toggle.focus();
+      } else if (welcome && !welcome.hidden) {
+        hideInvitation();
       }
     });
-    document.addEventListener("click", function (event) {
+    function dismissMenus(event) {
       if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
-    });
+      else if (disclosure && !disclosure.parentElement.contains(event.target)) setServices(false);
+    }
+    document.addEventListener("click", dismissMenus);
+    document.addEventListener("focusin", dismissMenus);
   }
 
-  document.querySelectorAll("[data-submenu-toggle]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var expanded = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", expanded ? "false" : "true");
-      var menu = button.nextElementSibling;
-      if (menu) {
-        menu.hidden = expanded;
-      }
+  var tour = document.querySelector("[data-tour]");
+  if (tour) {
+    var controls = document.querySelector(".tour-controls");
+    var frames = tour.querySelectorAll(".tour-slide");
+    var frame = 0;
+    function showFrame(step) {
+      frames[frame].classList.remove("is-current");
+      frames[frame].setAttribute("aria-hidden", "true");
+      frame = (frame + step + frames.length) % frames.length;
+      frames[frame].classList.add("is-current");
+      frames[frame].removeAttribute("aria-hidden");
+      controls.querySelector("[data-tour-caption]").textContent =
+        String(frame + 1).padStart(2, "0") + " / " + String(frames.length).padStart(2, "0") +
+        "   " + frames[frame].dataset.caption;
+    }
+    controls.querySelectorAll("[data-step]").forEach(function (button) {
+      button.addEventListener("click", function () { showFrame(Number(button.dataset.step)); });
     });
-  });
+    controls.hidden = false;
+    var touchStart;
+    tour.parentElement.addEventListener("touchstart", function (event) {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    tour.parentElement.addEventListener("touchend", function (event) {
+      if (!touchStart) return;
+      var dx = event.changedTouches[0].clientX - touchStart.clientX;
+      var dy = event.changedTouches[0].clientY - touchStart.clientY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy)) showFrame(dx < 0 ? 1 : -1);
+      touchStart = null;
+    }, {passive:true});
+  }
+
+  var search = document.querySelector("[data-service-search]");
+  if (search) {
+    var input = search.querySelector("input");
+    var groups = document.querySelectorAll(".care-group");
+    var normalize = function (value) {
+      return value.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g," ").trim().replace(/([a-z]{3,})s\b/g, "$1");
+    };
+    function filterServices() {
+      var terms = normalize(input.value).split(" ");
+      var count = 0;
+      groups.forEach(function (group) {
+        var category = group.querySelector("h2").textContent;
+        var found = false;
+        group.querySelectorAll("li").forEach(function (item) {
+          var words = normalize([category, item.textContent, item.dataset.terms, item.querySelector("a").getAttribute("href")].join(" "));
+          var match = terms.every(function (term) { return words.includes(term); });
+          item.hidden = !match;
+          if (match) { count++; found = true; }
+        });
+        group.hidden = !found;
+      });
+      search.querySelector("[role=status]").textContent = !input.value.trim() ? "" :
+        count ? count + (count === 1 ? " result" : " results") : "No match. Try another word or call (780) 435-5300.";
+    }
+    input.addEventListener("input", filterServices);
+    search.hidden = false;
+    filterServices();
+  }
 
   var welcome = document.querySelector("[data-welcome-popup]");
-  if (welcome && typeof welcome.showModal === "function") {
-    var welcomeKey = "109-welcome-seen-v1";
-    var seen = false;
-    try { seen = sessionStorage.getItem(welcomeKey) === "1"; } catch (_) { /* Storage may be disabled. */ }
-    var previousFocus = document.activeElement;
-    function closeWelcome() { welcome.close(); }
-    welcome.querySelector("[data-welcome-close]").addEventListener("click", closeWelcome);
-    welcome.addEventListener("click", function (event) {
-      var bounds = welcome.getBoundingClientRect();
-      if (event.target === welcome && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) closeWelcome();
-    });
-    welcome.addEventListener("close", function () {
-      document.body.classList.remove("welcome-open");
-      if (previousFocus && previousFocus !== document.body && previousFocus.isConnected) previousFocus.focus();
-    });
-    welcome.querySelector("[data-welcome-book]").addEventListener("click", function (event) {
-      try { sessionStorage.setItem(welcomeKey, "1"); } catch (_) { /* Navigation still works. */ }
-      closeWelcome();
-      if (form) {
-        event.preventDefault();
-        form.elements.reason.value = "appointment";
-        form.scrollIntoView({behavior:"instant",block:"start"});
-        form.elements.name.focus({preventScroll:true});
-      }
-    });
-    // Show immediately on arrival, once per tab session; never interrupt a direct booking link.
-    if (!seen && window.location.hash !== "#book") {
-      welcome.showModal();
-      document.body.classList.add("welcome-open");
-      try { sessionStorage.setItem(welcomeKey, "1"); } catch (_) { /* No persistent tracking. */ }
+  function hideInvitation() {
+    if (!welcome || welcome.hidden) return;
+    var restore = welcome.contains(document.activeElement);
+    welcome.hidden = true;
+    document.body.classList.remove("invitation-open");
+    if (restore) {
+      var target = document.querySelector(".header-cta [data-appointment]");
+      if (!target.getClientRects().length) target = document.querySelector(".header-phone");
+      target.focus({preventScroll:true});
     }
+  }
+  if (welcome) {
+    var seen = false;
+    try { seen = sessionStorage.getItem("109-welcome-seen-v1") === "1"; } catch (_) {}
+    if (!seen && !window.location.hash) {
+      welcome.hidden = false;
+      document.body.classList.add("invitation-open");
+      try { sessionStorage.setItem("109-welcome-seen-v1", "1"); } catch (_) {}
+      welcome.querySelector("[data-welcome-close]").addEventListener("click", hideInvitation);
+      document.addEventListener("pointerdown", function (event) {
+        if (!welcome.contains(event.target)) hideInvitation();
+      });
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 100 && !welcome.contains(document.activeElement)) hideInvitation();
+      }, {passive:true});
+    }
+  }
+
+  // All booking shortcuts use the current page's form when available.
+  document.querySelectorAll("[data-appointment]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      hideInvitation();
+      if (!form) return;
+      event.preventDefault();
+      if (!form.elements.reason.value) form.elements.reason.value = "appointment";
+      form.scrollIntoView({behavior:"instant",block:"start"});
+      form.elements.name.focus({preventScroll:true});
+    });
+  });
+  if (form && window.location.hash === "#book" && !form.elements.reason.value) {
+    form.elements.reason.value = "appointment";
   }
 
   if (form) {

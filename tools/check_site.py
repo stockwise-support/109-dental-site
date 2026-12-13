@@ -30,6 +30,7 @@ class Page(HTMLParser):
         self.schema_text = None
         self.questions, self.answers = [], []
         self.question = None
+        self.in_faq = False
         self.answer = None
         self.in_answer = False
         self.robots = None
@@ -59,7 +60,8 @@ class Page(HTMLParser):
         if self._form is not None and tag == "button":
             self._form["submit"] = a.get("type") == "submit"
         if tag == "script" and a.get("type") == "application/ld+json": self.schema_text = ""
-        if tag == "summary": self.question = ""
+        if tag == "div" and "faq-item" in a.get("class", "").split(): self.in_faq = True
+        if tag == "summary" and self.in_faq: self.question = ""
         if tag == "div" and a.get("class") == "faq-panel": self.in_answer = True
         if tag == "p" and self.in_answer: self.answer = ""
 
@@ -69,6 +71,7 @@ class Page(HTMLParser):
         if self.answer is not None: self.answer += data
 
     def handle_endtag(self, tag):
+        if tag == "details": self.in_faq = False
         if tag == "form" and self._form is not None:
             self.forms.append(self._form)
             self._form = None

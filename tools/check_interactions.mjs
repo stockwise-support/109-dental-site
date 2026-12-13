@@ -7,7 +7,7 @@ function classes() {
   return {add:x=>values.add(x),remove:x=>values.delete(x),contains:x=>values.has(x),toggle(x,force){const on=force??!values.has(x);on?values.add(x):values.delete(x);return on;}};
 }
 const events = {}, toggleEvents = {};
-const nav = {classList:classes(),querySelectorAll:()=>[],contains:()=>false};
+const nav = {classList:classes(),querySelector:()=>({focus(){}}),querySelectorAll:()=>[],contains:()=>false};
 const toggle = {addEventListener:(key,fn)=>toggleEvents[key]=fn,setAttribute(){},contains:()=>false,focus(){}};
 const fields = {"[name='_next']":{},"[name='page']":{}};
 const body={classList:classes()};

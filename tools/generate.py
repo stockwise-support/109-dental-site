@@ -49,12 +49,7 @@ ENTITY = (
     "109 Dental is a family dental clinic in Suite 204 at 7125 109 Street NW "
     "in Edmonton's Queen Alexandra neighbourhood, near Strathcona and the University of Alberta."
 )
-MAP_EMBED = (
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2372.7717299152596"
-    "!2d-113.51137609999999!3d53.508272999999996!2m3!1f0!2f0!3f0!3m2!1i1024"
-    "!2i768!4f13.1!3m3!1m2!1s0x53a021ff735aaf45%3A0x2c79bd58134a09ae"
-    "!2s109%20Dental%20%7C%20South%20Edmonton%20Dentist!5e0!3m2!1sen!2sca"
-)
+MAP_EMBED = "https://www.google.com/maps?q=7125+109+St+NW,+Edmonton,+AB,+Canada&amp;z=16&amp;output=embed"
 MAP_LINK = (
     "https://www.google.com/maps/place/109+Dental/"
     "@53.508273,-113.5113761,15z/data=!4m6!3m5!1s0x53a021ff735aaf45:0x2c79bd58134a09ae"
@@ -75,19 +70,6 @@ SERVICES = [
     ("/services/crowns-bridges/", "Crowns & Bridges"),
 ]
 
-SERVICE_DESCRIPTIONS = {
-    "Family Dentistry": "Checkups, cleanings, and ongoing care for children and adults.",
-    "Children's Dentistry": "First visits, regular checkups, and care as your child grows.",
-    "Emergency Dentist": "Call during office hours for tooth pain, a broken tooth, or a dental injury.",
-    "Wisdom Teeth": "Assessments and advice on whether removal is needed.",
-    "Dental Implants": "Find out whether an implant could replace a missing tooth.",
-    "Cosmetic Dentistry": "Talk through whitening, bonding, and veneers at an exam.",
-    "Orthodontics & Invisalign": "Clear aligners and other options for your teeth and bite.",
-    "Root Canals": "An assessment and treatment plan for a damaged or infected tooth.",
-    "Crowns & Bridges": "Options for restoring a damaged tooth or replacing a missing one.",
-}
-
-
 def esc(text: str) -> str:
     return (
         text.replace("&", "&amp;")
@@ -97,30 +79,48 @@ def esc(text: str) -> str:
     )
 
 
+# Small, shared line drawings keep controls consistent without an icon font.
+ICONS = {
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+    "phone": '<path d="M7 3H4.5C3 3 2.6 4.3 3 6a20 20 0 0 0 15 15c1.7.4 3-.1 3-1.6V17l-5-2.5-2 2a17 17 0 0 1-6.5-6.6l2-2Z"/>',
+    "pin": '<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/>',
+    "arrow": '<path d="M3 12h18m-7-7 7 7-7 7"/>',
+    "diagonal": '<path d="M5 19 19 5M6 5h13v13"/>',
+    "down": '<path d="m6 9 6 6 6-6"/>',
+    "menu": '<path d="M2 8h20M2 16h20"/>',
+    "close": '<path d="m5 5 14 14M5 19 19 5"/>',
+    "urgent": '<path d="M13 5c-3 0-4-2-7-1C2 5 2 9 4 13c1 3 2 8 4 8s1-7 4-7 2 7 4 7c1.8 0 3.4-6.6 4-9M18 2v7m-3.5-3.5h7"/>',
+    "coverage": '<path d="M12 2.1c2.2 1.8 5.7 3 8.4 3.7v5.4c0 5.3-4.8 9-8.4 10.7-3.6-1.7-8.4-5.4-8.4-10.7V5.8C6.3 5.1 9.8 3.9 12 2.1Z"/><path d="m8.4 11.5 2.6 2.6 5-5"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    "search": '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+}
+
+
+def icon(key):
+    return f'<svg class="icon icon-{key}" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[key]}</svg>'
+
+
 def nav_html(current: str) -> str:
-    def item(href, label, key):
-        cur = ' aria-current="page"' if current == key else ""
+    def item(href, label):
+        cur = ' aria-current="page"' if current == href else ""
         return f'<li><a href="{u(href)}"{cur}>{label}</a></li>'
 
-    service_links = []
-    for href, label in SERVICES:
-        current_attr = ' aria-current="page"' if current == href else ""
-        service_links.append(f'<a href="{u(href)}"{current_attr}>{label}</a>')
-    service_links = "\n".join(service_links)
-    services_current = ' aria-current="page"' if current.startswith("/services") else ""
+    links = "".join(item(href, label) for href, label in SERVICES)
+    services_current = ' aria-current="page"' if current == "/services/" else ""
     return f"""
     <nav class="nav" id="site-nav" data-nav aria-label="Primary">
       <ul class="nav-list">
-        {item("/about/", "About", "/about/")}
+        {item("/about/", "Our dentists")}
         <li class="has-sub">
           <a href="{u('/services/')}"{services_current}>Services</a>
-          <div class="submenu">
-            <a href="{u('/services/')}">All services</a>
-            {service_links}
-          </div>
+          <button type="button" data-submenu-toggle aria-expanded="false" aria-controls="care-menu" aria-label="Show services">{icon("down")}</button>
+          <ul class="submenu" id="care-menu" hidden>
+            {links}
+            <li><a href="{u('/services/')}">All dental services {icon("arrow")}</a></li>
+          </ul>
         </li>
-        {item("/new-patients/", "New Patients", "/new-patients/")}
-        {item("/contact/", "Contact", "/contact/")}
+        {item("/new-patients/", "New patients")}
+        {item("/contact/", "Contact")}
       </ul>
     </nav>
     """
@@ -132,15 +132,15 @@ def footer_html() -> str:
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <div class="footer-wordmark">109 Dental<span>On 109 Street. Here for you.</span></div>
+      <div class="footer-wordmark">109 <em>Dental</em></div>
       <address class="nap">
-        <p>{NAP_NAME}</p>
         <p>{NAP_STREET}<br>{NAP_CITY}</p>
         <p><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
         <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <p><a href="{CANON}">{CANON.replace("https://", "")}</a></p>
+
       </address>
-      <p><a href="{MAP_LINK}">Open Edmonton map</a></p>
+      <p><a href="{MAP_LINK}">Get directions {icon("diagonal")}</a></p>
+      <img class="office-drawing" src="assets/109-street.svg" loading="lazy" width="540" height="200" alt="Line drawing of our building at 7125 109 Street NW">
     </div>
     <div>
       <div class="footer-title">Visit</div>
@@ -171,8 +171,8 @@ def footer_html() -> str:
 def sticky_bar() -> str:
     return f"""
 <div class="sticky-bar" aria-label="Mobile contact actions">
-  <a class="btn btn-secondary" href="tel:{PHONE_TEL}">Call the clinic</a>
-  <a class="btn btn-primary" href="{u('/contact/#book')}">Request a visit</a>
+  <a class="btn btn-secondary" href="tel:{PHONE_TEL}">{icon("phone")} Call the clinic</a>
+  <a class="btn btn-primary" data-appointment href="{u('/contact/#book')}">{icon("calendar")} Book a visit</a>
 </div>
 """
 
@@ -185,12 +185,16 @@ def booking_form(default_reason: str = "other", heading: str = "Request an appoi
   <input type="hidden" name="csrf" value="">
   <input type="hidden" name="request_id" value="">
   <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="form-fields">
   <label for="name">Your name <span>(required)</span></label>
   <input id="name" name="name" type="text" maxlength="120" required autocomplete="name">
+  <div>
   <label for="phone">Phone number <span>(required)</span></label>
   <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="40" required autocomplete="tel">
+  </div><div>
   <label for="email">Email address <span>(required)</span></label>
   <input id="email" name="email" type="email" inputmode="email" maxlength="254" required autocomplete="email">
+  </div></div>
   <label for="reason">What can we help you with? <span>(required)</span></label>
   <select id="reason" name="reason" required>
     <option value="">Please choose</option>
@@ -206,7 +210,7 @@ def booking_form(default_reason: str = "other", heading: str = "Request an appoi
   <p data-form-status role="status" aria-live="polite" aria-atomic="true">Preparing secure form…</p>
   <noscript><p>Please enable JavaScript to use the secure form, or contact us by phone or email below.</p></noscript>
   <p class="form-note">For urgent concerns, please call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>. Sending this form does not confirm an appointment. Our team will follow up with you.</p>
-  <p class="form-note">If you cannot send the form, call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{BOOKING_EMAIL}">{BOOKING_EMAIL}</a>. Please keep emails to general office enquiries. <a href="{u('/privacy/')}">Privacy information</a></p>
+  <p class="form-note form-alternative">If you cannot send the form, call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{BOOKING_EMAIL}">{BOOKING_EMAIL}</a>. Please keep emails to general office enquiries. <a href="{u('/privacy/')}">Privacy information</a></p>
 </form>
 """
 
@@ -313,9 +317,9 @@ def team_schema() -> str:
             {'@type': 'Person', '@id': CANON + '/about/#' + slug,
              'name': name, 'jobTitle': 'Dentist',
              'url': CANON + '/about/#' + slug,
-             'image': CANON + '/assets/photos/' + slug + ('.png' if slug == 'dr-kareem' else '.webp'),
+             'image': CANON + '/assets/photos/' + filename,
              'worksFor': {'@id': CANON + '/#clinic'}}
-            for slug, name in [('dr-kareem', 'Dr. Kareem Sewidan'), ('dr-steve-barkwell', 'Dr. Steve Barkwell'), ('dr-guy-girtel', 'Dr. Guy Girtel')]
+            for slug, name, filename in DENTISTS
         ]
     })
 
@@ -367,20 +371,15 @@ def breadcrumb_schema(items: list[tuple[str, str]]) -> str:
 
 
 def welcome_popup():
-    return f'''<dialog class="welcome-popup" data-welcome-popup aria-labelledby="welcome-title" aria-describedby="welcome-description">
-    <button class="welcome-close" type="button" data-welcome-close aria-label="Close booking invitation" autofocus>×</button>
-    <div class="welcome-layout">
-      <div class="welcome-copy">
-        <p class="welcome-eyebrow">109 Dental · Edmonton</p>
-        <h2 id="welcome-title">Your next visit<br>starts here.</h2>
-        <p id="welcome-description">New to the clinic or coming back? Send us an appointment request and we’ll find a time with you.</p>
-        <a class="welcome-book" data-welcome-book href="{u('/contact/#book')}">Book Now <span aria-hidden="true">↗</span></a>
-        <a class="welcome-call" href="tel:{PHONE_TEL}">Or call {PHONE_DISPLAY}</a>
-        <p class="welcome-note">Our team will contact you to confirm your appointment.</p>
-      </div>
-      <img class="welcome-photo" src="{u('/assets/photos/reception.webp')}" alt="The reception area at 109 Dental" width="1400" height="934">
+    return f'''<aside class="welcome-popup" data-welcome-popup aria-labelledby="welcome-title" hidden>
+    <button class="welcome-close" type="button" data-welcome-close aria-label="Close booking invitation">{icon("close")}</button>
+    <span class="invitation-icon">{icon("calendar")}</span>
+    <div>
+      <h2 id="welcome-title">Planning a visit?</h2>
+      <a class="welcome-book" data-welcome-book data-appointment href="{u('/contact/#book')}">Book Now {icon("arrow")}</a>
+      <a class="welcome-call" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
     </div>
-  </dialog>'''
+  </aside>'''
 
 
 def page(
@@ -422,31 +421,25 @@ def page(
   <meta property="og:url" content="{canonical}">
   <meta property="og:locale" content="en_CA">
   <meta property="og:image" content="{CANON}/assets/photos/exterior.webp">
-  <meta name="theme-color" content="#1a5c63">
+  <meta name="theme-color" content="#123f3c">
   <link rel="icon" href="{u('/assets/favicon.svg')}" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="{u('/assets/fonts/newsreader-latin-standard-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{u('/assets/fonts/dm-sans-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{u('/css/styles.css')}?v={hashlib.sha256((SOURCE_ROOT / 'css/styles.css').read_bytes()).hexdigest()[:12]}">
   {extra_head}
   {schema_tags}
 </head>
-<body>
+<body class="{'home' if path == '/' else 'interior'}">
   <a class="skip-link" href="{u(path)}#main">Skip to content</a>
   {banner}
   <header class="site-header">
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span>Suite 204, 7125 109 St NW · Edmonton</span>
-        <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
-      </div>
-    </div>
     <div class="container header-inner">
-      <a class="logo" href="{u('/')}"><img src="{u('/assets/brand-logo.png')}" width="190" height="72" alt="109 Dental"></a>
+      <a class="logo" href="{u('/')}"><img src="{u('/assets/brand-logo.png')}" width="406" height="154" alt="109 Dental"></a>
       {nav_html(current)}
       <div class="header-cta">
-        <a class="btn btn-primary" href="{u('/contact/#book')}">Request a visit <span aria-hidden="true">↗</span></a>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <a class="header-phone" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}">{icon("phone")}<span>{PHONE_DISPLAY}</span></a>
+        <a class="btn btn-primary" data-appointment href="{u('/contact/#book')}">{icon("calendar")} Book a visit</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">{icon("menu")}{icon("close")}</button>
       </div>
     </div>
   </header>
@@ -455,7 +448,7 @@ def page(
   </main>
   {footer_html()}
   {sticky_bar()}
-  {welcome_popup() if path not in ('/privacy/', '/accessibility/', '/thank-you/', '404.html') else ''}
+{welcome_popup() if path not in ('/', '/privacy/', '/accessibility/', '/thank-you/', '404.html') else ''}
   <script src="{u('/js/main.js')}?v={hashlib.sha256((SOURCE_ROOT / 'js/main.js').read_bytes()).hexdigest()[:12]}" defer></script>
 </body>
 </html>
@@ -496,61 +489,130 @@ HOME_FAQS = [
 ]
 
 
+DENTISTS = [
+    ("dr-kareem", "Dr. Kareem Sewidan", "dr-kareem.png"),
+    ("dr-steve-barkwell", "Dr. Steve Barkwell", "dr-steve-barkwell.webp"),
+    ("dr-guy-girtel", "Dr. Guy Girtel", "dr-guy-girtel.webp"),
+]
+
+CARE_PATHS = [
+    ("Checkups & cleanings", "Book an exam, a cleaning or both. If it’s been a while, let us know when you call.",
+     [("Dental checkups", "dental-checkups"), ("Teeth cleaning", "teeth-cleaning"), ("Family dentistry", "family-dentistry")]),
+    ("Pain or a broken tooth", "Call during office hours so we can ask what happened and check how soon we can see you.",
+     [("Emergency visits", "emergency-dentist"), ("Wisdom teeth", "wisdom-teeth"), ("Root canals", "root-canals")]),
+    ("Children’s visits", "Planning a first visit? Find out what to bring and how to help your child feel ready.",
+     [("Children’s dentistry", "childrens-dentistry"), ("Family appointments", "family-dentistry")]),
+    ("Repairing or replacing teeth", "Learn about the options for a chipped, damaged or missing tooth before your appointment.",
+     [("Fillings & bonding", "dental-fillings-and-bonding"), ("Crowns & bridges", "crowns-bridges"), ("Implants", "dental-implants")]),
+    ("Whitening & straightening", "Read about the differences between whitening, veneers and clear aligners.",
+     [("Teeth whitening", "teeth-whitening"), ("Veneers", "dental-veneers"), ("Invisalign", "orthodontics-invisalign")]),
+]
+
+
+def care_paths():
+    rows = []
+    for index, (title, intro, routes) in enumerate(CARE_PATHS):
+        links = "".join(f'<a href="services/{path}/">{esc(label)} {icon("diagonal")}</a>' for label, path in routes)
+        rows.append(f'''<details name="care" {"open" if index == 0 else ""}>
+          <summary>{esc(title)}</summary><p>{esc(intro)}</p><div class="care-links">{links}</div>
+        </details>''')
+    return "".join(rows)
+
+
 def home():
+    portraits = "".join(
+        f'''<a class="portrait" href="about/#{slug}">
+          {photo(name, src="/assets/photos/" + filename)}
+          <span>{name} {icon("diagonal")}</span>
+        </a>''' for slug, name, filename in DENTISTS
+    )
     body = f"""
-    <section class="home-hero">
-      <div class="container hero-grid">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="tour" data-tour>
+        <img class="tour-slide is-current" src="assets/photos/front-desk.webp" width="768" height="512" fetchpriority="high" alt="A visitor talking with our team at the front desk" data-caption="Front desk">
+        <img class="tour-slide" src="assets/photos/reception.webp" width="1400" height="934" fetchpriority="low" alt="The waiting area and reception desk at 109 Dental" data-caption="Reception" aria-hidden="true">
+        <img class="tour-slide" src="assets/photos/operatory.webp" width="768" height="512" fetchpriority="low" alt="A treatment chair in our sunlit clinic" data-caption="Treatment rooms" aria-hidden="true">
+      </div>
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> New patients welcome</p>
-          <h1>Your neighbourhood dentist on <em>109 Street.</em></h1>
-          <p class="lede">Checkups, family visits, and care when a tooth is giving you trouble. Find us in Queen Alexandra, near Strathcona and the University of Alberta.</p>
+          <p class="kicker">{icon("pin")} Queen Alexandra, Edmonton</p>
+          <h1 id="home-title">Family dentistry<br>on <em>109 Street.<svg class="smile" aria-hidden="true" viewBox="0 0 340 24" preserveAspectRatio="none"><path d="M3 3Q141 34 337 2Q153 40 3 3Z" fill="currentColor"/></svg></em></h1>
+          <p class="hero-intro">From your child’s first checkup to a toothache that can’t wait, we see the whole family. New patients are welcome.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/contact/#book">Request an appointment <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
+            <a class="btn btn-light" data-appointment href="#book">Request an appointment {icon("arrow")}</a>
+            <a class="text-link" href="#care">Our services {icon("down")}</a>
           </div>
         </div>
-        <div class="hero-photo-wrap">
-          {photo("The reception and waiting area at 109 Dental", src="/assets/photos/reception.webp", eager=True)}
-          <div class="photo-label"><span class="location-icon" aria-hidden="true">↗</span><div><strong>Come on in.</strong><span>Suite 204 · 7125 109 St NW</span></div><a href="/contact/" aria-label="Directions to 109 Dental">↗</a></div>
+        <div class="tour-controls" role="group" aria-label="Clinic photos" hidden>
+          <button type="button" data-step="-1" aria-label="Previous clinic photo">{icon("arrow")}</button>
+          <button type="button" data-step="1" aria-label="Next clinic photo">{icon("arrow")}</button>
+          <span class="tour-line" aria-hidden="true"></span>
+          <span data-tour-caption aria-live="polite" aria-atomic="true">01 / 03 &#160; Front desk</span>
         </div>
+        {welcome_popup()}
       </div>
     </section>
-    <div class="container visit-strip">
-      <div><span class="strip-number">01</span><p><strong>Room for the whole family</strong><span>Children, students, and adults</span></p></div>
-      <div><span class="strip-number">02</span><p><strong>Free patient parking</strong><span>Transit along 109 Street, too</span></p></div>
-      <div><span class="strip-number">03</span><p><strong>Questions about CDCP?</strong><a href="/new-patients/">See insurance and first-visit details ↗</a></p></div>
-    </div>
-    <section class="section home-services">
+    <nav class="visit-strip" aria-label="Clinic information">
       <div class="container">
-        <div class="section-heading"><div><p class="kicker">Dental care, close to home</p><h2>What brings you in?</h2></div><a class="text-link" href="/services/">All services <span aria-hidden="true">↗</span></a></div>
-        <div class="service-grid">
-          <a class="service-tile" href="/services/family-dentistry/"><span class="tile-top"><span>01 / Everyday care</span><span aria-hidden="true">↗</span></span><h3>Family dentistry</h3><p>Checkups, cleanings, fillings, and a place to bring your questions.</p></a>
-          <a class="service-tile" href="/services/emergency-dentist/"><span class="tile-top"><span>02 / Something hurts</span><span aria-hidden="true">↗</span></span><h3>Emergency visits</h3><p>A sore or broken tooth? Call during office hours so we can help with next steps.</p></a>
-          <a class="service-tile" href="/services/wisdom-teeth/"><span class="tile-top"><span>03 / Time for a look</span><span aria-hidden="true">↗</span></span><h3>Wisdom teeth</h3><p>An assessment to find out whether a wisdom tooth needs to be removed.</p></a>
-          <a class="service-tile" href="/services/orthodontics-invisalign/"><span class="tile-top"><span>04 / Planning ahead</span><span aria-hidden="true">↗</span></span><h3>Invisalign</h3><p>Talk with us about your bite and whether clear aligners are an option.</p></a>
+        <a href="services/emergency-dentist/">{icon("urgent")}<span><strong>Emergency care</strong>Tooth pain or an injury?</span>{icon("diagonal")}</a>
+        <a href="cdcp-insurance/">{icon("coverage")}<span><strong>CDCP &amp; insurance</strong>Coverage and direct billing</span>{icon("diagonal")}</a>
+        <a href="#visit">{icon("pin")}<span><strong>Hours &amp; directions</strong>{NAP_STREET}</span>{icon("diagonal")}</a>
+      </div>
+    </nav>
+    <section class="section care-section" id="care">
+      <div class="container two-col">
+        <div class="care-intro">
+          <p class="kicker">Our services</p>
+          <h2>What brings <em>you in?</em></h2>
+          {photo("A member of the 109 Dental team explaining clear aligners in the treatment room", src="/assets/photos/treatment-room.webp")}
+        </div>
+        <div class="care-index">{care_paths()}
+          <a class="text-link" href="services/">All services and treatments {icon("arrow")}</a>
         </div>
       </div>
     </section>
-    <section class="section section-alt">
-      <div class="container welcome-grid">
-        <div class="welcome-photo">{photo("The 109 Dental building on 109 Street in Edmonton", src="/assets/photos/exterior.webp")}<span class="photo-caption">Your dental clinic on 109 Street.</span></div>
-        <div class="welcome-copy"><p class="kicker">109 Dental</p><h2>Come see us<br>on 109 Street.</h2>
-          <p>Find our clinic at Suite 204, 7125 109 Street NW.</p>
-          <p>Meet Dr. Barkwell, Dr. Girtel and Dr. Kareem Sewidan. Whether you have been coming here for years or are booking your first visit, we look forward to seeing you.</p>
-          <a class="btn btn-secondary" href="/about/">Meet the dentists <span aria-hidden="true">↗</span></a>
+    <section class="section section-alt team-preview">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="kicker">109 Dental</p><h2>Meet <em>your dentists.</em></h2></div>
+          <a class="text-link" href="about/">About our team {icon("arrow")}</a>
         </div>
+        <div class="portraits">{portraits}</div>
       </div>
     </section>
-    <section class="section first-visit-section"><div class="container first-visit-grid">
-      <div><p class="kicker">Your first appointment</p><h2>New here?<br>Let's start with a visit.</h2><p>Tell us what you need, ask about your coverage, and find a time that works.</p><a class="text-link" href="/new-patients/">Before your first visit ↗</a></div>
-      <ol class="visit-steps"><li><span>01</span><div><h3>Get in touch</h3><p>Call or send an appointment request. Our team will confirm a time with you.</p></div></li><li><span>02</span><div><h3>Bring the basics</h3><p>Photo ID, insurance or CDCP details, and your medication list.</p></div></li><li><span>03</span><div><h3>Tell us what's on your mind</h3><p>A sore tooth, a checkup, or a question you have been meaning to ask.</p></div></li></ol>
-    </div></section>
-    <section class="section section-teal"><div class="container location-grid">
-      <div><p class="kicker">Queen Alexandra · Edmonton</p><h2>Just off your<br>usual route.</h2><p>Near Whyte Avenue and the University of Alberta, with free parking at the building.</p><address>{NAP_STREET}<br>{NAP_CITY}</address><div class="cta-row"><a class="btn btn-light" href="{MAP_LINK}">Get directions ↗</a><a class="text-link" href="/contact/">Hours &amp; contact</a></div></div>
-      <iframe class="map-frame" title="Map of 109 Dental in Edmonton" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div></section>
-    <section class="section"><div class="container two-col question-grid"><div><p class="kicker">Before you book</p><h2>A few common<br>questions.</h2><p>Have something else in mind? Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p></div><div>{faq_block(HOME_FAQS)}</div></div></section>
-    <section class="section section-alt" id="book"><div class="container two-col booking-section"><div><p class="kicker">We'll see you soon</p><h2>Make time<br>for your teeth.</h2><p>Request a visit below or call the clinic. We will be in touch to confirm your appointment.</p><a class="phone-link" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>{photo("The waiting area at 109 Dental", src="/assets/photos/waiting-room.webp")}</div>{booking_form("new-patient", "Request a visit")}</div></section>
+    <section class="section" id="first-visit">
+      <div class="container two-col question-grid">
+        <div><p class="kicker">New patients</p><h2>Before your <em>first visit.</em></h2>
+          <p>Bring photo ID, your insurance or CDCP details and a list of medications. If you have recent dental records, bring those too.</p>
+          <a class="text-link" href="new-patients/">Plan your first visit {icon("arrow")}</a>
+        </div>
+        {faq_block(HOME_FAQS)}
+      </div>
+    </section>
+    <section class="section section-teal" id="visit">
+      <div class="container location-grid">
+        <div>
+          <p class="kicker">Queen Alexandra · Edmonton</p>
+          <h2>Find <em>109 Dental.</em></h2>
+          <address>{NAP_STREET}<br>{NAP_CITY}</address>
+          <p>Near Whyte Avenue and the University of Alberta, with free parking at the building and bus stops on 109 Street.</p>
+          {office_hours()}
+          <div class="cta-row"><a class="btn btn-light" href="{MAP_LINK}">Get directions {icon("diagonal")}</a><a class="text-link" href="contact/">Contact us {icon("arrow")}</a></div>
+        </div>
+        <iframe class="map-frame" title="Map of 109 Dental in Edmonton" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+    <section class="section" id="book">
+      <div class="container two-col booking-section">
+        <div>
+          <p class="kicker">Appointments</p><h2>Request <em>a visit.</em></h2>
+          <p>Send us a request and our front desk will get in touch to arrange a time. For a sore or broken tooth, please call us directly.</p>
+          <a class="phone-link" href="tel:{PHONE_TEL}">{icon("phone")} {PHONE_DISPLAY}</a>
+          {photo("The waiting area at 109 Dental", src="/assets/photos/waiting-room.webp")}
+        </div>
+        {booking_form().strip()}
+      </div>
+    </section>
     """
     page("/", "Family Dentist on 109 Street, Edmonton | 109 Dental",
          "Family dental care in Queen Alexandra, near Strathcona and the University of Alberta. Call 109 Dental at (780) 435-5300 to book a visit.",
@@ -562,14 +624,12 @@ def about():
     <section class="section">
       <div class="container">
         {crumbs([("/", "Home"), ("/about/", "About")])}
-        <p class="kicker">Our team</p>
-        <h1>Meet your dentists.</h1>
-        <p class="lede">{ENTITY}</p>
-        <p>Get to know Dr. Kareem Sewidan, Dr. Steve Barkwell and Dr. Guy Girtel at 109 Dental.</p>
+        <h1>Meet <em>your dentists.</em></h1>
+        <p class="lede">Get to know Dr. Kareem Sewidan, Dr. Steve Barkwell and Dr. Guy Girtel at our family dental clinic in Queen Alexandra, Edmonton.</p>
       </div>
     </section>
     <section class="section section-alt">
-      <div class="container two-col">
+      <div class="container team-grid">
         <article class="card team-card" id="dr-kareem">
           {photo("Dr. Kareem Sewidan of 109 Dental", src="/assets/photos/dr-kareem.png")}
           <h2>Dr. Kareem Sewidan</h2>
@@ -631,14 +691,23 @@ CONTACT_FAQS = [
 ]
 
 
+def office_hours():
+    return """<div class="hours-grid">
+            <div>Monday to Tuesday</div><div>8:30 AM to 4:30 PM</div>
+            <div>Wednesday to Thursday</div><div>7:30 AM to 3:30 PM</div>
+            <div>Friday</div><div>9:00 AM to 3:00 PM</div>
+            <div>Saturday and Sunday</div><div>Closed</div>
+          </div>
+          <p class="form-note">Please call to confirm Friday hours before your visit.</p>"""
+
+
 def contact():
     body = f"""
     <section class="section">
       <div class="container">
         {crumbs([("/", "Home"), ("/contact/", "Contact")])}
-        <p class="kicker">Edmonton clinic</p>
-        <h1>Contact 109 Dental in Edmonton</h1>
-        <p class="lede">Call, email, or send an appointment request. Find us at Suite 204, 7125 109 Street NW in Edmonton, near Strathcona and the University of Alberta.</p>
+        <h1>Contact <em>109 Dental.</em></h1>
+        <p class="lede">Call us at <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or <a href="#book" data-appointment>request an appointment</a>. You’ll find us in Queen Alexandra, just south of Whyte Avenue.</p>
       </div>
     </section>
     <section class="section section-alt">
@@ -652,13 +721,7 @@ def contact():
             <p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
           </address>
           <h3>Hours</h3>
-          <div class="hours-grid">
-            <div>Monday to Tuesday</div><div>8:30 AM to 4:30 PM</div>
-            <div>Wednesday to Thursday</div><div>7:30 AM to 3:30 PM</div>
-            <div>Friday</div><div>9:00 AM to 3:00 PM</div>
-            <div>Saturday and Sunday</div><div>Closed</div>
-          </div>
-          <p class="form-note">Please call to confirm Friday hours before your visit.</p>
+          {office_hours()}
           <h3>Parking and transit</h3>
           <p>Free patient parking at the building. Transit runs along 109 Street. We are near Whyte Avenue and a short trip from the University of Alberta.</p>
           <div class="cta-row">
@@ -720,11 +783,11 @@ def new_patients():
         <div>
           {crumbs([("/", "Home"), ("/new-patients/", "New patients")])}
           <p class="kicker">First visit</p>
-          <h1>Your first visit to 109 Dental</h1>
+          <h1>Your first visit <em>to 109 Dental.</em></h1>
           <p class="lede">{ENTITY} If you need a new family dentist, start with a phone call or the form on this page.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
-            <a class="btn btn-secondary" href="#book">Request an appointment</a>
+            <a class="btn btn-secondary" data-appointment href="#book">Request an appointment</a>
           </div>
         </div>
         {photo("A team member at the 109 Dental front desk", src="/assets/photos/front-desk.webp")}
@@ -791,25 +854,68 @@ def reviews():
 
 
 def services_hub():
-    details = "".join(f'<li><a href="{path}">{title}</a></li>' for path, title, *_ in EXTRA_PAGES if path.startswith('/services/'))
-    cards = "".join(
-        f'<article class="card"><h3><a href="{href}">{label}</a></h3><p>{SERVICE_DESCRIPTIONS[label]}</p><a class="text-link" href="{href}" aria-label="Read about {esc(label)}">Read more ↗</a></article>'
-        for href, label in SERVICES
-    )
+    # Group the existing treatment pages by the language people use when booking.
+    groups = [
+        ("Everyday care", [
+            ("family-dentistry", "Family dentistry"), ("dental-checkups", "Dental checkups"),
+            ("teeth-cleaning", "Teeth cleaning"), ("periodontal-disease-therapy", "Gum disease"),
+            ("gum-grafting", "Receding gums & grafting")]),
+        ("Pain & urgent care", [
+            ("emergency-dentist", "Emergency visits"), ("wisdom-teeth", "Wisdom teeth"),
+            ("root-canals", "Root canals"), ("tmj-tmd-therapy", "Jaw pain & TMJ")]),
+        ("Children & families", [
+            ("childrens-dentistry", "Children’s dentistry"), ("infant-frenectomies", "Infant tongue-tie & feeding"),
+            ("frenulopasty-and-frenectomy", "Tongue-tie & frenectomy"), ("jaw-development-therapy", "Jaw development")]),
+        ("Repair & replacement", [
+            ("dental-fillings-and-bonding", "Fillings & bonding"), ("crowns-bridges", "Crowns & bridges"),
+            ("dental-crowns", "Dental crowns"), ("dental-bridges", "Dental bridges"),
+            ("dental-implants", "Dental implants"), ("bone-augmentation-and-grafting", "Bone grafting"),
+            ("dentures", "Dentures")]),
+        ("Cosmetic dentistry", [
+            ("cosmetic-dentistry", "Cosmetic options"), ("teeth-whitening", "Teeth whitening"),
+            ("dental-veneers", "Veneers"), ("gum-lift-procedure", "Gum contouring")]),
+        ("Orthodontics & appliances", [
+            ("orthodontics-invisalign", "Invisalign & clear aligners"), ("dental-braces", "Braces"),
+            ("itero-dental", "Digital scans"), ("sleep-dentistry", "Sleep apnea & dental appliances")]),
+    ]
+    # Plain-language alternatives used only by the in-page filter.
+    search_terms = {
+        "dental-checkups": "exam check up first visit",
+        "teeth-cleaning": "hygiene hygienist scaling polishing",
+        "periodontal-disease-therapy": "bleeding gums gingivitis",
+        "emergency-dentist": "toothache tooth ache broken tooth chipped tooth knocked out tooth injury",
+        "wisdom-teeth": "wisdom tooth removal extraction",
+        "childrens-dentistry": "kids first visit baby toddler",
+        "infant-frenectomies": "baby tongue tie",
+        "dental-fillings-and-bonding": "cavity cavities decay chipped tooth",
+        "dental-crowns": "cap broken tooth",
+        "dental-bridges": "missing tooth missing teeth",
+        "dental-implants": "missing tooth missing teeth",
+        "dentures": "missing teeth",
+        "teeth-whitening": "stains bleaching",
+    }
+    sections = []
+    for heading, entries in groups:
+        links = "".join(
+            f'<li data-terms="{esc(search_terms.get(slug, ""))}"><a href="services/{slug}/">{esc(label)} {icon("diagonal")}</a></li>'
+            for slug, label in entries
+        )
+        sections.append(f'<section class="care-group"><h2>{esc(heading)}</h2><ul>{links}</ul></section>')
     body = f"""
     <section class="section">
       <div class="container">
         {crumbs([("/", "Home"), ("/services/", "Services")])}
-        <p class="kicker">Our services</p>
-        <h1>Dental services in Edmonton</h1>
-        <p class="lede">{ENTITY} Find out more about the care we offer, or call if you are unsure where to start.</p>
-        <div class="cards">{cards}</div>
-        <h2>Explore a specific treatment</h2>
-        <ul class="list">{details}</ul>
-        <p><a href="/blog/">Explore patient guides and other dental questions</a>, including gum care, dentures, jaw discomfort, and preparing for an appointment.</p>
+        <h1>Dental services <em>in Edmonton.</em></h1>
+        <p class="lede">Explore care and treatment options at 109 Dental. For a toothache or a broken tooth, call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> during office hours.</p>
+        <div class="service-search" data-service-search hidden>
+          <label for="find-treatment">{icon("search")} Find a service or topic</label>
+          <input id="find-treatment" type="search" placeholder="Try toothache, cleaning or braces" autocomplete="off" maxlength="80">
+          <p role="status" aria-live="polite"></p>
+        </div>
+        <div class="directory">{''.join(sections)}</div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
-          <a class="btn btn-secondary" href="/contact/#book">Request an appointment</a>
+          <a class="btn btn-primary" data-appointment href="/contact/#book">Request an appointment {icon("arrow")}</a>
+          <a class="text-link" href="/blog/">Browse patient guides {icon("arrow")}</a>
         </div>
       </div>
     </section>
@@ -818,9 +924,7 @@ def services_hub():
         "/services/",
         "Dental Services in Edmonton | 109 Dental Edmonton",
         "Family dentistry, emergency care, wisdom teeth, implants, Invisalign, and more at 109 Dental in Queen Alexandra near U of A.",
-        "/services/",
-        body,
-        [breadcrumb_schema([("/", "Home"), ("/services/", "Services")])],
+        "/services/", body, [breadcrumb_schema([("/", "Home"), ("/services/", "Services")])],
     )
 
 
@@ -848,18 +952,18 @@ def service_page(
     <section class="section">
       <div class="container">
         {crumbs([("/", "Home"), ("/services/", "Services"), (url, h1)])}
-        <p class="kicker">109 Street clinic</p>
+        <p class="kicker">109 Dental · Edmonton</p>
         <h1>{h1}</h1>
         <p class="lede">{intro}</p>
         {extra_top}
         <div class="hero-actions">
           <a class="btn btn-primary" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
-          <a class="btn btn-secondary" href="#book">Book / request an appointment</a>
+          <a class="btn btn-secondary" data-appointment href="#book">Request an appointment</a>
         </div>
       </div>
     </section>
     <section class="section section-alt">
-      <div class="container two-col">
+      <div class="container two-col guide-grid">
         <div>
           {more}
           <h2>Related care</h2>
@@ -1287,7 +1391,7 @@ def launch_pages():
         body = f'''<section class="section"><div class="container">
         {crumbs([('/', 'Home'), ('/blog/', 'Patient guides'), (path, title)])}
         <p class="kicker">Patient guide</p><h1>{esc(title)}</h1><p class="lede">{intro}</p>
-        </div></section><section class="section section-alt"><div class="container two-col">
+        </div></section><section class="section section-alt"><div class="container two-col guide-grid">
         <div>{content}<h2>Planning a visit to 109 Dental</h2>
         <p>Call (780) 435-5300 to ask which appointment to book and whether the care you need is available at the clinic. Bring any referral, recent dental records, medication list, and coverage details. An assessment helps determine the next step, including whether a referral is needed.</p>
         <p><a href="{related}">Related care at 109 Dental</a> · <a href="/cdcp-insurance/">CDCP and insurance</a></p>
