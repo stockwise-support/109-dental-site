@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 394" fill="none">
+  <defs>
+    <linearGradient id="shell">
+      <stop stop-color="#b8d4cb"/><stop offset=".22" stop-color="#f5faf4"/>
+      <stop offset=".48" stop-color="#fffef8"/><stop offset=".8" stop-color="#ebf3eb"/><stop offset="1" stop-color="#a5beb3"/>
+    </linearGradient>
+    <linearGradient id="grip">
+      <stop stop-color="#759e89"/><stop offset=".27" stop-color="#c4dfbd"/>
+      <stop offset=".5" stop-color="#d9ebc6"/><stop offset="1" stop-color="#89ab96"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#3b968c"/><stop offset=".24" stop-color="#99d8c6"/>
+      <stop offset=".57" stop-color="#70b9ac"/><stop offset=".91" stop-color="#358779"/><stop offset="1" stop-color="#6eb0a0"/>
+    </linearGradient>
+    <linearGradient id="pool" x2=".75" y2="1">
+      <stop stop-color="#8abf9d" stop-opacity=".47"/><stop offset="1" stop-color="#379184" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#c4e5bc" stop-opacity="0"/><stop offset=".22" stop-color="#c4e5bc"/>
+      <stop offset=".78" stop-color="#c4e5bc"/><stop offset="1" stop-color="#c4e5bc" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" d="M0-17Q1-1 13 0Q1 1 0 17Q-1 1-13 0Q-1-1 0-17Z" fill="#e4f3c8"/>
+    <g id="power" stroke="#24695f" stroke-width="1.8" stroke-linecap="round">
+      <path d="M0-6v6M-3.7-3.8a5.6 5.6 0 1 0 7.4 0"/>
+    </g>
+  </defs>
+  <circle cx="160" cy="199" r="138" fill="url(#pool)"/>
+  <g stroke="#c4e5bc" stroke-opacity=".5">
+    <circle cx="160" cy="199" r="144"/>
+    <path d="M0 288Q64 243 155 272T320 252M0 301Q64 250 153 281T320 263" stroke="url(#wave)" opacity=".6"/>
+  </g>
+  <use href="#star" x="131" y="100"/>
+  <use href="#star" transform="translate(149 82) scale(.53)"/>
+  <use href="#star" transform="translate(279 157) scale(.8)"/>
+  <use href="#star" transform="translate(42 238) scale(.62)"/>
+  <g transform="rotate(-10 89 204)">
+    <!-- Electric toothbrush and replaceable head -->
+    <path d="M85 49a5 5 0 0 1 10 0v49l6 47H77l7-47Z" fill="url(#shell)"/>
+    <path d="M80 51q0-9 8-9h6v48h-6q-8 0-8-10Z" fill="url(#shell)"/>
+    <path fill="#b7dbb6" d="M93 43h18l-2 10-16 1ZM93 80h15l2 9H93Z"/>
+    <path fill="#85d3c3" d="M93 55h14v11H93Z"/>
+    <path fill="#e4f8df" d="M93 67h16v11H93Z"/>
+    <path d="M96 47h13M96 60h9M96 72h11M96 84h12" stroke="#38695d" opacity=".4"/>
+    <rect x="75" y="139" width="28" height="11" rx="4" fill="url(#grip)"/>
+    <rect x="69" y="147" width="40" height="211" rx="18" fill="url(#shell)"/>
+    <path d="M72 157v177q0 21 17 21t17-21V157q-3 7-17 7t-17-7" fill="url(#grip)"/>
+    <rect x="77" y="179" width="24" height="25" rx="12" fill="#ecefe2" stroke="#7ca68c"/>
+    <use href="#power" x="89" y="191"/>
+    <circle cx="89" cy="220" r="2.3" fill="#185d54"/>
+    <circle cx="89" cy="229" r="2.3" fill="#8db59b"/>
+    <circle cx="89" cy="238" r="2.3" fill="#8db59b"/>
+    <path d="M83 324h12" stroke="#588c78" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(11 215 209)">
+    <!-- Cordless water flosser with translucent reservoir -->
+    <path d="M217 135V64q0-11-10-14l-34-8" stroke="#b6e7df" stroke-width="9" stroke-linecap="round"/>
+    <path d="M215 120V65q0-10-9-13l-34-9" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m169 41-10-2m-6-2-5-1" stroke="#c4e5bc" stroke-width="2" stroke-linecap="round"/>
+    <rect x="205" y="118" width="24" height="17" rx="5" fill="url(#shell)"/>
+    <rect x="197" y="128" width="40" height="12" rx="6" fill="url(#grip)"/>
+    <path d="M184 223q-14 53-14 107 0 21 21 21h47q20 0 20-21 0-54-9-107Z" fill="url(#glass)" stroke="#9fcbbd"/>
+    <path d="M177 276q16-9 40-2t37-1l3 53q1 23-20 23h-44q-22 0-21-22Z" fill="#0c756e" opacity=".42"/>
+    <path d="M183 331q0-41 8-80M187 337h9" stroke="white" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+    <path d="M201 134q-15 0-16 25l-6 86q34 9 75 0l-5-86q-1-25-16-25Z" fill="url(#shell)"/>
+    <rect x="202" y="155" width="29" height="70" rx="14.5" fill="#bbd1c2"/>
+    <circle cx="216.5" cy="170" r="12" fill="#fcfdf4"/>
+    <use href="#power" x="216.5" y="170"/>
+    <circle cx="216.5" cy="193" r="2" fill="#185d54"/>
+    <circle cx="216.5" cy="201" r="2" fill="#729b89"/>
+    <path d="M212 214h9" stroke="#24695f" stroke-width="2" stroke-linecap="round"/>
+    <path d="M179 243q39 8 75 0v6q-36 8-75 0Z" fill="url(#grip)"/>
+  </g>
+</svg>

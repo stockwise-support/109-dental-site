@@ -1,145 +1,87 @@
 # 109 Dental website
 
-Static HTML/CSS/JS clinic site for **109 Dental** (Edmonton). No Next.js. Built so StockWise can share one HTTPS link with Sandra, then cut over to [109dental.ca](https://109dental.ca) on Hostinger later.
+Plain HTML, CSS and JavaScript for 109 Dental in Edmonton. The Python generator is the source of truth for shared templates and page copy. The committed build serves https://109dental.ca/ through Hostinger.
 
-## Photos imported from 109dental.ca
+## Publishing patient guides
 
-Used on Home, About, New Patients, Contact, and service pages (not invented, not stock tiles):
+Add each article to the front of `NEW_GUIDES` in `tools/patient_guides.py`. Use a stable path, an accurate publication date, the original source links, an existing clinic photo and the relevant clinic pages. Use the optional `updated` date for substantive revisions. The first guide is featured and the first four appear on the homepage. The generator creates the article, links, sitemap, article metadata, feed and directory. The original articles keep their original addresses.
 
-- `assets/photos/exterior.webp` — clinic building with the 109 Dental sign
-- `assets/photos/reception.webp` — front desk and waiting chairs
-- `assets/photos/waiting-room.webp` — waiting area
-- `assets/photos/operatory.webp` — treatment room / hallway
-- `assets/photos/front-desk.webp` — team member at reception
-- `assets/photos/treatment-room.webp` — team member in a treatment room
-- `assets/photos/dr-steve-barkwell.webp` and `dr-guy-girtel.webp` — About portraits
-- `assets/brand-logo.png` and `assets/brand-mark.png` — their wordmark and tooth mark
+Before publishing, check source links, benefits and fee guide years. Avoid quoting plan amounts as a clinic price or suggesting an unverified network affiliation. Only name a clinician as a reviewer after they review the text.
 
-See `assets/photos/SOURCES.txt`. Generic old-site stock (Shutterstock tiles, posed family/emergency shots) was not reused.
+Run `python tools/generate.py --production` and `python tools/check_site.py --production` for the live build. Confirm the new content on the public domain after the Hostinger deployment from `cursor/booking-form-gmail-2808`. Keep the preview build separate from the live files.
 
-## Share this link (Sandra / StockWise)
+## Build and check
 
-**https://stockwise-support.github.io/109-dental-site/**
-
-That is the live GitHub Pages preview. Hard-refresh if a tab still looks unstyled. CSS, JS, and the logo load from `/109-dental-site/…`, not from the github.io domain root.
-
-## How to preview locally
-
-From the repo root:
-
-```bash
-python3 -m http.server 8080
+```sh
+python tools/generate.py
+python tools/check_site.py
+node tools/check_base_paths.mjs
+node --check js/main.js
+python -m http.server 8099
 ```
 
-Open [http://localhost:8080](http://localhost:8080).
+The default build includes a small preview banner and `noindex, follow` on every page. Generated HTML is committed with the generator. Do not edit generated pages alone.
 
-Asset and nav URLs are **base-relative** (`css/styles.css`, `contact/`). An inline script sets `<base>` to:
+Only after an approved launch:
 
-- `https://stockwise-support.github.io/109-dental-site/` on GitHub Pages
-- `https://<your-host>/` on Vercel, Hostinger, or `109dental.ca`
-- `http://localhost:8080/` on local preview
+```sh
+python tools/generate.py --production
+```
 
-Do not switch back to path-absolute `/css/styles.css`. Those ignore `<base>` and 404 on project Pages.
+Production mode removes the preview banner and general noindex rule. Thank-you and 404 pages remain noindex. The review validator intentionally expects a review build. A deployment must use the correct build mode and verify effective HTTP headers/robots on the actual hostname.
 
-Optional: `python3 tools/generate.py` rebuilds every HTML page, sitemap, robots, llms.txt, and `.htaccess` from the shared template. Edit `tools/generate.py` if you need a sitewide NAP or nav change, then regenerate. Small copy tweaks can be made directly in the HTML.
+## Design and interactions
 
-## How Sandra can give feedback
+- The homepage pairs existing clinic photographs with a manual photo tour. The building illustration is in `assets/109-street.svg`. Newsreader and DM Sans are hosted locally with their licences in `assets/fonts/`.
+- The checkup and cleaning offer uses session storage to appear once per tab. Direct links to a section such as the booking form bypass the offer. The offer copy lives in `visit_offer()` and the illustration in `assets/visit-gift.svg`.
+- The treatment directory filters on the device using service labels and patient wording in `services_hub()`. The full directory and question panels remain available without JavaScript.
+- Booking shortcuts use the current page's form when available. The forms send requests to `api/enquiry.php` over HTTPS for delivery to 109dentaloffice@gmail.com. The public contact address remains dental_appointment@shaw.ca.
 
-1. Share the Hostinger temp URL (or this repo preview) with Sandra.
-2. The tan **Preview for Sandra and StockWise** bar stays up until launch. Ask her to ignore it as design.
-3. Collect notes by page: Home, About, New Patients, Contact, Reviews, Wisdom Teeth, Emergency, other services.
-4. Highest-value confirms are listed under [Unverified facts](#unverified-facts-flag-for-sandra).
-5. Send approved team photos, waiting-room photos, and any patient quotes she wants published. Placeholders are labeled on purpose.
-6. Reviews page does **not** invent testimonials. Paste only quotes Sandra approves, or keep the Google listing link.
+## Base paths and review links
 
-## Unverified facts (flag for Sandra)
+Assets and navigation are base-relative. Keep GitHub's `/109-dental-site/` prefix and the root-domain behavior intact.
 
-Use these on the site for now, but confirm before launch:
+Content pages use relative base paths so links and assets work without JavaScript on Hostinger, the production domain, localhost and GitHub project previews. The custom 404 uses the host root, as configured for production.
 
-| Item | What we used | Why it needs a check |
-| --- | --- | --- |
-| Hours | Mon–Tue 8:30–4:30; Wed–Thu 7:30–3:30; Fri 9:00–3:00; Sat–Sun closed | Listings disagree on Friday (8:00 vs 9:00). Contact copy already says confirm Friday. |
-| CDCP | Accepted | Stated on the current 109dental.ca site. Confirm still true and how to bill. |
-| Bios | Dr. Steve Barkwell and Dr. Guy Girtel, paraphrased from the current About page | Brief says Steven; the live site says Steve. Confirm spelling, years, and services. |
-| Direct billing / most major insurance | Stated as available | From current site language. Confirm which plans. |
-| Free parking / transit | Stated as true | From current site. Confirm lot instructions if any. |
-| Instagram | `instagram.com/109Dental` (linked from current site) | Confirm the profile is still official before leaning on it in ads. |
-| Reviews | No quotes published | Need approved comments or a preferred Google review URL. |
+Local review: http://127.0.0.1:8099/ after starting the server above.
 
-ADA directory showed a different phone at one point. Sitewide NAP uses **(780) 435-5300** only.
+A separate 109-dental-review GitHub Pages project is supported by the base-path code but has not been created or published. Public review publication needs AJ's approval. The source of truth remains stockwise-support/109-dental-site.
 
-## Pages
+Preview locations:
 
-- `/` Home
-- `/about/`
-- `/new-patients/`
-- `/reviews/` (in main nav)
-- `/contact/` with Edmonton-only map
-- `/services/` plus family, children, emergency, wisdom teeth, implants, cosmetic, Invisalign, root canals, crowns and bridges
-- `/privacy/`, `/accessibility/`, `/thank-you/`, `404.html`
+- https://stockwise-support.github.io/109-dental-site/
+- https://blueviolet-rhinoceros-423405.hostingersite.com/
 
-Wisdom teeth (`/services/wisdom-teeth/`) is the Meta lander: problem, solution, call/book, who it is for, what to expect, FAQ, NAP, Edmonton map, UTM fields on the form, Meta pixel placeholder comment.
+GitHub Pages builds main and still shows the older build. Hostinger auto-deploys cursor/booking-form-gmail-2808, confirmed in its deployment dashboard. Do not force-push or change DNS to publish a review.
 
-## NAP (keep identical)
+## Clinic facts awaiting confirmation
 
-109 Dental  
-Suite 204, 7125 109 St NW, Edmonton, AB T6G 1B9  
-(780) 435-5300  
-https://109dental.ca  
-Email: dental_appointment@shaw.ca (no trailing space in mailto)
+- Friday hours. The existing site's 9 AM to 3 PM hours remain visible with a call-to-confirm note; Friday is omitted from schema until confirmed.
+- Direct billing and new-patient availability. Existing pages already say CDCP is accepted; that copy was left unchanged.
+- Steve/Steven Barkwell spelling, both dentists' bios, offered services and emergency arrangements.
+- Parking/building-access instructions and official social accounts.
+- PHP enquiry delivery to 109dentaloffice@gmail.com was accepted by Hostinger on November 12. One authorized synthetic enquiry was sent; inbox receipt and staff response ownership still need confirmation. FormSubmit is no longer used.
+- Any patient quote needs the appropriate approval and consent. The review page only links to the clinic's Google listing.
 
-Map embed and schema geo use the Edmonton listing at 53.508273, -113.5113761. Do not replace this with a generic “109 Dental” search that can resolve out of province.
+The implant FAQ distinguishes CDCP exclusions from private coverage, based on Health Canada's CDCP Dental Benefits Guide: https://www.canada.ca/en/services/benefits/dental/dental-care-plan/guide.html
 
-## Vercel one-click (`vercel.json`)
+## Launch hold
 
-Root `vercel.json` is a no-framework static config (`trailingSlash: true`, `cleanUrls: false`). Folder URLs (`/about/`, `/contact/`) and root `404.html` work at domain root.
+The November 10 migration map accounts for all 42 current production sitemap URLs: 29 retained paths and 13 exact permanent redirects. See tools/migration.json and docs/LAUNCH.md. Clinical sign-off, booking inbox delivery, account-level checks, and approved production deployment remain launch gates.
 
-1. Import `stockwise-support/109-dental-site` in Vercel (Framework Preset: Other / no framework).
-2. Deploy. The base script switches to `/` on `*.vercel.app` so CSS loads from the Vercel domain, not GitHub Pages.
-3. Share the `*.vercel.app` URL if you want a root preview. GitHub Pages stays the default Sandra link.
+Verify production robots.txt directly. The Hostinger temporary hostname served a Googlebot block that differed from the repository file during the audit. Preview noindex must not accidentally remain on production, and robots must allow crawlers to read noindex on review hosts.
 
-No Vercel token is stored in this repo. If import is not connected yet, keep using the Pages URL above.
+AJ authorized the DNS cutover on November 12; see docs/LAUNCH.md for the applied changes and remaining live checks. Do not submit additional test enquiries without authorization.
 
-## Hostinger fallback (Git App cannot see this repo)
+## Identity and assets
 
-Hostinger Git import only lists repos the GitHub App is granted. Vista can show while `109-dental-site` does not. Do not wait on that grant to share a preview.
+109 Dental, Suite 204, 7125 109 St NW, Edmonton, AB T6G 1B9.
+Phone: (780) 435-5300. Public email: dental_appointment@shaw.ca. Booking form delivery: 109dentaloffice@gmail.com.
 
-**Share now:** use the GitHub Pages link.
+Use the existing clinic images in assets/photos and original logo in assets/brand-logo.png. See assets/photos/SOURCES.txt. Do not mix Vista or Redwater content, tracking or assets into this repository. Do not invent clinic facts, medical claims or awards. Keep copy direct, with no em dashes.
 
-**When you want Hostinger anyway:**
+## Launch preparation
 
-1. GitHub → org Settings → GitHub Apps → Hostinger → Repository access → add `109-dental-site`, or
-2. Zip the repo and upload to `public_html` (keep `index.html`, `css/`, `js/`, `assets/`, `about/`, `services/`, `.htaccess`, `sitemap.xml`, `robots.txt`, `llms.txt`, `vercel.json`).
+See [launch handoff](docs/LAUNCH.md) for production packaging, validation, migration decisions, and remaining checks. `tools/launch_content.py` holds the supplemental patient copy and primary references. `tools/prepare_release.py` builds and validates an isolated production ZIP without changing the review files.
 
-On a Hostinger root or temp subdomain the same base script sets `<base>` to that host. First FormSubmit send from a new domain needs a one-time confirm to `dental_appointment@shaw.ca`.
-
-## GitHub Pages `<base>` tag
-
-Every page still has `data-gh-pages-base`. The default `href` is the Pages URL so CSS works even if the rewrite script is blocked. On Vercel or Hostinger the script changes it to `/`.
-
-Optional before `109dental.ca` cutover: set `GH_PAGES_BASE` in `tools/generate.py` to `https://109dental.ca/` or `/` and run `python3 tools/generate.py`. Do **not** delete `<base>` unless every nested link is rewritten with `../`.
-
-## DNS cutover to 109dental.ca
-
-1. Remove the preview banner in `tools/generate.py` (the `preview-banner` div) and regenerate, or delete that bar from each HTML file.
-2. Optional: set `GH_PAGES_BASE` to `https://109dental.ca/` and regenerate. The runtime base script already uses `/` on a root host.
-3. Keep canonicals, sitemap, schema, and footer links on `https://109dental.ca` (already set).
-4. At the domain registrar / current host, point 109dental.ca A/CNAME records to Hostinger as Hostinger documents.
-5. Wait for DNS, then test HTTPS, the Edmonton map, mailto, and a form submit.
-6. Request indexing in Google Search Console for the homepage and `/services/wisdom-teeth/`.
-7. Replace photo placeholders with clinic images. Add the real Meta pixel ID on the wisdom teeth page when ads start.
-
-## Forms
-
-Booking forms POST to [FormSubmit](https://formsubmit.co) at `dental_appointment@shaw.ca`.
-
-Fields: name, phone, email, preferred time, reason (new patient / wisdom / emergency / other), optional notes. JavaScript copies UTM query params into hidden fields and sets `_next` to `/thank-you/` on the current host.
-
-## Launch checklist
-
-- [ ] Sandra confirms hours, CDCP, bios, parking notes
-- [ ] Real photos swapped in
-- [ ] Preview banner removed
-- [ ] FormSubmit confirmed on the production domain
-- [ ] Meta pixel installed if ads are live
-- [ ] DNS live on 109dental.ca
+November 12: the current blueviolet-rhinoceros preview serves the latest website and PHP form. The previous palevioletred-ant address was obsolete. DNS remains unchanged. Hostinger rewrites canonical links on the temporary preview; production canonicals must be checked again after launch. See docs/LAUNCH.md for mail and privacy follow-up.

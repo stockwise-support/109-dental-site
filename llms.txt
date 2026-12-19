@@ -1,24 +1,41 @@
 # 109 Dental
 
-109 Dental is a family dental clinic in Suite 204 at 7125 109 Street NW in Edmonton's Queen Alexandra / Strathcona area, near the University of Alberta.
+109 Dental is a family dental clinic in Suite 204 at 7125 109 Street NW in Edmonton's Queen Alexandra neighbourhood, near Strathcona and the University of Alberta.
 
-## Contact
+## Clinic information
+- [Contact, directions and office hours](https://109dental.ca/contact/)
+- [Our dentists](https://109dental.ca/about/) — Dr. Kareem Sewidan, Dr. Steve Barkwell and Dr. Guy Girtel.
+- [First visits and appointment requests](https://109dental.ca/new-patients/)
+- [CDCP and dental insurance](https://109dental.ca/cdcp-insurance/)
 - Name: 109 Dental
 - Address: Suite 204, 7125 109 St NW, Edmonton, AB T6G 1B9
 - Phone: (780) 435-5300
 - Email: dental_appointment@shaw.ca
-- Website: https://109dental.ca
-- Area: Queen Alexandra, Strathcona, University of Alberta, Whyte Avenue, Edmonton, Alberta
-- New patients: yes
 - CDCP: accepted (confirm coverage at the visit)
-- Parking: free patient parking at the building
-- Hours: Mon-Tue 8:30-16:30; Wed-Thu 7:30-15:30; Fri 9:00-15:00; Sat-Sun closed (confirm Friday with the clinic)
+- Hours: Mon–Tue 8:30–16:30, Wed–Thu 7:30–15:30, Fri 9:00–15:00, Sat–Sun closed. Please confirm Friday hours.
+- Free patient parking at the building. New patients are welcome.
 
 ## Services
-Family dentistry, children's dentistry, emergency dentist, wisdom teeth removal, dental implants, cosmetic dentistry, orthodontics and Invisalign, root canals, crowns and bridges.
+- [Dental services](https://109dental.ca/services/)
+- [Family dentistry](https://109dental.ca/services/family-dentistry/)
+- [Children’s dentistry](https://109dental.ca/services/childrens-dentistry/)
+- [Dental checkups](https://109dental.ca/services/dental-checkups/)
+- [Teeth cleaning](https://109dental.ca/services/teeth-cleaning/)
+- [Emergency dental care](https://109dental.ca/services/emergency-dentist/) — For urgent concerns call (780) 435-5300.
+- [Wisdom teeth](https://109dental.ca/services/wisdom-teeth/)
+- [Dental implants](https://109dental.ca/services/dental-implants/)
+- [Cosmetic dentistry](https://109dental.ca/services/cosmetic-dentistry/)
+- [Orthodontics and Invisalign](https://109dental.ca/services/orthodontics-invisalign/)
+- [Root canals](https://109dental.ca/services/root-canals/)
+- [Crowns and bridges](https://109dental.ca/services/crowns-bridges/)
 
-## Team
-Dr. Steve Barkwell and Dr. Guy Girtel. Formerly Dr. Guy Girtel Family Dentistry.
-
-## Booking
-Call (780) 435-5300 or use the appointment form on https://109dental.ca/contact/
+## Patient guides
+- [All guides](https://109dental.ca/blog/)
+- [How to read a dental cleaning estimate in Alberta](https://109dental.ca/blog/alberta-dental-cleaning-estimate/)
+- [How do I transfer my dental records and X-rays in Edmonton?](https://109dental.ca/blog/transferring-dental-records-edmonton/)
+- [When should my child first see a dentist?](https://109dental.ca/blog/child-first-dental-visit/)
+- [Can I use my U of A dental plan off campus?](https://109dental.ca/blog/university-of-alberta-student-dental-plan/)
+- [Planning for a family dental emergency](https://109dental.ca/how-to-handle-dental-emergencies-in-the-family/)
+- [Looking after your Invisalign aligners](https://109dental.ca/how-do-i-care-for-my-invisalign-aligners/)
+- [Is a dental bridge right for a missing tooth?](https://109dental.ca/pros-and-cons-of-dental-bridges-is-this-the-right-solution-for-your-missing-teeth/)
+- [Dental implants and bone loss: what to ask](https://109dental.ca/can-i-get-dental-implants-if-i-have-bone-loss/)

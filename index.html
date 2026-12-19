@@ -2,43 +2,29 @@
 <html lang="en-CA">
 <head>
   <meta charset="utf-8">
-  <base href="https://stockwise-support.github.io/109-dental-site/" data-gh-pages-base>
-  <script>
-    (function () {
-      var base = document.querySelector("base[data-gh-pages-base]");
-      if (!base) return;
-      var host = location.hostname;
-      var path = location.pathname || "/";
-      if (host === "localhost" || host === "127.0.0.1") {
-        base.href = location.origin + "/";
-        return;
-      }
-      if (host.indexOf("github.io") !== -1 && path.indexOf("/109-dental-site/") === 0) {
-        base.href = location.origin + "/109-dental-site/";
-        return;
-      }
-      base.href = location.origin + "/";
-    })();
-  </script>
+  <base href="./">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Family Dentist in Strathcona Near U of A | 109 Dental</title>
-  <meta name="description" content="Family and emergency dental care in Queen Alexandra / Strathcona, near the University of Alberta. New patients and CDCP welcome.">
+  <title>Family Dentist on 109 Street, Edmonton | 109 Dental</title>
+  <meta name="description" content="Family dental care in Queen Alexandra, near Strathcona and the University of Alberta. Call 109 Dental at (780) 435-5300 to book a visit.">
+
   <link rel="canonical" href="https://109dental.ca/">
-  <meta property="og:title" content="Family Dentist in Strathcona Near U of A | 109 Dental">
-  <meta property="og:description" content="Family and emergency dental care in Queen Alexandra / Strathcona, near the University of Alberta. New patients and CDCP welcome.">
+  <meta property="og:site_name" content="109 Dental">
+  <meta property="og:title" content="Family Dentist on 109 Street, Edmonton | 109 Dental">
+  <meta property="og:description" content="Family dental care in Queen Alexandra, near Strathcona and the University of Alberta. Call 109 Dental at (780) 435-5300 to book a visit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://109dental.ca/">
   <meta property="og:locale" content="en_CA">
-  <meta name="theme-color" content="#1a5c63">
+  <meta property="og:image" content="https://109dental.ca/assets/photos/exterior.webp">
+  <meta name="theme-color" content="#123f3c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20260922b">
-  
+  <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=015cc26ebde8">
+  <link rel="alternate" type="application/rss+xml" title="109 Dental patient guides" href="blog/feed.xml">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": ["Dentist", "DentalClinic"],
+  "@type": "Dentist",
+  "@id": "https://109dental.ca/#clinic",
   "name": "109 Dental",
   "url": "https://109dental.ca/",
   "telephone": "+17804355300",
@@ -59,224 +45,258 @@
   },
   "openingHoursSpecification": [
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday"],"opens":"08:30","closes":"16:30"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday"],"opens":"07:30","closes":"15:30"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"09:00","closes":"15:00"}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday"],"opens":"07:30","closes":"15:30"}
   ],
-  "sameAs": ["https://www.facebook.com/109Dental", "https://www.instagram.com/109Dental", "https://www.google.com/maps/place/109+Dental/@53.508273,-113.5113761,15z/data=!4m6!3m5!1s0x53a021ff735aaf45:0x2c79bd58134a09ae!8m2!3d53.508273!4d-113.5113761"],
+  "sameAs": ["https://www.google.com/maps/place/109+Dental/@53.508273,-113.5113761,15z/data=!4m6!3m5!1s0x53a021ff735aaf45:0x2c79bd58134a09ae!8m2!3d53.508273!4d-113.5113761"],
   "areaServed": ["Queen Alexandra", "Strathcona", "University of Alberta", "Whyte Avenue", "Edmonton"],
-  "isAcceptingNewPatients": true,
-  "priceRange": "$$"
+  "isAcceptingNewPatients": true
 }</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://109dental.ca/#website", "name": "109 Dental", "url": "https://109dental.ca/", "inLanguage": "en-CA", "publisher": {"@id": "https://109dental.ca/#clinic"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you accept the Canadian Dental Care Plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 109 Dental accepts the Canadian Dental Care Plan. Bring your CDCP details to your visit and we will help you understand what is covered. Confirm any remaining balance with our team before treatment."}}, {"@type": "Question", "name": "Are you accepting new patients?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We welcome new patients of all ages, including students near the University of Alberta and families in Queen Alexandra and Strathcona."}}, {"@type": "Question", "name": "Can I be seen for a dental emergency?", "acceptedAnswer": {"@type": "Answer", "text": "Call (780) 435-5300 during office hours. We do our best to see emergency patients the same day when we can. If bleeding will not stop or you have facial swelling that affects breathing, go to a hospital emergency department."}}, {"@type": "Question", "name": "Is there parking near the clinic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Patients have free parking at the building. The clinic is also reachable by Edmonton transit along 109 Street, close to Whyte Avenue and the University of Alberta."}}, {"@type": "Question", "name": "What insurance plans do you accept?", "acceptedAnswer": {"@type": "Answer", "text": "We accept most major dental insurance plans and can often direct bill. Call with your plan details if you want us to check coverage before your appointment."}}]}</script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="preview-banner">Preview for Sandra and StockWise. Feedback welcome before we switch 109dental.ca over.</div>
+<body class="home">
+  <a class="skip-link" href="./#main">Skip to content</a>
+
   <header class="site-header">
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span>Queen Alexandra / Strathcona · near U of A</span>
-        <a href="tel:+17804355300">(780) 435-5300</a>
-      </div>
-    </div>
     <div class="container header-inner">
-      <a class="logo" href="./"><img src="assets/brand-logo.png" width="190" height="72" alt="109 Dental"></a>
-      
+      <a class="logo" href="./"><img src="assets/brand-logo.png" width="406" height="154" alt="109 Dental"></a>
+
     <nav class="nav" id="site-nav" data-nav aria-label="Primary">
       <ul class="nav-list">
-        <li><a href="./" aria-current="page">Home</a></li>
-        <li><a href="about/">About</a></li>
+        <li><a href="about/">Our dentists</a></li>
         <li class="has-sub">
           <a href="services/">Services</a>
-          <div class="submenu">
-            <a href="services/">All services</a>
-            <a href="services/family-dentistry/">Family Dentistry</a>
-<a href="services/childrens-dentistry/">Children's Dentistry</a>
-<a href="services/emergency-dentist/">Emergency Dentist</a>
-<a href="services/wisdom-teeth/">Wisdom Teeth</a>
-<a href="services/dental-implants/">Dental Implants</a>
-<a href="services/cosmetic-dentistry/">Cosmetic Dentistry</a>
-<a href="services/orthodontics-invisalign/">Orthodontics & Invisalign</a>
-<a href="services/root-canals/">Root Canals</a>
-<a href="services/crowns-bridges/">Crowns & Bridges</a>
-          </div>
+          <button type="button" data-submenu-toggle aria-expanded="false" aria-controls="care-menu" aria-label="Show services"><svg class="icon icon-down" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="submenu" id="care-menu" hidden>
+            <li><a href="services/family-dentistry/">Family Dentistry</a></li><li><a href="services/childrens-dentistry/">Children's Dentistry</a></li><li><a href="services/emergency-dentist/">Emergency Dentist</a></li><li><a href="services/wisdom-teeth/">Wisdom Teeth</a></li><li><a href="services/dental-implants/">Dental Implants</a></li><li><a href="services/cosmetic-dentistry/">Cosmetic Dentistry</a></li><li><a href="services/orthodontics-invisalign/">Orthodontics & Invisalign</a></li><li><a href="services/root-canals/">Root Canals</a></li><li><a href="services/crowns-bridges/">Crowns & Bridges</a></li>
+            <li><a href="services/">All dental services <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li>
+          </ul>
         </li>
-        <li><a href="new-patients/">New Patients</a></li>
-        <li><a href="reviews/">Reviews</a></li>
+        <li><a href="new-patients/">New patients</a></li>
         <li><a href="contact/">Contact</a></li>
       </ul>
     </nav>
-    
+
       <div class="header-cta">
-        <a class="btn btn-secondary" href="tel:+17804355300">Call (780) 435-5300</a>
-        <a class="btn btn-primary" href="contact/#book">Book</a>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <a class="header-phone" href="tel:+17804355300" aria-label="Call (780) 435-5300"><svg class="icon icon-phone" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4.5C3 3 2.6 4.3 3 6a20 20 0 0 0 15 15c1.7.4 3-.1 3-1.6V17l-5-2.5-2 2a17 17 0 0 1-6.5-6.6l2-2Z"/></svg><span>(780) 435-5300</span></a>
+        <a class="btn btn-primary" data-appointment href="contact/#book"><svg class="icon icon-calendar" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Book a visit</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon icon-menu" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
       </div>
     </div>
   </header>
   <main id="main">
-    
-    <section class="hero hero-brand">
-      <div class="container hero-grid">
-        <div>
-          <p class="kicker">Queen Alexandra / Strathcona</p>
-          <h1>Family dentistry near the University of Alberta</h1>
-          <p class="lede">109 Dental is a family dental clinic in Suite 204 at 7125 109 Street NW in Edmonton's Queen Alexandra / Strathcona area, near the University of Alberta. We look after new patients, families, and same-day emergencies when we can.</p>
-          <p>You may know us as Dr. Guy Girtel Family Dentistry. Drs. Steve Barkwell and Guy Girtel still provide general dental care in the same 109 Street office.</p>
+
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="tour" data-tour>
+        <img class="tour-slide is-current" src="assets/photos/front-desk.webp" width="768" height="512" fetchpriority="high" alt="A visitor talking with our team at the front desk" data-caption="Front desk">
+        <img class="tour-slide" src="assets/photos/reception.webp" width="1400" height="934" fetchpriority="low" alt="The waiting area and reception desk at 109 Dental" data-caption="Reception" aria-hidden="true">
+        <img class="tour-slide" src="assets/photos/operatory.webp" width="768" height="512" fetchpriority="low" alt="A treatment chair in our sunlit clinic" data-caption="Treatment rooms" aria-hidden="true">
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><svg class="icon icon-pin" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg> Queen Alexandra, Edmonton</p>
+          <h1 id="home-title">Family dentistry<br>on <em>109 Street.<svg class="smile" aria-hidden="true" viewBox="0 0 340 24" preserveAspectRatio="none"><path d="M3 3Q141 34 337 2Q153 40 3 3Z" fill="currentColor"/></svg></em></h1>
+          <p class="hero-intro">From your child’s first checkup to a toothache that can’t wait, we see the whole family. New patients are welcome.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="tel:+17804355300">Call (780) 435-5300</a>
-            <a class="btn btn-secondary" href="contact/#book">Book an appointment</a>
-          </div>
-          <div class="trust-row">
-            <span class="chip">New patients welcome</span>
-            <span class="chip">CDCP accepted</span>
-            <span class="chip">Free parking</span>
-            <span class="chip">Transit on 109 Street</span>
+            <a class="btn btn-light" data-appointment href="./#book">Request an appointment <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+            <a class="text-link" href="./#care">Our services <svg class="icon icon-down" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           </div>
         </div>
-        <figure class="photo" style="min-height:320px"><img src="assets/photos/exterior.webp" alt="The 109 Dental clinic at 7125 109 Street NW in Edmonton, with the 109 Dental sign on the building" width="900" height="600" loading="lazy"></figure>
+        <div class="tour-controls" role="group" aria-label="Clinic photos" hidden>
+          <button type="button" data-step="-1" aria-label="Previous clinic photo"><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next clinic photo"><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          <span class="tour-line" aria-hidden="true"></span>
+          <span data-tour-caption aria-live="polite" aria-atomic="true">01 / 03 &#160; Front desk</span>
+        </div>
       </div>
     </section>
-    <section class="section section-alt">
+    <nav class="visit-strip" aria-label="Clinic information">
       <div class="container">
-        <h2>Care for everyday visits and urgent ones</h2>
-        <div class="cards">
-          <article class="card">
-            <h3><a href="new-patients/">New patients</a></h3>
-            <p>Bring ID, insurance or CDCP information, and a medication list. We will walk you through the first visit.</p>
-          </article>
-          <article class="card">
-            <h3><a href="services/emergency-dentist/">Emergency dentist</a></h3>
-            <p>Toothache, a broken tooth, or a knocked-out tooth. Call first and we will try to see you the same day.</p>
-          </article>
-          <article class="card">
-            <h3><a href="services/family-dentistry/">Family dentistry</a></h3>
-            <p>Checkups, cleanings, and restorative care for kids, students, and adults in one neighbourhood clinic.</p>
-          </article>
+        <a href="services/emergency-dentist/"><svg class="icon icon-urgent" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5c-3 0-4-2-7-1C2 5 2 9 4 13c1 3 2 8 4 8s1-7 4-7 2 7 4 7c1.8 0 3.4-6.6 4-9M18 2v7m-3.5-3.5h7"/></svg><span><strong>Emergency care</strong>Tooth pain or an injury?</span><svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="cdcp-insurance/"><svg class="icon icon-coverage" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.1c2.2 1.8 5.7 3 8.4 3.7v5.4c0 5.3-4.8 9-8.4 10.7-3.6-1.7-8.4-5.4-8.4-10.7V5.8C6.3 5.1 9.8 3.9 12 2.1Z"/><path d="m8.4 11.5 2.6 2.6 5-5"/></svg><span><strong>CDCP &amp; insurance</strong>Coverage and direct billing</span><svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="./#visit"><svg class="icon icon-pin" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg><span><strong>Hours &amp; directions</strong>Suite 204, 7125 109 St NW</span><svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </nav>
+    <section class="section care-section" id="care">
+      <div class="container two-col">
+        <div class="care-intro">
+          <p class="kicker">Our services</p>
+          <h2>What brings <em>you in?</em></h2>
+          <figure class="photo"><img src="assets/photos/treatment-room.webp" alt="A member of the 109 Dental team explaining clear aligners in the treatment room" width="768" height="1152" loading="lazy"  decoding="async"></figure>
+        </div>
+        <div class="care-index"><details name="care" open>
+          <summary>Checkups &amp; cleanings</summary><p>Book an exam, a cleaning or both. If it’s been a while, let us know when you call.</p><div class="care-links"><a href="services/dental-checkups/">Dental checkups <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/teeth-cleaning/">Teeth cleaning <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/family-dentistry/">Family dentistry <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </details><details name="care" >
+          <summary>Pain or a broken tooth</summary><p>Call during office hours so we can ask what happened and check how soon we can see you.</p><div class="care-links"><a href="services/emergency-dentist/">Emergency visits <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/wisdom-teeth/">Wisdom teeth <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/root-canals/">Root canals <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </details><details name="care" >
+          <summary>Children’s visits</summary><p>Planning a first visit? Find out what to bring and how to help your child feel ready.</p><div class="care-links"><a href="services/childrens-dentistry/">Children’s dentistry <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/family-dentistry/">Family appointments <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </details><details name="care" >
+          <summary>Repairing or replacing teeth</summary><p>Learn about the options for a chipped, damaged or missing tooth before your appointment.</p><div class="care-links"><a href="services/dental-fillings-and-bonding/">Fillings &amp; bonding <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/crowns-bridges/">Crowns &amp; bridges <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/dental-implants/">Implants <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </details><details name="care" >
+          <summary>Whitening &amp; straightening</summary><p>Read about the differences between whitening, veneers and clear aligners.</p><div class="care-links"><a href="services/teeth-whitening/">Teeth whitening <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/dental-veneers/">Veneers <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="services/orthodontics-invisalign/">Invisalign <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </details>
+          <a class="text-link" href="services/">All services and treatments <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
     </section>
-    <section class="section">
-      <div class="container two-col">
-        <div>
-          <h2>Services people book most</h2>
-          <ul class="list">
-            <li><a href="services/wisdom-teeth/">Wisdom teeth assessment and removal</a></li>
-            <li><a href="services/dental-implants/">Dental implants</a></li>
-            <li><a href="services/cosmetic-dentistry/">Cosmetic dentistry</a></li>
-            <li><a href="services/orthodontics-invisalign/">Invisalign and orthodontics</a></li>
-            <li><a href="services/childrens-dentistry/">Children's dentistry</a></li>
-            <li><a href="services/">See all services</a></li>
-          </ul>
-        </div>
-        <figure class="photo" style="min-height:280px"><img src="assets/photos/operatory.webp" alt="A treatment room and hallway inside 109 Dental" width="900" height="600" loading="lazy"></figure>
-      </div>
-    </section>
-    <section class="section section-teal">
-      <div class="container two-col">
-        <div>
-          <h2>Need a dentist near campus or Whyte Ave?</h2>
-          <p>We are in Suite 204 at 7125 109 St NW, a short trip from the University of Alberta and Whyte Avenue. Free parking is available at the building.</p>
-          <div class="cta-row">
-            <a class="btn btn-copper" href="tel:+17804355300">Call (780) 435-5300</a>
-            <a class="btn btn-secondary" href="contact/">Map, hours, and parking</a>
+    <section class="section section-alt team-preview" id="dentists">
+      <div class="container">
+        <h2>Meet <em>your dentists.</em></h2>
+        <p class="lede">New patients are welcome at 109 Dental.</p>
+        <div class="featured-pair"><article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#dr-kareem" aria-label="Read about Dr. Kareem Sewidan">
+            <figure class="photo"><img src="assets/photos/dr-kareem.png" alt="Dr. Kareem Sewidan" width="1179" height="2556" loading="lazy"  decoding="async"></figure>
+          </a>
+          <div>
+            <h3>Dr. Kareem <span>Sewidan</span></h3>
+            <p>A Dalhousie graduate, Dr. Kareem enjoys getting to know his patients and helping them feel at ease.</p>
+            <a class="btn btn-primary" href="./#book" data-appointment data-dentist="dr-kareem">Book with Dr. Kareem <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
           </div>
-        </div>
-        <div>
-          <iframe class="map-frame" title="Map of 109 Dental in Edmonton" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2372.7717299152596!2d-113.51137609999999!3d53.508272999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53a021ff735aaf45%3A0x2c79bd58134a09ae!2s109%20Dental%20%7C%20South%20Edmonton%20Dentist!5e0!3m2!1sen!2sca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        </article><article class="dentist-intro">
+          <a class="dentist-portrait" href="about/#dr-steve-barkwell" aria-label="Read about Dr. Steve Barkwell">
+            <figure class="photo"><img src="assets/photos/dr-steve-barkwell.png" alt="Dr. Steve Barkwell" width="566" height="767" loading="lazy"  decoding="async"></figure>
+          </a>
+          <div>
+            <h3>Dr. Steve <span>Barkwell</span></h3>
+            <p>Dr. Steve has practised in Alberta for over 11 years. His work includes implants and Invisalign.</p>
+            <a class="btn btn-primary" href="./#book" data-appointment data-dentist="dr-steve-barkwell">Book with Dr. Steve <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </article></div>
+        <a class="text-link" href="about/">Meet our entire dental team <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
-    <section class="section">
-      <div class="container two-col">
-        <div>
-          <h2>Common questions</h2>
-          <div class="faq">
+    <section class="section" id="first-visit">
+      <div class="container two-col question-grid">
+        <div><p class="kicker">New patients</p><h2>Before your <em>first visit.</em></h2>
+          <p>Bring photo ID, your insurance or CDCP details and a list of medications. If you have recent dental records, bring those too.</p>
+          <a class="text-link" href="new-patients/">Plan your first visit <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div class="faq">
 
             <div class="faq-item">
-              <button type="button" data-faq-button aria-expanded="false" aria-controls="faq-1">Do you accept the Canadian Dental Care Plan?</button>
-              <div class="faq-panel" id="faq-1" hidden><p>Yes. 109 Dental accepts the Canadian Dental Care Plan. Bring your CDCP details to your visit and we will help you understand what is covered. Confirm any remaining balance with our team before treatment.</p></div>
+              <details><summary>Do you accept the Canadian Dental Care Plan?</summary>
+              <div class="faq-panel"><p>Yes. 109 Dental accepts the Canadian Dental Care Plan. Bring your CDCP details to your visit and we will help you understand what is covered. Confirm any remaining balance with our team before treatment.</p></div></details>
             </div>
-            
+
 
             <div class="faq-item">
-              <button type="button" data-faq-button aria-expanded="false" aria-controls="faq-2">Are you accepting new patients?</button>
-              <div class="faq-panel" id="faq-2" hidden><p>Yes. We welcome new patients of all ages, including students near the University of Alberta and families in Queen Alexandra and Strathcona.</p></div>
+              <details><summary>Are you accepting new patients?</summary>
+              <div class="faq-panel"><p>Yes. We welcome new patients of all ages, including students near the University of Alberta and families in Queen Alexandra and Strathcona.</p></div></details>
             </div>
-            
+
 
             <div class="faq-item">
-              <button type="button" data-faq-button aria-expanded="false" aria-controls="faq-3">Can I be seen for a dental emergency?</button>
-              <div class="faq-panel" id="faq-3" hidden><p>Call (780) 435-5300 during office hours. We do our best to see emergency patients the same day when we can. If bleeding will not stop or you have facial swelling that affects breathing, go to a hospital emergency department.</p></div>
+              <details><summary>Can I be seen for a dental emergency?</summary>
+              <div class="faq-panel"><p>Call (780) 435-5300 during office hours. We do our best to see emergency patients the same day when we can. If bleeding will not stop or you have facial swelling that affects breathing, go to a hospital emergency department.</p></div></details>
             </div>
-            
+
 
             <div class="faq-item">
-              <button type="button" data-faq-button aria-expanded="false" aria-controls="faq-4">Is there parking near the clinic?</button>
-              <div class="faq-panel" id="faq-4" hidden><p>Yes. Patients have free parking at the building. The clinic is also reachable by Edmonton transit along 109 Street, close to Whyte Avenue and the University of Alberta.</p></div>
+              <details><summary>Is there parking near the clinic?</summary>
+              <div class="faq-panel"><p>Yes. Patients have free parking at the building. The clinic is also reachable by Edmonton transit along 109 Street, close to Whyte Avenue and the University of Alberta.</p></div></details>
             </div>
-            
+
 
             <div class="faq-item">
-              <button type="button" data-faq-button aria-expanded="false" aria-controls="faq-5">What insurance plans do you accept?</button>
-              <div class="faq-panel" id="faq-5" hidden><p>We accept most major dental insurance plans and can often direct bill. Call with your plan details if you want us to check coverage before your appointment.</p></div>
+              <details><summary>What insurance plans do you accept?</summary>
+              <div class="faq-panel"><p>We accept most major dental insurance plans and can often direct bill. Call with your plan details if you want us to check coverage before your appointment.</p></div></details>
             </div>
-            
+
 </div>
-        </div>
-        
-<form class="form-card" data-booking-form action="https://formsubmit.co/dental_appointment@shaw.ca" method="POST">
-  <h2>Book a visit</h2>
-  <p class="form-note">Short request only. We reply during business hours. For pain or swelling, call (780) 435-5300 first.</p>
-  <input type="hidden" name="_subject" value="109 Dental appointment request">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://109dental.ca/thank-you/">
-  <input type="hidden" name="page" value="">
-  <input type="hidden" name="utm_source" value="">
-  <input type="hidden" name="utm_medium" value="">
-  <input type="hidden" name="utm_campaign" value="">
-  <input type="hidden" name="utm_content" value="">
-  <input type="hidden" name="utm_term" value="">
-  <label class="hp" for="website">Website</label>
-  <input class="hp" id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
-  <label for="name">Name</label>
-  <input id="name" name="name" type="text" required autocomplete="name">
-  <label for="phone">Phone</label>
-  <input id="phone" name="phone" type="tel" required autocomplete="tel">
-  <label for="email">Email</label>
-  <input id="email" name="email" type="email" required autocomplete="email">
-  <label for="preferred_time">Preferred time</label>
-  <input id="preferred_time" name="preferred_time" type="text" placeholder="Morning, afternoon, or a day that works">
-  <label for="reason">Reason for visit</label>
-  <select id="reason" name="reason" required>
-    <option value="new-patient" selected>New patient visit</option>
-<option value="wisdom">Wisdom teeth</option>
-<option value="emergency">Dental emergency</option>
-<option value="other">Other / general care</option>
-  </select>
-  <label for="notes">Notes (optional)</label>
-  <textarea id="notes" name="notes"></textarea>
-  <button class="btn btn-primary" type="submit">Send request</button>
-</form>
-
       </div>
     </section>
-    
+    <section class="section section-alt guide-preview">
+      <div class="container two-col">
+        <div><p class="kicker">Patient guides</p><h2>From the <em>front desk.</em></h2>
+          <a class="text-link" href="blog/">All patient guides <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <ul class="guide-rows"><li><a href="blog/alberta-dental-cleaning-estimate/"><span>How to read a dental cleaning estimate in Alberta</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li><li><a href="blog/transferring-dental-records-edmonton/"><span>How do I transfer my dental records and X-rays in Edmonton?</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li><li><a href="blog/child-first-dental-visit/"><span>When should my child first see a dentist?</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li><li><a href="blog/university-of-alberta-student-dental-plan/"><span>Can I use my U of A dental plan off campus?</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></li></ul>
+      </div>
+    </section>
+    <section class="section section-teal" id="visit">
+      <div class="container location-grid">
+        <div>
+          <p class="kicker">Queen Alexandra · Edmonton</p>
+          <h2>Find <em>109 Dental.</em></h2>
+          <address>Suite 204, 7125 109 St NW<br>Edmonton, AB T6G 1B9</address>
+          <p>Near Whyte Avenue and the University of Alberta, with free parking at the building and bus stops on 109 Street.</p>
+          <div class="hours-grid">
+            <div>Monday to Tuesday</div><div>8:30 AM to 4:30 PM</div>
+            <div>Wednesday to Thursday</div><div>7:30 AM to 3:30 PM</div>
+            <div>Friday</div><div>9:00 AM to 3:00 PM</div>
+            <div>Saturday and Sunday</div><div>Closed</div>
+          </div>
+          <p class="form-note">Please call to confirm Friday hours before your visit.</p>
+          <div class="cta-row"><a class="btn btn-light" href="https://www.google.com/maps/place/109+Dental/@53.508273,-113.5113761,15z/data=!4m6!3m5!1s0x53a021ff735aaf45:0x2c79bd58134a09ae!8m2!3d53.508273!4d-113.5113761">Get directions <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="contact/">Contact us <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+        </div>
+        <iframe class="map-frame" title="Map of 109 Dental in Edmonton" src="https://www.google.com/maps?q=7125+109+St+NW,+Edmonton,+AB,+Canada&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+    <section class="section" id="book">
+      <div class="container two-col booking-section">
+        <div>
+          <p class="kicker">Appointments</p><h2>Request <em>a visit.</em></h2>
+          <p>Send us a request and our front desk will get in touch to arrange a time. For a sore or broken tooth, please call us directly.</p>
+          <a class="phone-link" href="tel:+17804355300"><svg class="icon icon-phone" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4.5C3 3 2.6 4.3 3 6a20 20 0 0 0 15 15c1.7.4 3-.1 3-1.6V17l-5-2.5-2 2a17 17 0 0 1-6.5-6.6l2-2Z"/></svg> (780) 435-5300</a>
+          <figure class="photo"><img src="assets/photos/waiting-room.webp" alt="The waiting area at 109 Dental" width="1100" height="1650" loading="lazy"  decoding="async"></figure>
+        </div>
+        <form class="form-card" data-booking-form action="api/enquiry.php" method="POST">
+  <h2>How can we help?</h2>
+  <p class="form-note">Leave a few details and our team will get in touch.</p>
+  <input type="hidden" name="csrf" value="">
+  <input type="hidden" name="request_id" value="">
+  <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="form-fields">
+  <label for="name">Your name <span>(required)</span></label>
+  <input id="name" name="name" type="text" maxlength="120" required autocomplete="name">
+  <div>
+  <label for="phone">Phone number <span>(required)</span></label>
+  <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="40" required autocomplete="tel">
+  </div><div>
+  <label for="email">Email address <span>(required)</span></label>
+  <input id="email" name="email" type="email" inputmode="email" maxlength="254" required autocomplete="email">
+  </div></div>
+  <label for="reason">What can we help you with? <span>(required)</span></label>
+  <select id="reason" name="reason" required>
+    <option value="">Please choose</option>
+    <option value="appointment">Request an appointment</option>
+    <option value="change">Change an appointment</option>
+    <option value="call">Please call me</option>
+    <option value="office">General office question</option>
+  </select>
+  <label for="dentist">Do you have a preferred dentist? <span>(optional)</span></label>
+  <select id="dentist" name="dentist" autocomplete="off">
+    <option value="">No preference</option>
+    <option value="dr-kareem">Dr. Kareem Sewidan</option>
+    <option value="dr-steve-barkwell">Dr. Steve Barkwell</option>
+    <option value="dr-guy-girtel">Dr. Guy Girtel</option>
+  </select>
+  <label for="comments">Comments <span>(optional)</span></label>
+  <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
+  <p class="form-note" id="comments-help">Please don’t include medical, dental, insurance or other sensitive details.</p>
+  <button class="btn btn-primary" type="submit" disabled>Send enquiry</button>
+  <p data-form-status role="status" aria-live="polite" aria-atomic="true">Preparing secure form…</p>
+  <noscript><p>Please enable JavaScript to use the secure form, or contact us by phone or email below.</p></noscript>
+  <p class="form-note">For urgent concerns, please call <a href="tel:+17804355300">(780) 435-5300</a>. Sending this form does not confirm an appointment. Our team will follow up with you.</p>
+  <p class="form-note form-alternative">If you cannot send the form, call <a href="tel:+17804355300">(780) 435-5300</a> or email <a href="mailto:109dentaloffice@gmail.com">109dentaloffice@gmail.com</a>. Please keep emails to general office enquiries. <a href="privacy/">Privacy information</a></p>
+</form>
+      </div>
+    </section>
+
   </main>
-  
+
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <div class="footer-title">109 Dental</div>
+      <div class="footer-wordmark">109 <em>Dental</em></div>
       <address class="nap">
-        <p>109 Dental</p>
         <p>Suite 204, 7125 109 St NW<br>Edmonton, AB T6G 1B9</p>
         <p><a href="tel:+17804355300">(780) 435-5300</a></p>
         <p><a href="mailto:dental_appointment@shaw.ca">dental_appointment@shaw.ca</a></p>
-        <p><a href="https://109dental.ca">109dental.ca</a></p>
+
       </address>
-      <p><a href="https://www.google.com/maps/place/109+Dental/@53.508273,-113.5113761,15z/data=!4m6!3m5!1s0x53a021ff735aaf45:0x2c79bd58134a09ae!8m2!3d53.508273!4d-113.5113761">Open Edmonton map</a></p>
+      <p><a href="https://www.google.com/maps/place/109+Dental/@53.508273,-113.5113761,15z/data=!4m6!3m5!1s0x53a021ff735aaf45:0x2c79bd58134a09ae!8m2!3d53.508273!4d-113.5113761">Get directions <svg class="icon icon-diagonal" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      <img class="office-drawing" src="assets/109-street.svg" loading="lazy" width="540" height="200" alt="Line drawing of our building at 7125 109 Street NW">
     </div>
     <div>
       <div class="footer-title">Visit</div>
@@ -284,6 +304,8 @@
         <li><a href="./">Home</a></li>
         <li><a href="about/">About</a></li>
         <li><a href="new-patients/">New patients</a></li>
+        <li><a href="cdcp-insurance/">CDCP &amp; insurance</a></li>
+        <li><a href="blog/">Patient guides</a></li>
         <li><a href="reviews/">Reviews</a></li>
         <li><a href="contact/">Contact</a></li>
         <li><a href="privacy/">Privacy</a></li>
@@ -305,14 +327,29 @@
       </ul>
     </div>
   </div>
+  <div class="container footer-bottom"><span>© <span data-year>2026</span> 109 Dental</span><span>Queen Alexandra · Edmonton</span></div>
 </footer>
 
-  
+
 <div class="sticky-bar" aria-label="Mobile contact actions">
-  <a class="btn btn-primary" href="tel:+17804355300">Call (780) 435-5300</a>
-  <a class="btn btn-copper" href="contact/#book">Book</a>
+  <a class="btn btn-secondary" href="tel:+17804355300"><svg class="icon icon-phone" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4.5C3 3 2.6 4.3 3 6a20 20 0 0 0 15 15c1.7.4 3-.1 3-1.6V17l-5-2.5-2 2a17 17 0 0 1-6.5-6.6l2-2Z"/></svg> Call the clinic</a>
+  <a class="btn btn-primary" data-appointment href="contact/#book"><svg class="icon icon-calendar" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Book a visit</a>
 </div>
 
-  <script src="js/main.js" defer></script>
+<dialog class="visit-offer" aria-labelledby="offer-title" aria-describedby="offer-terms">
+    <div class="offer-layout">
+      <div class="offer-art" aria-hidden="true">
+        <img src="assets/visit-gift.svg" alt="Illustration of an electric toothbrush and a water pick" width="320" height="394">
+      </div>
+      <div class="offer-copy">
+        <p class="kicker">A gift from 109 Dental</p>
+        <h2 id="offer-title">Free electric toothbrush <em>or water pick</em></h2>
+        <p id="offer-terms">Choose one with your new patient exam and cleaning.</p>
+        <a class="btn btn-primary" data-appointment href="contact/#book" autofocus>Book a Visit <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <button class="offer-close" type="button" aria-label="Close offer"><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </dialog>
+  <script src="js/main.js?v=daafb8cb41b6" defer></script>
 </body>
 </html>

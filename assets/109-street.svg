@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200" fill="none" stroke="#bdd4bd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35">
+  <title>The 109 Dental building on 109 Street, Edmonton</title>
+  <defs>
+    <g id="window">
+      <path d="M0 0h29v37H0zM2 2h25v33H2zM15 2v33M2 10h25"/>
+      <path opacity=".55" d="m6 26 6-8M17 31l8-11M20 33l4-6"/>
+    </g>
+    <g id="birch">
+      <path d="M0 0q1-37-2-96M4 0Q1-31 3-54l15-31M0-37l-21-32m19 16-8-34M2-66l6-37m-8 28-10-14m-1 33-10-6m29-2 14-6m-8-7 1-13m-26 12-9-8"/>
+      <path d="m-12-55-3-15m-4 3-7-6m37-9 3-17M6-90l-4-15m-5 13-5-10m-9 18-3-10M2-47l12-11m1-22 9-9" opacity=".6"/>
+    </g>
+  </defs>
+  <path d="m7 176 183 3 205 6 137-8M28 182l119 2m140 6 111 3 87-6" opacity=".6"/>
+  <g opacity=".62">
+    <use href="#birch" transform="translate(38 173) scale(.92)"/>
+    <use href="#birch" transform="translate(69 175) scale(1.1)"/>
+    <use href="#birch" transform="translate(501 175) scale(1.17)"/>
+    <path d="M243 66V38l49-4v-9l84-6 68 15v37m-157-36v29m74-43v38m14-39v40m-79-31 78-6 67 15m-54 3 16 3v14l-16-3zm25 5 17 4v14l-17-4zM311 41l16-1v13l-16 1z"/>
+  </g>
+  <path d="m83 75 316-18 73 24v93l-73 9-316-10ZM83 75v-5l316-19 73 25v5M399 51v132M83 99l316-9 73 16M83 119l316-3 73 8M83 135h316l73 4"/>
+  <path d="m84 102 314-8m-315 23 316-4m-282-12v16m33-17v17m33-18v18m33-19v18m34-19v19m34-20v20m37-21v21m38-22v22M102 74v24m80-29v27m29-28v27m50-30v29m26-31v30m-21-28v28m-81-23v26m-71 24v14m91-15v15m99-16v17"/>
+  <g transform="translate(295 66) rotate(-2)" stroke="#d3e6b9">
+    <path d="M6 18Q-5 0 4 1c4 1 6 5 11 2Q25-2 22 9M13 3q11-8 10 3" stroke-width="2.2"/>
+    <text x="9" y="19" font-size="13" font-weight="bold" font-family="Arial,sans-serif" fill="#d3e6b9" stroke="none">109 DENTAL</text>
+  </g>
+  <g transform="matrix(1 0.023 0 1 91 136)">
+    <use href="#window"/><use href="#window" x="33"/><use href="#window" x="66"/><use href="#window" x="99"/>
+    <path d="M135-19h38v56h-38zm5 16h28v39h-28zm14 0v39m-4-19v6m8-6v6m-18-34h28"/>
+    <use href="#window" x="184"/><use href="#window" x="217"/><use href="#window" x="250"/>
+    <path d="M288-5v44M130 36l-6 5h57l-4-4"/>
+  </g>
+  <path d="M405 140v39l64-7v-29zM418 141v36m20-35v33m16-32v30M404 95l62 14v11l-62-7zm15 3v16m21-11v13m16-9v12m-49-58v30m18-24v28m30-18v25"/>
+  <path opacity=".5" d="M63 174h20m393-1h24m-89-26 5-4m-6 10 6-6m29 8 6-7m-4 10 4-5M105 171l-23 8m83-4-6 7m173-2 15 10"/>
+</svg>
