@@ -5,6 +5,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+from patient_guides import NEW_GUIDES
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT
@@ -87,7 +88,7 @@ class Page(HTMLParser):
 pages = {p.resolve(): Page(p) for p in ROOT.rglob("*.html") if ".git" not in p.parts}
 manifest = json.loads((ROOT / 'build-manifest.json').read_text(encoding='utf-8'))
 assert manifest['mode'] == ('production' if args.production else 'preview')
-assert len(pages) == len(manifest['pages']) == 44, "Unexpected generated page count"
+assert len(pages) == len(manifest['pages']) == 44 + len(NEW_GUIDES), "Unexpected generated page count"
 faq_count = 0
 form_count = 0
 dentist_email_count = 0
@@ -194,7 +195,40 @@ for row in migration:
 from xml.etree import ElementTree as ET
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 urls = [node.text for node in sitemap.findall('.//{*}loc')]
-assert len(urls) == len(set(urls)) == 42
+assert len(urls) == len(set(urls)) == 42 + len(NEW_GUIDES)
 assert set(urls) == {'https://109dental.ca' + p for p in manifest['pages'] if p not in ('/404.html', '/thank-you/')}
+site, = [s for s in pages[ROOT / 'index.html'].schemas if s['@type'] == 'WebSite']
+assert site['url'] == 'https://109dental.ca/' and site['name'] == '109 Dental'
+dates = {e.findtext('{*}loc'): e.findtext('{*}lastmod') for e in sitemap.findall('{*}url')}
+
+blog = pages[ROOT / 'blog/index.html']
+collection, = [s for s in blog.schemas if s['@type'] == 'CollectionPage']
+items = collection['mainEntity']['itemListElement']
+article_urls = [item['url'] for item in items]
+assert len(article_urls) == len(set(article_urls)) == 4 + len(NEW_GUIDES)
+feed = ET.parse(ROOT / 'blog/feed.xml')
+assert [item.text for item in feed.findall('channel/item/link')] == article_urls
+guide_directory = (ROOT / 'llms.txt').read_text(encoding='utf-8')
+for item in items:
+    url = item['url']
+    path = urlsplit(url).path.lstrip('/')
+    assert url in urls and url in guide_directory and path in blog.links and not path.startswith('services/')
+    article = pages[ROOT / path / 'index.html']
+    post, = [s for s in article.schemas if s['@type'] == 'BlogPosting']
+    assert post['url'] == post['mainEntityOfPage'] == url and post['headline'] == item['name']
+    assert post['image'].removeprefix('https://109dental.ca/') in article.links
+    html = article.path.read_text(encoding='utf-8')
+    assert f'<link rel="canonical" href="{url}">' in html and 'content="article"' in html
+    assert 'blog/' in article.links and 'contact/#book' in article.links
+    if 'datePublished' in post:
+        assert f'<time datetime="{post["datePublished"]}">' in html
+for guide in NEW_GUIDES:
+    assert 'https://109dental.ca' + guide.path in article_urls
+    assert 'href="https://' in guide.body and guide.published
+    assert dates['https://109dental.ca' + guide.path] == (guide.updated or guide.published).isoformat()
+    assert not guide.updated or guide.updated >= guide.published
+    for parent in guide.related:
+        assert guide.path.lstrip('/') in pages[ROOT / parent.strip('/') / 'index.html'].links, parent
+print(f'PASS: {len(items)} patient guides, article metadata, contextual links and RSS feed.')
 print('PASS: 42 legacy URLs accounted for; 13 exact redirects; unique titles; sitemap; build-mode checks.')
 print(f"PASS: {len(pages)} pages; {form_count} booking forms to {BOOKING_EMAIL}; public email {PUBLIC_EMAIL}; Friday 9:00 AM to 3:00 PM; {faq_count} matching FAQs; no Shaw form action.")

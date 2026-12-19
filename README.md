@@ -1,6 +1,14 @@
 # 109 Dental website
 
-Plain HTML, CSS and JavaScript for 109 Dental in Edmonton. The Python generator is the source of truth for shared templates and page copy. AJ approved production launch on November 12. The committed build is production; domain propagation and HTTPS issuance were still pending at the last check.
+Plain HTML, CSS and JavaScript for 109 Dental in Edmonton. The Python generator is the source of truth for shared templates and page copy. The committed build serves https://109dental.ca/ through Hostinger.
+
+## Publishing patient guides
+
+Add each article to the front of `NEW_GUIDES` in `tools/patient_guides.py`. Use a stable path, an accurate publication date, the original source links, an existing clinic photo and the relevant clinic pages. Use the optional `updated` date for substantive revisions. The first guide is featured and the first four appear on the homepage. The generator creates the article, links, sitemap, article metadata, feed and directory. The original articles keep their original addresses.
+
+Before publishing, check source links, benefits and fee guide years. Avoid quoting plan amounts as a clinic price or suggesting an unverified network affiliation. Only name a clinician as a reviewer after they review the text.
+
+Run `python tools/generate.py --production` and `python tools/check_site.py --production` for the live build. Confirm the new content on the public domain after the Hostinger deployment from `cursor/booking-form-gmail-2808`. Keep the preview build separate from the live files.
 
 ## Build and check
 

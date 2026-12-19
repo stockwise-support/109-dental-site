@@ -317,6 +317,54 @@ summary:hover, details[open] > summary { color: var(--teal) }
 .guide-grid { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) }
 .guide-grid > .photo { position: sticky; top: calc(var(--header) + 32px) }
 .guide-grid .photo img { aspect-ratio: 1.03; max-height: 65svh }
+
+/* Patient guide directory, reading lists and article pages. */
+.guide-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line) }
+.guide-rows li { border-bottom: 1px solid var(--line) }
+.guide-rows a {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding-block: 20px; color: var(--ink); font-size: clamp(17px, 1.34vw, 21px);
+  line-height: 1.4; font-weight: 520; text-decoration: none;
+}
+.guide-rows a:hover span { text-decoration: underline; text-underline-offset: .22em }
+.guide-rows .icon { color: var(--teal); width: 20px }
+.further-reading { margin: 36px 0 }
+.further-reading .guide-rows a { padding-block: 15px; font-size: 17px }
+.guide-feature { margin-top: clamp(30px, 4vw, 58px) }
+.guide-feature h2 a { color: inherit; text-decoration: none }
+.guide-feature h2 a:hover { color: var(--teal) }
+.guide-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 44px }
+.guide-heading, .guide-columns {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px);
+}
+.guide-feature { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.patient-article header { padding-block: clamp(30px, 4vw, 64px) }
+.patient-article h1 { font-size: clamp(38px, 4.35vw, 70px) }
+.guide-heading .photo img { aspect-ratio: 1.4 }
+.guide-byline { color: var(--ink-soft); font-size: 14px; margin-top: 24px }
+.guide-columns { align-items: start; grid-template-columns: minmax(0, 710px) minmax(255px, 330px); justify-content: center; padding-block: clamp(44px, 5.8vw, 94px) }
+.guide-copy { font-size: clamp(17px, 1.32vw, 19px); line-height: 1.75 }
+.guide-copy h2 { font-size: clamp(31px, 3vw, 44px); line-height: 1.12; margin-bottom: 16px }
+.guide-copy h2:not(:first-child) { margin-top: 44px }
+.guide-copy li { margin-block: 15px; color: var(--ink) }
+.guide-copy blockquote {
+  font: 430 clamp(24px, 2.1vw, 32px)/1.35 var(--serif); margin: 32px 0; color: var(--teal);
+  border-left: 3px solid var(--teal); padding: 4px 0 0 clamp(18px, 2.5vw, 36px);
+}
+.guide-copy table { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: .95em; font-variant-numeric: tabular-nums }
+.guide-copy caption { text-align: left; font-size: .9em; color: var(--ink-soft); padding-bottom: 8px }
+.guide-copy thead { background: var(--sage) }
+.guide-copy th, .guide-copy td { text-align: left; padding: 10px clamp(6px, 1.5vw, 18px); border-bottom: 1px solid var(--line) }
+.guide-more { padding: 26px 0; border-block: 1px solid var(--line) }
+.guide-more .phone-link { margin: 20px 0 0; font-size: 24px }
+@media (max-width: 860px) {
+  .guide-heading, .guide-columns { grid-template-columns: minmax(0, 1fr); gap: 30px }
+  .guide-heading .photo img { aspect-ratio: 2.1; max-height: 300px }
+  .guide-feature .photo img { object-position: 50% 35% }
+  .guide-byline { font-size: 13px }
+  .guide-columns { max-width: 700px }
+  .guide-more { border-bottom: 0; padding-bottom: 0 }
+}
 .list { padding-left: 22px; margin: 0 0 24px }
 .list li { margin: 9px 0; color: var(--ink-soft) }
 .notice { background: var(--sage); padding: 20px; border-left: 3px solid var(--teal) }

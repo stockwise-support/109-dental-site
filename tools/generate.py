@@ -4,10 +4,12 @@
 import argparse
 import json
 import re
+from xml.etree import ElementTree as ET
 from pathlib import Path
 import hashlib
 from launch_content import EXTRA_PAGES, SERVICE_ADDITIONS, CDCP_FAQS, CDCP_BODY
 from audit_content import RETAINED_PAGES
+from patient_guides import Guide, NEW_GUIDES
 EXTRA_PAGES = EXTRA_PAGES + RETAINED_PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +71,21 @@ SERVICES = [
     ("/services/root-canals/", "Root Canals"),
     ("/services/crowns-bridges/", "Crowns & Bridges"),
 ]
+
+# The four original articles have established URLs but no confirmed publication dates.
+GUIDES = NEW_GUIDES + tuple(
+    Guide(path, title, "Treatment questions", intro,
+          content + f'<p class="form-note">Further reading from the <a href="{source}">American Dental Association</a>.</p>',
+          "operatory.webp", "A treatment room at 109 Dental", (related,))
+    for path, title, intro, content, source, _, related in EXTRA_PAGES
+    if not path.startswith("/services/")
+)
+CARE_LABELS = {
+    **dict(SERVICES), "/new-patients/": "Your first appointment",
+    "/cdcp-insurance/": "CDCP and dental insurance",
+    "/services/teeth-cleaning/": "Teeth cleaning", "/services/dental-checkups/": "Dental checkups",
+}
+FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="109 Dental patient guides" href="blog/feed.xml">'
 
 def esc(text: str) -> str:
     return (
@@ -401,6 +418,7 @@ def page(
     body: str,
     schemas: list[str],
     extra_head: str = "",
+    article: Guide | None = None,
 ) -> None:
     base_href = "../" * len(path.strip("/").split("/")) if path not in ("/", "404.html") else "./"
     if path == "404.html":
@@ -426,18 +444,19 @@ def page(
   <meta name="description" content="{esc(description)}">
   {robots}
   <link rel="canonical" href="{canonical}">
+  <meta property="og:site_name" content="{NAP_NAME}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{'article' if article else 'website'}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:locale" content="en_CA">
-  <meta property="og:image" content="{CANON}/assets/photos/exterior.webp">
+  <meta property="og:image" content="{CANON}/assets/photos/{article.photo if article else 'exterior.webp'}">
   <meta name="theme-color" content="#123f3c">
   <link rel="icon" href="{u('/assets/favicon.svg')}" type="image/svg+xml">
   <link rel="preload" href="{u('/assets/fonts/newsreader-latin-standard-normal.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{u('/assets/fonts/dm-sans-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{u('/css/styles.css')}?v={hashlib.sha256((SOURCE_ROOT / 'css/styles.css').read_bytes()).hexdigest()[:12]}">
-  {extra_head}
+  {extra_head + (FEED_LINK if path in ("/", "/blog/") or article else "")}
   {schema_tags}
 </head>
 <body class="{'home' if path == '/' else 'interior'}">
@@ -464,7 +483,7 @@ def page(
 </body>
 </html>
 """
-    html = rebase_html(html)
+    html = re.sub(r"[ \t]+\n", "\n", rebase_html(html))
     if path == "/":
         out = ROOT / "index.html"
     elif path.endswith(".html"):
@@ -623,6 +642,14 @@ def home():
         {faq_block(HOME_FAQS)}
       </div>
     </section>
+    <section class="section section-alt guide-preview">
+      <div class="container two-col">
+        <div><p class="kicker">Patient guides</p><h2>From the <em>front desk.</em></h2>
+          <a class="text-link" href="/blog/">All patient guides {icon("arrow")}</a>
+        </div>
+        {guide_rows(NEW_GUIDES[:4])}
+      </div>
+    </section>
     <section class="section section-teal" id="visit">
       <div class="container location-grid">
         <div>
@@ -648,9 +675,14 @@ def home():
       </div>
     </section>
     """
+    website = json.dumps({
+        "@context": "https://schema.org", "@type": "WebSite", "@id": CANON + "/#website",
+        "name": NAP_NAME, "url": CANON + "/", "inLanguage": "en-CA",
+        "publisher": {"@id": CANON + "/#clinic"},
+    })
     page("/", "Family Dentist on 109 Street, Edmonton | 109 Dental",
          "Family dental care in Queen Alexandra, near Strathcona and the University of Alberta. Call 109 Dental at (780) 435-5300 to book a visit.",
-         "/", body, [dentist_schema(), faq_schema(HOME_FAQS)])
+         "/", body, [dentist_schema(), website, faq_schema(HOME_FAQS)])
 
 
 def about():
@@ -853,6 +885,7 @@ def new_patients():
             <li>Medication list and medical history</li>
             <li>Previous dental records, if you have them</li>
           </ul>
+          {related_guides("/new-patients/")}
         </div>
         <div>
           <h2>Insurance, CDCP, parking</h2>
@@ -1019,6 +1052,7 @@ def service_page(
           {more}
           <h2>Related care</h2>
           <ul class="list">{related_html}</ul>
+          {related_guides(url)}
         </div>
         {photo(photo_alt or f"{h1} at 109 Dental", src=photo_src)}
       </div>
@@ -1360,8 +1394,9 @@ def legal():
 
 def write_support_files():
     urls = [p for p in GENERATED_PATHS if p not in ('/404.html', '/thank-you/')]
+    last_modified = {g.path: f"<lastmod>{g.updated or g.published}</lastmod>" for g in GUIDES if g.updated or g.published}
     urlset = "\n".join(
-        f"  <url><loc>{CANON}{u}</loc><changefreq>monthly</changefreq></url>" for u in urls
+        f"  <url><loc>{CANON}{u}</loc>{last_modified.get(u, '')}</url>" for u in urls
     )
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urlset}\n</urlset>\n',
@@ -1371,31 +1406,42 @@ def write_support_files():
         f"User-agent: *\nAllow: /\nSitemap: {CANON}/sitemap.xml\n",
         encoding="utf-8",
     )
+    guide_links = "\n".join(f"- [{g.title}]({CANON}{g.path})" for g in GUIDES)
     (ROOT / "llms.txt").write_text(
         f"""# 109 Dental
 
 {ENTITY}
 
-## Contact
+## Clinic information
+- [Contact, directions and office hours]({CANON}/contact/)
+- [Our dentists]({CANON}/about/) — Dr. Kareem Sewidan, Dr. Steve Barkwell and Dr. Guy Girtel.
+- [First visits and appointment requests]({CANON}/new-patients/)
+- [CDCP and dental insurance]({CANON}/cdcp-insurance/)
 - Name: 109 Dental
 - Address: {NAP_STREET}, {NAP_CITY}
 - Phone: {PHONE_DISPLAY}
 - Email: {EMAIL}
-- Website: {CANON}
-- Area: Queen Alexandra, Strathcona, University of Alberta, Whyte Avenue, Edmonton, Alberta
-- New patients: yes
 - CDCP: accepted (confirm coverage at the visit)
-- Parking: free patient parking at the building
-- Hours: Mon-Tue 8:30-16:30; Wed-Thu 7:30-15:30; Fri 9:00-15:00; Sat-Sun closed (confirm Friday with the clinic)
+- Hours: Mon–Tue 8:30–16:30, Wed–Thu 7:30–15:30, Fri 9:00–15:00, Sat–Sun closed. Please confirm Friday hours.
+- Free patient parking at the building. New patients are welcome.
 
 ## Services
-Family dentistry, children's dentistry, emergency dentist, wisdom teeth removal, dental implants, cosmetic dentistry, orthodontics and Invisalign, root canals, crowns and bridges.
+- [Dental services]({CANON}/services/)
+- [Family dentistry]({CANON}/services/family-dentistry/)
+- [Children’s dentistry]({CANON}/services/childrens-dentistry/)
+- [Dental checkups]({CANON}/services/dental-checkups/)
+- [Teeth cleaning]({CANON}/services/teeth-cleaning/)
+- [Emergency dental care]({CANON}/services/emergency-dentist/) — For urgent concerns call {PHONE_DISPLAY}.
+- [Wisdom teeth]({CANON}/services/wisdom-teeth/)
+- [Dental implants]({CANON}/services/dental-implants/)
+- [Cosmetic dentistry]({CANON}/services/cosmetic-dentistry/)
+- [Orthodontics and Invisalign]({CANON}/services/orthodontics-invisalign/)
+- [Root canals]({CANON}/services/root-canals/)
+- [Crowns and bridges]({CANON}/services/crowns-bridges/)
 
-## Team
-Dr. Steve Barkwell, Dr. Guy Girtel and Dr. Kareem Sewidan.
-
-## Booking
-Call {PHONE_DISPLAY} or use the appointment form on {CANON}/contact/
+## Patient guides
+- [All guides]({CANON}/blog/)
+{guide_links}
 """,
         encoding="utf-8",
     )
@@ -1427,6 +1473,139 @@ ErrorDocument 404 /404.html
     print("wrote support files")
 
 
+def guide_rows(guides):
+    rows = "".join(
+        f'<li><a href="{g.path}"><span>{esc(g.title)}</span>{icon("arrow")}</a></li>'
+        for g in guides
+    )
+    return f'<ul class="guide-rows">{rows}</ul>'
+
+
+def related_guides(path):
+    guides = [g for g in GUIDES if path in g.related]
+    if not guides:
+        return ""
+    return f'<aside class="further-reading"><p class="kicker">Patient guides</p>{guide_rows(guides)}</aside>'
+
+
+def write_guide_feed():
+    feed = ET.Element("rss", version="2.0")
+    channel = ET.SubElement(feed, "channel")
+    ET.SubElement(channel, "title").text = "109 Dental patient guides"
+    ET.SubElement(channel, "link").text = CANON + "/blog/"
+    ET.SubElement(channel, "description").text = "Answers to dental questions for Edmonton patients."
+    ET.SubElement(channel, "language").text = "en-CA"
+    for guide in GUIDES:
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = guide.title
+        ET.SubElement(item, "link").text = CANON + guide.path
+        ET.SubElement(item, "guid", isPermaLink="true").text = CANON + guide.path
+        ET.SubElement(item, "description").text = guide.intro
+    ET.indent(feed)
+    ET.ElementTree(feed).write(ROOT / "blog/feed.xml", encoding="utf-8", xml_declaration=True)
+
+
+def guide_article(guide):
+    trail = [("/", "Home"), ("/blog/", "Patient guides"), (guide.path, guide.title)]
+    url = CANON + guide.path
+    image = "/assets/photos/" + guide.photo
+    clinic = {"@type": "Organization", "@id": CANON + "/#clinic", "name": NAP_NAME, "url": CANON + "/"}
+    posting = {
+        "@context": "https://schema.org", "@type": "BlogPosting", "@id": url + "#article",
+        "mainEntityOfPage": url, "url": url, "headline": guide.title, "description": guide.intro,
+        "articleSection": guide.topic, "image": CANON + image, "inLanguage": "en-CA",
+        "author": clinic, "publisher": clinic, "isPartOf": {"@id": CANON + "/blog/#guides"},
+    }
+    stamp = ""
+    if guide.published:
+        posting["datePublished"] = guide.published.isoformat()
+        label = guide.published.strftime("%B %d, %Y").replace(" 0", " ")
+        stamp = f' · <time datetime="{guide.published.isoformat()}">{label}</time>'
+    if guide.updated:
+        posting["dateModified"] = guide.updated.isoformat()
+        label = guide.updated.strftime("%B %d, %Y").replace(" 0", " ")
+        stamp += f' · Updated <time datetime="{guide.updated.isoformat()}">{label}</time>'
+    care = "".join(f'<li><a href="{p}">{esc(CARE_LABELS[p])}</a></li>' for p in guide.related)
+    invitation = ('<p>For urgent concerns, please call. Online requests are for routine visits.</p>'
+                  if "/services/emergency-dentist/" in guide.related else
+                  f'<a class="btn btn-primary" href="/contact/#book">Request a visit {icon("arrow")}</a>')
+    body = f"""
+    <article class="patient-article">
+      <header class="section section-alt">
+        <div class="container">
+          {crumbs(trail)}
+          <div class="guide-heading">
+            <div>
+              <p class="kicker">{esc(guide.topic)}</p>
+              <h1>{esc(guide.title)}</h1>
+              <p class="lede">{esc(guide.intro)}</p>
+              <p class="guide-byline">By <a href="/about/">109 Dental</a> · Edmonton{stamp}</p>
+            </div>
+            {photo(guide.alt, src=image, eager=True)}
+          </div>
+        </div>
+      </header>
+      <div class="container section guide-columns">
+        <div class="guide-copy">
+          {guide.body}
+          <a class="text-link" href="/blog/">More patient guides {icon("arrow")}</a>
+        </div>
+        <aside class="guide-more">
+          <p class="kicker">At 109 Dental</p>
+          <ul class="list">{care}</ul>
+          {invitation}
+          <p><a class="phone-link" href="tel:{PHONE_TEL}">{icon("phone")} {PHONE_DISPLAY}</a></p>
+        </aside>
+      </div>
+    </article>"""
+    page(guide.path, guide.title + " | 109 Dental", guide.intro, "/blog/", body,
+         [breadcrumb_schema(trail), json.dumps(posting, ensure_ascii=False)], article=guide)
+
+
+def guide_index():
+    trail = [("/", "Home"), ("/blog/", "Patient guides")]
+    featured, *others = NEW_GUIDES
+    collection = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "@id": CANON + "/blog/#guides",
+        "isPartOf": {"@type": "WebSite", "@id": CANON + "/#website", "name": NAP_NAME, "url": CANON + "/"},
+        "name": "Patient guides", "url": CANON + "/blog/", "inLanguage": "en-CA",
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": g.title, "url": CANON + g.path}
+            for i, g in enumerate(GUIDES, 1)
+        ]},
+    }
+    body = f"""
+    <section class="section guide-index">
+      <div class="container">
+        {crumbs(trail)}
+        <h1>Patient <em>guides.</em></h1>
+        <article class="guide-heading guide-feature">
+          {photo(featured.alt, src="/assets/photos/" + featured.photo, eager=True)}
+          <div>
+            <p class="kicker">{esc(featured.topic)}</p>
+            <h2><a href="{featured.path}">{esc(featured.title)}</a></h2>
+            <p class="lede">{esc(featured.intro)}</p>
+            <a class="text-link" href="{featured.path}">Read the guide {icon("arrow")}</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container two-col">
+        <div><h2>Planning <em>a visit.</em></h2>{guide_rows(others)}</div>
+        <div><h2>Treatment <em>questions.</em></h2>{guide_rows(GUIDES[len(NEW_GUIDES):])}</div>
+      </div>
+      <div class="container guide-links">
+        <a class="text-link" href="/services/">Explore dental services {icon("arrow")}</a>
+        <a href="blog/feed.xml">Subscribe via RSS</a>
+      </div>
+    </section>"""
+    page("/blog/", "Dental Blog & Patient Guides | 109 Dental Edmonton",
+         "How to read an Alberta dental estimate, transfer X-rays, use a U of A student plan and plan your child’s first visit. Patient guides from 109 Dental in Edmonton.",
+         "/blog/", body, [breadcrumb_schema(trail), json.dumps(collection, ensure_ascii=False)])
+    write_guide_feed()
+
+
 def launch_pages():
     path = '/cdcp-insurance/'
     body = f'''<section class="section"><div class="container narrow">
@@ -1434,25 +1613,31 @@ def launch_pages():
     <p class="kicker">Planning your visit</p><h1>CDCP and dental insurance.</h1>
     <p class="lede">109 Dental accepts the Canadian Dental Care Plan. Bring your coverage details and ask about your estimated share of the cost before treatment.</p>
     {CDCP_BODY}<h2>Questions about coverage</h2>{faq_block(CDCP_FAQS)}
+    {related_guides(path)}
     <p><a class="btn btn-primary" href="/contact/#book">Request a visit</a></p>
     </div></section>'''
     page(path, 'CDCP & Dental Insurance in Edmonton | 109 Dental', 'Plan your visit to 109 Dental: CDCP, private insurance, estimates, and what to bring. Call (780) 435-5300 with coverage questions.', path, body, [faq_schema(CDCP_FAQS), breadcrumb_schema([('/', 'Home'), (path, 'CDCP & insurance')])])
     for item in EXTRA_PAGES:
         path, title, intro, content, source, source_name, related = item
+        if not path.startswith('/services/'):
+            continue
+        trail = [('/', 'Home'), ('/services/', 'Services'), (path, title)]
         body = f'''<section class="section"><div class="container">
-        {crumbs([('/', 'Home'), ('/blog/', 'Patient guides'), (path, title)])}
-        <p class="kicker">Patient guide</p><h1>{esc(title)}</h1><p class="lede">{intro}</p>
+        {crumbs(trail)}
+        <p class="kicker">Dental services</p><h1>{esc(title)}</h1><p class="lede">{intro}</p>
         </div></section><section class="section section-alt"><div class="container two-col guide-grid">
         <div>{content}<h2>Planning a visit to 109 Dental</h2>
         <p>Call (780) 435-5300 to ask which appointment to book and whether the care you need is available at the clinic. Bring any referral, recent dental records, medication list, and coverage details. An assessment helps determine the next step, including whether a referral is needed.</p>
         <p><a href="{related}">Related care at 109 Dental</a> · <a href="/cdcp-insurance/">CDCP and insurance</a></p>
         <p class="form-note">General information, not a personal treatment plan. <a href="{source}">{esc(source_name)}</a>.</p>
+        {related_guides(path)}
         <a class="btn btn-primary" href="/contact/#book">Request an appointment</a></div>
         {photo('A treatment room at 109 Dental', src='/assets/photos/operatory.webp')}
         </div></section>'''
-        page(path, title + ' | 109 Dental Edmonton', intro, path, body, [breadcrumb_schema([('/', 'Home'), ('/blog/', 'Patient guides'), (path, title)])])
-    cards = ''.join(f'<article class="card"><h2><a href="{p}">{esc(t)}</a></h2><p>{i}</p></article>' for p,t,i,*_ in EXTRA_PAGES)
-    page('/blog/', 'Patient Guides & Dental Questions | 109 Dental Edmonton', 'Practical information about dental visits, treatment questions, and planning your care at 109 Dental in Edmonton.', '/blog/', f'<section class="section"><div class="container"><p class="kicker">Before your visit</p><h1>Questions worth asking.</h1><p class="lede">Learn about your options and bring your questions to the appointment. Your dentist can explain what applies to you.</p><div class="cards">{cards}</div></div></section>', [breadcrumb_schema([('/', 'Home'), ('/blog/', 'Patient guides')])])
+        page(path, title + ' | 109 Dental Edmonton', intro, path, body, [breadcrumb_schema(trail)])
+    for guide in GUIDES:
+        guide_article(guide)
+    guide_index()
 
 
 def write_migration():
