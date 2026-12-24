@@ -396,15 +396,20 @@ def breadcrumb_schema(items: list[tuple[str, str]]) -> str:
     )
 
 
+def gift_photos():
+    return '''<div class="gift-photos" aria-hidden="true">
+        <div><img src="assets/photos/electric-toothbrush.webp" alt="Electric toothbrush" width="788" height="1400"></div>
+        <div><img src="assets/photos/water-flosser.webp" alt="Cordless water flosser" width="933" height="1400"></div>
+      </div>'''
+
+
 def visit_offer():
     return f'''<dialog class="visit-offer" aria-labelledby="offer-title" aria-describedby="offer-terms">
     <div class="offer-layout">
-      <div class="offer-art" aria-hidden="true">
-        <img src="{u('/assets/visit-gift.svg')}" alt="Illustration of an electric toothbrush and a water pick" width="320" height="394">
-      </div>
+      {gift_photos()}
       <div class="offer-copy">
         <p class="kicker">A gift from 109 Dental</p>
-        <h2 id="offer-title">Free electric toothbrush <em>or water pick</em></h2>
+        <h2 id="offer-title">Free electric toothbrush <em>or water flosser</em></h2>
         <p id="offer-terms">Choose one with your new patient exam and cleaning.</p>
         <a class="btn btn-primary" data-appointment href="{u('/contact/#book')}" autofocus>Book a Visit {icon("arrow")}</a>
       </div>
@@ -805,9 +810,9 @@ def welcome():
     <section class="welcome-details">
       <div class="container welcome-grid">
         <div class="welcome-gift">
-          <img src="assets/visit-gift.svg" alt="Electric toothbrush and water pick">
+          {gift_photos()}
           <div><p class="kicker">A gift from 109 Dental</p>
-          <h2>Free electric toothbrush <em>or water pick</em></h2>
+          <h2>Free electric toothbrush <em>or water flosser</em></h2>
           <p>Choose one with your new patient exam and cleaning.</p></div>
         </div>
         <div id="book">{booking_form(first_visit=True)}</div>

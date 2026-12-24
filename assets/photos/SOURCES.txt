@@ -14,3 +14,8 @@ clinical-team.webp     109-Dental-7-Vertical (clinic-labeled team photo)
 Brand marks: /assets/brand-logo.png and /assets/brand-mark.png from 109dental.ca Logo / 109-Tooth.
 
 Skipped generic stock used on the old service tiles (wisdom.jpg, family.jpg, emergg.jpg, shutterstock_*, home1–home4 posed stock).
+
+New patient offer photography from Unsplash, separate from the clinic photos above
+electric-toothbrush.webp   Cosmin Ursea https://unsplash.com/photos/WhNaHxPE934
+water-flosser.webp        Andrey Ilkevich https://unsplash.com/photos/gO37jpbzh8E
+Commercial use under https://unsplash.com/license
