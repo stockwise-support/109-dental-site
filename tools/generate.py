@@ -194,12 +194,24 @@ def sticky_bar() -> str:
 """
 
 
-def booking_form(default_reason: str = "other", heading: str = "Request an appointment") -> str:
-    dentist_options = "\n    ".join(f'<option value="{slug}">{esc(name)}</option>' for slug, name, _ in DENTISTS)
+def booking_form(default_reason: str = "other", heading: str = "Request an appointment", *, first_visit=False) -> str:
+    dentist_options = "\n    ".join(f'<option value="{slug}">{esc(name)}</option>' for slug, name, _ in DENTISTS
+                                    if not first_visit or slug in FEATURED_DENTISTS)
+    reason = """<input type="hidden" name="reason" value="appointment">""" if first_visit else """<label for="reason">What can we help you with? <span>(required)</span></label>
+  <select id="reason" name="reason" required>
+    <option value="">Please choose</option>
+    <option value="appointment">Request an appointment</option>
+    <option value="change">Change an appointment</option>
+    <option value="call">Please call me</option>
+    <option value="office">General office question</option>
+  </select>"""
+    comments = """<input type="hidden" name="comments" value="New patient appointment requested from the welcome page.">""" if first_visit else """<label for="comments">Comments <span>(optional)</span></label>
+  <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
+  <p class="form-note" id="comments-help">Please don’t include medical, dental, insurance or other sensitive details.</p>"""
     return f"""
 <form class="form-card" data-booking-form action="{u('/api/enquiry.php')}" method="POST">
-  <h2>How can we help?</h2>
-  <p class="form-note">Leave a few details and our team will get in touch.</p>
+  <h2>{'Request your first visit' if first_visit else 'How can we help?'}</h2>
+  <p class="form-note">{'Leave your contact details and we’ll be in touch to arrange a time.' if first_visit else 'Leave a few details and our team will get in touch.'}</p>
   <input type="hidden" name="csrf" value="">
   <input type="hidden" name="request_id" value="">
   <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -213,23 +225,14 @@ def booking_form(default_reason: str = "other", heading: str = "Request an appoi
   <label for="email">Email address <span>(required)</span></label>
   <input id="email" name="email" type="email" inputmode="email" maxlength="254" required autocomplete="email">
   </div></div>
-  <label for="reason">What can we help you with? <span>(required)</span></label>
-  <select id="reason" name="reason" required>
-    <option value="">Please choose</option>
-    <option value="appointment">Request an appointment</option>
-    <option value="change">Change an appointment</option>
-    <option value="call">Please call me</option>
-    <option value="office">General office question</option>
-  </select>
+  {reason}
   <label for="dentist">Do you have a preferred dentist? <span>(optional)</span></label>
   <select id="dentist" name="dentist" autocomplete="off">
     <option value="">No preference</option>
     {dentist_options}
   </select>
-  <label for="comments">Comments <span>(optional)</span></label>
-  <textarea id="comments" name="comments" maxlength="2000" aria-describedby="comments-help"></textarea>
-  <p class="form-note" id="comments-help">Please don’t include medical, dental, insurance or other sensitive details.</p>
-  <button class="btn btn-primary" type="submit" disabled>Send enquiry</button>
+  {comments}
+  <button class="btn btn-primary" type="submit" disabled>{'Send appointment request' if first_visit else 'Send enquiry'}</button>
   <p data-form-status role="status" aria-live="polite" aria-atomic="true">Preparing secure form…</p>
   <noscript><p>Please enable JavaScript to use the secure form, or contact us by phone or email below.</p></noscript>
   <p class="form-note">For urgent concerns, please call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>. Sending this form does not confirm an appointment. Our team will follow up with you.</p>
@@ -430,7 +433,7 @@ def page(
     schema_tags = "\n".join(
         f'<script type="application/ld+json">{s.strip()}</script>' for s in schemas
     )
-    robots = '<meta name="robots" content="noindex, follow">' if PREVIEW or path in ("/thank-you/", "404.html") else ""
+    robots = '<meta name="robots" content="noindex, follow">' if PREVIEW or path in ("/thank-you/", "404.html", "/welcome/") else ""
     banner = '<div class="preview-banner">Website preview <span>·</span> Prepared for 109 Dental</div>' if PREVIEW else ""
     # Qualify fragment links because the shared base points to the site root.
     body = re.sub(r'href="(#[^\"]+)"', lambda m: f'href="{u(path)}{m.group(1)}"', body)
@@ -465,7 +468,7 @@ def page(
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="{u('/')}"><img src="{u('/assets/brand-logo.png')}" width="406" height="154" alt="109 Dental"></a>
-      {nav_html(current)}
+      {nav_html(current) if path != '/welcome/' else ''}
       <div class="header-cta">
         <a class="header-phone" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}">{icon("phone")}<span>{PHONE_DISPLAY}</span></a>
         <a class="btn btn-primary" data-appointment href="{u('/contact/#book')}">{icon("calendar")} Book a visit</a>
@@ -478,7 +481,7 @@ def page(
   </main>
   {footer_html()}
   {sticky_bar()}
-{visit_offer() if path not in ('/privacy/', '/accessibility/', '/thank-you/', '404.html') else ''}
+{visit_offer() if path not in ('/privacy/', '/accessibility/', '/thank-you/', '404.html', '/welcome/') else ''}
   <script src="{u('/js/main.js')}?v={hashlib.sha256((SOURCE_ROOT / 'js/main.js').read_bytes()).hexdigest()[:12]}" defer></script>
 </body>
 </html>
@@ -774,6 +777,55 @@ def office_hours():
             <div>Saturday and Sunday</div><div>Closed</div>
           </div>
           <p class="form-note">Please call to confirm Friday hours before your visit.</p>"""
+
+
+def welcome():
+    portraits = []
+    for slug, name, filename in DENTISTS:
+        if slug not in FEATURED_DENTISTS:
+            continue
+        short, _ = FEATURED_DENTISTS[slug]
+        portraits.append(f"""<a href="#book" class="choose-dentist" data-appointment data-dentist="{slug}" aria-label="Request a visit with {name}">
+        <img src="assets/photos/{slug}-welcome.webp" alt="{name}" width="560" height="700" fetchpriority="high">
+        <span>{short} <small>{name.split()[-1]}</small></span>{icon("arrow")}
+      </a>""")
+    body = f"""
+    <section class="welcome-intro container">
+      <div>
+        <p class="kicker">Queen Alexandra · Edmonton</p>
+        <h1>New patients <em>welcome.</em></h1>
+        <p class="lede">Join Dr. Kareem Sewidan and Dr. Steve Barkwell at 109 Dental, just south of Whyte Avenue.</p>
+        <div class="welcome-actions">
+          <a class="btn btn-primary" data-appointment href="#book">Request a visit {icon("arrow")}</a>
+          <a class="text-link" href="tel:{PHONE_TEL}">{icon("phone")} {PHONE_DISPLAY}</a>
+        </div>
+      </div>
+      <div class="welcome-pair">{''.join(portraits)}</div>
+    </section>
+    <section class="welcome-details">
+      <div class="container welcome-grid">
+        <div class="welcome-gift">
+          <img src="assets/visit-gift.svg" alt="Electric toothbrush and water pick">
+          <div><p class="kicker">A gift from 109 Dental</p>
+          <h2>Free electric toothbrush <em>or water pick</em></h2>
+          <p>Choose one with your new patient exam and cleaning.</p></div>
+        </div>
+        <div id="book">{booking_form(first_visit=True)}</div>
+        <div class="welcome-access">
+          <h2>Before you visit</h2>
+          <h3>{icon("pin")} Free patient parking</h3>
+          <p>Park at the building. You’ll find us in {NAP_STREET}, Edmonton.</p>
+          <a class="text-link" href="{MAP_LINK}">Get directions {icon("diagonal")}</a>
+          <h3>{icon("coverage")} Insurance and CDCP</h3>
+          <p>We accept the Canadian Dental Care Plan and can bill many insurance plans directly. Call us to check your plan.</p>
+          <details><summary>Office hours</summary>{office_hours()}</details>
+        </div>
+      </div>
+    </section>"""
+    version = hashlib.sha256((SOURCE_ROOT / 'css/welcome.css').read_bytes()).hexdigest()[:12]
+    page("/welcome/", "Request your first visit | 109 Dental Edmonton",
+         "Meet Dr. Kareem Sewidan and Dr. Steve Barkwell. Request a new patient visit near Whyte Avenue in Edmonton. Free patient parking at the building.",
+         "welcome", body, [], extra_head=f'<link rel="stylesheet" href="css/welcome.css?v={version}">')
 
 
 def contact():
@@ -1393,7 +1445,7 @@ def legal():
 
 
 def write_support_files():
-    urls = [p for p in GENERATED_PATHS if p not in ('/404.html', '/thank-you/')]
+    urls = [p for p in GENERATED_PATHS if p not in ('/404.html', '/thank-you/', '/welcome/')]
     last_modified = {g.path: f"<lastmod>{g.updated or g.published}</lastmod>" for g in GUIDES if g.updated or g.published}
     urlset = "\n".join(
         f"  <url><loc>{CANON}{u}</loc>{last_modified.get(u, '')}</url>" for u in urls
@@ -1673,6 +1725,7 @@ if __name__ == "__main__":
     about()
     contact()
     new_patients()
+    welcome()
     reviews()
     services_hub()
     wisdom()

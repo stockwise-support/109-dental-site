@@ -88,7 +88,7 @@ class Page(HTMLParser):
 pages = {p.resolve(): Page(p) for p in ROOT.rglob("*.html") if ".git" not in p.parts}
 manifest = json.loads((ROOT / 'build-manifest.json').read_text(encoding='utf-8'))
 assert manifest['mode'] == ('production' if args.production else 'preview')
-assert len(pages) == len(manifest['pages']) == 44 + len(NEW_GUIDES), "Unexpected generated page count"
+assert len(pages) == len(manifest['pages']) == 45 + len(NEW_GUIDES), "Unexpected generated page count"
 faq_count = 0
 form_count = 0
 dentist_email_count = 0
@@ -99,7 +99,8 @@ for path in ROOT.rglob("*"):
     assert OLD_FORM_ACTION not in path.read_text(encoding="utf-8"), f"Old Shaw form action: {path}"
 for path, page in pages.items():
     assert page.h1 == 1, f"Expected one H1: {path}"
-    utility = path.relative_to(ROOT).as_posix() in ('404.html', 'thank-you/index.html')
+    welcome = path == ROOT / 'welcome/index.html'
+    utility = welcome or path.relative_to(ROOT).as_posix() in ('404.html', 'thank-you/index.html')
     expected_robots = 'noindex, follow' if utility or not args.production else None
     assert page.robots == expected_robots, f"Wrong indexing mode: {path}"
     html = path.read_text(encoding="utf-8")
@@ -141,13 +142,18 @@ for path, page in pages.items():
         form_count += 1
         preference = re.search(r'<select id="dentist" name="dentist"([^>]*)>(.*?)</select>', html, re.S)
         assert preference and "required" not in preference[1], f"Dentist preference must be optional: {path}"
-        assert re.findall(r'<option value="([^"]*)">([^<]+)</option>', preference[2]) == DENTIST_OPTIONS, f"Dentist choices: {path}"
+        assert re.findall(r'<option value="([^"]*)">([^<]+)</option>', preference[2]) == (DENTIST_OPTIONS[:3] if welcome else DENTIST_OPTIONS), f"Dentist choices: {path}"
         form = page.forms[0]
         assert form["action"] == FORM_ACTION, f"Booking action: {path}"
         assert form["method"] == "POST", f"Booking method: {path}"
         assert form["submit"], f"Missing submit button: {path}"
         assert form["fields"].keys() == BOOKING_FIELDS.keys(), f"Booking fields changed: {path}"
-        for name, value in BOOKING_FIELDS.items():
+        expected = BOOKING_FIELDS
+        if welcome:
+            expected = dict(expected, reason='appointment', comments='New patient appointment requested from the welcome page.')
+            assert 'class="visit-offer"' not in html and 'new patient exam and cleaning' in html
+            assert 'Free patient parking' in html and '<textarea' not in html
+        for name, value in expected.items():
             if value is not None:
                 assert form["fields"][name] == value, f"Booking field {name}: {path}"
         for extra in ("_cc", "_autoresponse", "_webhook", "_replyto"):
@@ -168,8 +174,8 @@ new_patients_html = (ROOT / "new-patients/index.html").read_text(encoding="utf-8
 assert "Yes. We accept the Canadian Dental Care Plan." in new_patients_html
 assert "We accept most major dental plans and the Canadian Dental Care Plan." in new_patients_html
 assert "CDCP: accepted (confirm coverage at the visit)" in (ROOT / "llms.txt").read_text(encoding="utf-8")
-assert form_count == 13, f"Unexpected booking form count: {form_count}"
-for section in ("", "about", "new-patients"):
+assert form_count == 14, f"Unexpected booking form count: {form_count}"
+for section in ("", "about", "new-patients", "welcome"):
     html = (ROOT / section / "index.html").read_text(encoding="utf-8")
     assert re.findall(r'data-appointment data-dentist="([^"]+)"', html) == ["dr-kareem", "dr-steve-barkwell"]
     assert 'data-booking-form' in html and 'id="book"' in html
@@ -196,7 +202,7 @@ from xml.etree import ElementTree as ET
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 urls = [node.text for node in sitemap.findall('.//{*}loc')]
 assert len(urls) == len(set(urls)) == 42 + len(NEW_GUIDES)
-assert set(urls) == {'https://109dental.ca' + p for p in manifest['pages'] if p not in ('/404.html', '/thank-you/')}
+assert set(urls) == {'https://109dental.ca' + p for p in manifest['pages'] if p not in ('/404.html', '/thank-you/', '/welcome/')}
 site, = [s for s in pages[ROOT / 'index.html'].schemas if s['@type'] == 'WebSite']
 assert site['url'] == 'https://109dental.ca/' and site['name'] == '109 Dental'
 dates = {e.findtext('{*}loc'): e.findtext('{*}lastmod') for e in sitemap.findall('{*}url')}

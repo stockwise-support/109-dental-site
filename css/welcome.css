@@ -1,0 +1,76 @@
+/* New-patient ad destination. Shared type, controls and colours live in styles.css. */
+.nav-toggle { display: none }
+.welcome-intro, .welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  column-gap: clamp(32px, 5vw, 84px);
+}
+.welcome-intro { align-items: center; padding-block: clamp(38px, 4.5vw, 74px) }
+.welcome-intro h1 { font-size: clamp(54px, 6.4vw, 98px); line-height: .99 }
+.welcome-intro h1 em { display: block }
+.welcome-intro .lede { max-width: 39ch }
+.welcome-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px }
+.welcome-actions .text-link { gap: 8px; min-height: 44px }
+.welcome-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,1.6vw,25px) }
+.choose-dentist {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 3px;
+  font: 460 clamp(22px,2.1vw,34px)/1.05 var(--serif); letter-spacing: -.025em;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px; color: var(--ink); text-decoration: none;
+}
+.choose-dentist small { font-size: inherit; display: block }
+.choose-dentist .icon { transition: transform .15s ease }
+.choose-dentist:hover .icon { transform: translateX(3px) }
+.choose-dentist:hover { border-color: var(--teal) }
+.choose-dentist img { grid-column: 1/-1; width: 100%; aspect-ratio: 4/4.7; object-fit: cover; object-position: 50% 5%; border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px }
+.choose-dentist:first-child img { object-position: 50% 25% }
+.welcome-details { background: var(--sage); padding-block: clamp(32px, 5vw, 72px) }
+.welcome-grid { align-items: start; grid-template-rows: auto 1fr; row-gap: 34px }
+.welcome-grid #book { grid-column: 2; grid-row: 1/3 }
+.welcome-gift {
+  display: grid; grid-template-columns: 28% 1fr; align-items: center; gap: 6%;
+  padding: clamp(20px,2.6vw,38px) clamp(18px,2vw,34px); border-radius: 10px;
+  background: radial-gradient(ellipse at 15% 5%, #286b62, var(--teal-deep) 74%); color: var(--paper);
+}
+.welcome-gift .kicker, .welcome-gift em { color: var(--accent) }
+.welcome-gift .kicker { margin: 0 0 14px; letter-spacing: .12em }
+.welcome-gift .kicker::before { display: none }
+.welcome-gift h2 { font-size: clamp(31px,2.75vw,45px); margin: 0 0 12px }
+.welcome-gift p:last-child { line-height: 1.45 }
+.welcome-grid .form-card select { margin-bottom: 22px }
+.welcome-grid .form-card .form-note, .welcome-access p { margin-bottom: 12px }
+.welcome-access h2 { font-size: clamp(32px,3vw,44px); margin-bottom: 16px }
+.welcome-access h3 { font: 650 18px/1.4 var(--sans); letter-spacing: 0; margin: 22px 0 8px }
+.welcome-access h3 .icon { margin-right: 5px }
+.welcome-access p { color: var(--ink-soft) }
+.welcome-access details { margin-top: 20px; border-block: 1px solid #b9cbc2 }
+.welcome-access summary { font-weight: 650; padding-block: 14px }
+@media (max-width: 1000px) {
+  .welcome-grid .form-fields { display: block }
+  .welcome-actions { margin-top: 16px; gap: 8px 16px }
+  .welcome-grid, .welcome-intro { column-gap: 24px }
+  .welcome-intro h1 { font-size: clamp(44px,6.4vw,65px) }
+  .welcome-actions .btn { padding-inline: 16px }
+}
+@media (max-width: 760px) {
+  .welcome-grid, .welcome-intro { grid-template-columns: minmax(0,1fr); max-width: 540px; gap: 26px }
+  .welcome-grid #book { grid-column: auto; grid-row: auto }
+  .welcome-intro { padding-block: 30px }
+  .welcome-intro .kicker { margin-bottom: 15px }
+  .welcome-intro h1 { font-size: clamp(44px,12vw,64px); margin-bottom: 14px }
+  .welcome-intro .lede { font-size: 16px; line-height: 1.5; margin-bottom: 12px }
+  .welcome-actions .btn { min-height: 48px; padding: 12px 14px; gap: 8px }
+  .welcome-actions .text-link { font-size: 14px }
+  .welcome-intro .choose-dentist img { aspect-ratio: 1/1.04 }
+  .welcome-gift { padding: 24px 16px; grid-template-columns: 25% 1fr; gap: 5% }
+  .welcome-gift .kicker { font-size: 10px; margin-bottom: 9px }
+  .welcome-gift h2 { font-size: clamp(26px,7.25vw,36px) }
+  .welcome-gift p:last-child { font-size: 15px }
+  .welcome-grid .form-card { padding: 24px 18px }
+}
+@media (max-width: 385px) {
+  .welcome-grid, .welcome-intro { width: calc(100% - 32px) }
+  .welcome-actions .text-link .icon { display: none }
+  .welcome-actions .btn { padding-inline: 10px; font-size: 14px }
+  .welcome-gift { gap: 4%; grid-template-columns: 20% 1fr }
+  .welcome-grid .form-card { padding-inline: 14px }
+}

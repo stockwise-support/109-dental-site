@@ -16,8 +16,8 @@ for (let offset = 0; offset < manifest.pages.length; offset += 4) {
     assert(response.status === 200 || (path === '/404.html' && response.status === 404), `HTTP ${response.status}`);
     const html = await response.text();
     assert(!html.includes('Parked Domain'), 'hosting is returning a parked-domain page');
-    if (production && !['/404.html','/thank-you/'].includes(path)) assert(!/noindex/i.test(response.headers.get('x-robots-tag') || ''), 'HTTP header prevents indexing');
-    const expected = !production || ['/404.html','/thank-you/'].includes(path);
+    const expected = !production || ['/404.html','/thank-you/','/welcome/'].includes(path);
+    if (!expected) assert(!/noindex/i.test(response.headers.get('x-robots-tag') || ''), 'HTTP header prevents indexing');
     assert(/<meta name="robots" content="noindex, follow">/.test(html) === expected, 'wrong indexing mode');
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
     const expectedCanonical = `https://109dental.ca${path}`;
@@ -37,7 +37,7 @@ for (const row of migration.filter(r => r.from !== r.to)) {
     assert.equal(destination.searchParams.get('utm_source'), 'launch-check');
   });
 }
-const assetPaths = ['css/styles.css','js/main.js','assets/brand-logo.png', ...fs.readdirSync(new URL('../assets/photos/', import.meta.url)).filter(f=>/\.(webp|png|jpe?g)$/i.test(f)).map(f=>'assets/photos/'+f)];
+const assetPaths = ['css/styles.css','css/welcome.css','js/main.js','assets/brand-logo.png', ...fs.readdirSync(new URL('../assets/photos/', import.meta.url)).filter(f=>/\.(webp|png|jpe?g)$/i.test(f)).map(f=>'assets/photos/'+f)];
 await Promise.all(assetPaths.map(path=>check(path,async()=>{
   const response = await fetch(new URL(path,origin), {signal:AbortSignal.timeout(20000)});
   assert.equal(response.status,200);
